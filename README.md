@@ -1,6 +1,6 @@
-# AI Engineer Course: Labs
+# Becoming an AI Engineer: Labs
 
-Runnable exercises for the [AI Engineer Course](https://github.com/). Every lesson with a hands-on exercise links to its folder here. Each exercise runs in **Python (LiteLLM)** and **TypeScript (AI SDK)**, and works with a free local model or with your own API key.
+Runnable exercises for [Becoming an AI Engineer](https://github.com/carrizoja/becoming-an-ai-engineer). Every lesson with a hands-on exercise links to its folder here. Each exercise runs in **Python (LiteLLM)** and **TypeScript (AI SDK)**, and works with a free local model or with your own API key.
 
 ## 1. Choose how you reach a model
 

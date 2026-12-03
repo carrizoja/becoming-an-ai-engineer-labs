@@ -1,5 +1,5 @@
 [project]
-name = "ai-engineer-course-labs"
+name = "becoming-an-ai-engineer-labs"
 version = "0.1.0"
 description = "Runnable exercises for the AI Engineer Course"
 requires-python = ">=3.11"
