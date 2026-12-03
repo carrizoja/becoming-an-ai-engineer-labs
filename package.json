@@ -4,12 +4,15 @@
   "private": true,
   "type": "module",
   "description": "Runnable exercises for the AI Engineer Course",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.113",
     "@ai-sdk/google": "^4.0.130",
     "@ai-sdk/openai": "^4.0.128",
     "@ai-sdk/openai-compatible": "^3.0.98",
-    "ai": "^7.0.188"
+    "ai": "^7.0.188",
+    "zod": "^4.6.7"
   }
 }
