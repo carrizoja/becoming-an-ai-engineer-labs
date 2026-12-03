@@ -349,6 +349,8 @@ dependencies = [
     { name = "langchain-text-splitters" },
     { name = "litellm" },
     { name = "llama-index-core" },
+    { name = "llama-index-embeddings-ollama" },
+    { name = "llama-index-llms-ollama" },
     { name = "pgvector" },
     { name = "pinecone" },
     { name = "psycopg", extra = ["binary"] },
@@ -371,6 +373,8 @@ requires-dist = [
     { name = "langchain-text-splitters", specifier = "==1.2.0" },
     { name = "litellm", specifier = ">=1.70" },
     { name = "llama-index-core", specifier = "==0.14.26" },
+    { name = "llama-index-embeddings-ollama", specifier = "==0.11.0" },
+    { name = "llama-index-llms-ollama", specifier = "==0.12.0" },
     { name = "pgvector", specifier = "==0.5.1" },
     { name = "pinecone", specifier = "==10.3.0" },
     { name = "psycopg", extras = ["binary"], specifier = "==3.3.9" },
@@ -2059,6 +2063,20 @@ wheels = [
 ]
 
 [[package]]
+name = "llama-index-embeddings-ollama"
+version = "0.11.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "llama-index-core" },
+    { name = "ollama" },
+    { name = "pytest-asyncio" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/aa/06/a1390c70fdff4f1b1b99cf95a88ec92d6ff6248e8f56967a24e484cd650a/llama_index_embeddings_ollama-0.11.0.tar.gz", hash = "sha256:9ff2d834371c0ee124f146b4f81244627d074901a480664624275dc8fedd0ff1", size = 6565, upload-time = "2026-11-14T02:08:08.574Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/da/6b/67872e29847fa7f80ce6e9159786105547e7bbcba7d1c5d0cc2d100c3999/llama_index_embeddings_ollama-0.11.0-py3-none-any.whl", hash = "sha256:b8c5c1c15cc97d96ee02c78e9a1f4ae00e6e0a80cbd89fa607c23154f7af1b64", size = 6254, upload-time = "2026-11-14T02:08:07.554Z" },
+]
+
+[[package]]
 name = "llama-index-instrumentation"
 version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2070,6 +2088,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/70/ac/ffc116bac024cb0a54b4d28ca9b421e9a08f408c1fcc0039a36de2c0c97b/llama_index_instrumentation-0.6.0.tar.gz", hash = "sha256:b185c4e28a7f32899c27649cc2e2d7d54267fa2ff0cd43cbe2b5212bae98fe3a", size = 56517, upload-time = "2026-08-29T15:33:16.861Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/02/b5/332eb32835360125fa1c90a4b81c58831c48dded5b8426d44e9acd4bf328/llama_index_instrumentation-0.6.0-py3-none-any.whl", hash = "sha256:9588618b271e6c74e58dc81542ea022547c427f036e7cacb655865c4982610bb", size = 16445, upload-time = "2026-08-29T15:33:15.766Z" },
+]
+
+[[package]]
+name = "llama-index-llms-ollama"
+version = "0.12.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "llama-index-core" },
+    { name = "ollama" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/0e/8e/611ef85e09aeb24dea347b7330fd12d1c24e40ad2a556f9c4ea450946989/llama_index_llms_ollama-0.12.0.tar.gz", hash = "sha256:813262d539dc8e02facf98e3cc3317c2cb8ae858cfb20ab30a4ad09091e4d0ec", size = 9131, upload-time = "2026-11-14T02:18:28.483Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b2/65/83678cd458bf5c6cf998a9a485f8931fd7644621b72d2f6c865400098056/llama_index_llms_ollama-0.12.0-py3-none-any.whl", hash = "sha256:5540c82a395e38db74caeed3d8fb5f4903b8ec12862d3881e6299735dd78b66d", size = 8800, upload-time = "2026-11-14T02:18:27.247Z" },
 ]
 
 [[package]]
@@ -3921,6 +3952,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
+]
+
+[[package]]
+name = "pytest-asyncio"
+version = "1.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pytest" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2c/de/80724f9b5b9eca1a654179cae6edc51aaa0a355a9834a736e2a188b91780/pytest_asyncio-1.5.0.tar.gz", hash = "sha256:92c8fa83ca419fd0d4bd6a34df6520dae435841d3733c319343249492adf37f7", size = 146227, upload-time = "2026-11-12T16:35:49.845Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/27/2d/e600d8f47597a803641704aba367c7266cd621f86561ec36da9888f160ec/pytest_asyncio-1.5.0-py3-none-any.whl", hash = "sha256:557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d", size = 17215, upload-time = "2026-11-12T16:35:48.446Z" },
 ]
 
 [[package]]
