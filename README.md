@@ -1,6 +1,6 @@
 # Becoming an AI Engineer: Labs
 
-Runnable exercises for [Becoming an AI Engineer](https://github.com/carrizoja/becoming-an-ai-engineer). Every lesson with a hands-on exercise links to its folder here. Each exercise runs in **Python (LiteLLM)** and **TypeScript (AI SDK)**, and works with a free local model or with your own API key.
+Runnable exercises for [Becoming an AI Engineer](https://github.com/carrizoja/becoming-an-ai-engineer). Every lesson with a hands-on exercise links to its folder here. Modules 0 and 1 run in **Python (LiteLLM)** and **TypeScript (AI SDK)**; from Module 2 on, exercises are **Python-only**. Every exercise works with a free local model or with your own API key.
 
 ## 1. Choose how you reach a model
 
@@ -59,6 +59,51 @@ node module-00-foundations/04-provider-agnostic-api/hello.ts
 
 Both stream a one-sentence answer from Ollama. To use another model, prefix the command, for example `MODEL=ollama_chat/qwen2.5 uv run ...`.
 
+## 4. Module 2 setup: embeddings, Docker, Pinecone
+
+From Module 2 on, exercises are Python-only. They need:
+
+1. The embedding model, once:
+
+   ```bash
+   ollama pull nomic-embed-text
+   ```
+
+2. Docker, for the pgvector and Weaviate exercises ([Docker Desktop](https://docs.docker.com/get-docker/) or Docker Engine). Start and stop both services from the repository root:
+
+   ```bash
+   docker compose -f module-02-rag-vector-databases/docker-compose.yml up -d
+   docker compose -f module-02-rag-vector-databases/docker-compose.yml down
+   ```
+
+   pgvector listens on `localhost:5433` and Weaviate on `localhost:8090` (gRPC `50051`). Chroma needs no Docker.
+
+3. Optional, for Pinecone: a free-tier API key. Sign up at [app.pinecone.io](https://app.pinecone.io), open **API Keys**, create a key, and add it to `.env`:
+
+   ```bash
+   PINECONE_API_KEY=your-key
+   ```
+
+   The exercises create a serverless index named `ai-engineer-course-rag` (aws, us-east-1) on first use. Without a key, Pinecone is skipped with a one-line message.
+
+## Coverage matrix
+
+Where each tool and technique runs. Links go to the exercise folder.
+
+| Tool or technique | Exercise |
+|-------------------|----------|
+| LiteLLM (chat) | [module-00 · 04-provider-agnostic-api](module-00-foundations/04-provider-agnostic-api/), every Module 1 and 2 exercise |
+| LiteLLM (embeddings) | [module-02 · rag/embeddings.py](module-02-rag-vector-databases/rag/embeddings.py) |
+| Ollama | [module-00 · 05-local-models-with-ollama](module-00-foundations/05-local-models-with-ollama/), default for every exercise |
+| Chroma | [module-02 · 03-retrieval-by-hand](module-02-rag-vector-databases/03-retrieval-by-hand/) |
+| pgvector | [module-02 · 04-vector-databases-compared](module-02-rag-vector-databases/04-vector-databases-compared/) |
+| Weaviate | [module-02 · 04-vector-databases-compared](module-02-rag-vector-databases/04-vector-databases-compared/) |
+| Pinecone | [module-02 · 04-vector-databases-compared](module-02-rag-vector-databases/04-vector-databases-compared/) |
+| Chunking | [module-02 · 02-chunking-strategies](module-02-rag-vector-databases/02-chunking-strategies/) |
+| Citations and structured output | [module-02 · 05-grounded-answers](module-02-rag-vector-databases/05-grounded-answers/) |
+| recall@k | [module-02 · 06-evaluating-rag](module-02-rag-vector-databases/06-evaluating-rag/) |
+| LLM-as-judge | [module-02 · 06-evaluating-rag](module-02-rag-vector-databases/06-evaluating-rag/) |
+
 ## Layout
 
 ```
@@ -68,4 +113,10 @@ module-00-foundations/
   05-local-models-with-ollama/
 module-01-prompt-engineering/
   ...
+module-02-rag-vector-databases/
+  rag/                   shared Python package: corpus, embeddings, VectorStore, adapters
+  01-why-rag/            one folder per lesson: a .py and a README.md
+  ...
+  06-evaluating-rag/
+  docker-compose.yml     pgvector and Weaviate
 ```
