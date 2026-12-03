@@ -1,0 +1,21 @@
+[
+  { "question": "Why does asking the same thing twice give me different answers?", "expectedChunkIds": ["what-is-an-llm--why-fullstack-intuition-needs-an-adjustment--0", "what-is-an-llm--temperature-how-much-randomness-you-allow--0"] },
+  { "question": "Which temperature should I use for extraction or classification?", "expectedChunkIds": ["what-is-an-llm--temperature-how-much-randomness-you-allow--0"] },
+  { "question": "What is the difference between pretraining and post-training?", "expectedChunkIds": ["what-is-an-llm--pretraining-and-post-training--0"] },
+  { "question": "Roughly how many characters is one token of English text?", "expectedChunkIds": ["tokens-and-context-windows--how-text-becomes-tokens--1"] },
+  { "question": "What happens when my request is longer than the model can handle?", "expectedChunkIds": ["tokens-and-context-windows--when-the-budget-overflows--0"] },
+  { "question": "If a model supports 128k tokens, why should I still keep prompts short?", "expectedChunkIds": ["tokens-and-context-windows--a-bigger-window-is-not-free--0"] },
+  { "question": "How do I measure whether two pieces of text mean the same thing?", "expectedChunkIds": ["embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0"] },
+  { "question": "How many dimensions does nomic-embed-text produce?", "expectedChunkIds": ["embeddings-at-a-glance--what-an-embedding-looks-like--0"] },
+  { "question": "Can I treat a similarity score of 0.6 as 60 percent similar?", "expectedChunkIds": ["embeddings-at-a-glance--tradeoffs-and-pitfalls--0"] },
+  { "question": "How can I switch from OpenAI to a local model without rewriting my app?", "expectedChunkIds": ["provider-agnostic-api--the-solution-one-interface-many-providers--0", "provider-agnostic-api--introduction--0"] },
+  { "question": "Where should I store my API key?", "expectedChunkIds": ["provider-agnostic-api--keep-keys-out-of-your-code--0"] },
+  { "question": "Why is the first request to my local model so slow?", "expectedChunkIds": ["local-models-with-ollama--cold-starts-and-the-context-window--0"] },
+  { "question": "What port does Ollama listen on and which APIs does it expose?", "expectedChunkIds": ["local-models-with-ollama--two-apis-on-one-port--0"] },
+  { "question": "How do I keep user-provided text from being read as instructions?", "expectedChunkIds": ["prompt-anatomy--the-same-task-with-structure--0", "prompt-anatomy--what-structure-does-not-do--0"] },
+  { "question": "How should I pick the examples I put in a prompt?", "expectedChunkIds": ["few-shot-prompting--choosing-high-signal-examples--0"] },
+  { "question": "Is asking the model to reply in JSON enough to get valid JSON?", "expectedChunkIds": ["structured-output--the-problem-reply-in-json-is-a-wish--0", "structured-output--how-enforcement-actually-works--0"] },
+  { "question": "Who actually runs the function when a model calls a tool?", "expectedChunkIds": ["tool-calling-basics--how-a-tool-call-works--0"] },
+  { "question": "How do I test prompts when the output changes between runs?", "expectedChunkIds": ["testing-prompts--living-with-nondeterminism--0"] },
+  { "question": "What is the capital of Australia?", "expectedChunkIds": [] }
+]

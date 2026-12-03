@@ -3,7 +3,21 @@ name = "becoming-an-ai-engineer-labs"
 version = "0.1.0"
 description = "Runnable exercises for the AI Engineer Course"
 requires-python = ">=3.11"
-dependencies = ["litellm>=1.70", "python-dotenv>=1.0"]
+dependencies = [
+    "chromadb==1.5.9",
+    "litellm>=1.70",
+    "pgvector==0.5.1",
+    "pinecone==10.3.0",
+    "psycopg[binary]==3.3.9",
+    "pydantic==2.14.4",
+    "python-dotenv>=1.0",
+    "weaviate-client==4.25.1",
+]
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
