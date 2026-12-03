@@ -5,6 +5,10 @@ description = "Runnable exercises for the AI Engineer Course"
 requires-python = ">=3.11"
 dependencies = [
     "chromadb==1.5.9",
+    "langchain==1.5.2",
+    "langchain-chroma==1.2.0",
+    "langchain-ollama==1.2.0",
+    "langchain-text-splitters==1.2.0",
     "litellm>=1.70",
     "pgvector==0.5.1",
     "pinecone==10.3.0",
