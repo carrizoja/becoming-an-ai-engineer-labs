@@ -1,0 +1,44 @@
+# Local vector databases for Module 2, lesson 4 and lesson 6.
+#   Start: docker compose -f module-02-rag-vector-databases/docker-compose.yml up -d
+#   Stop:  docker compose -f module-02-rag-vector-databases/docker-compose.yml down
+#   Reset data too: add -v to the stop command (deletes this file's volumes only).
+# Host ports avoid the usual 5432 and 8080; change them with PG_PORT and WEAVIATE_PORT
+# (and pass the same variables to the exercises).
+name: rag-module-02
+
+services:
+  pgvector:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: rag
+    ports:
+      - "${PG_PORT:-5433}:5432"
+    volumes:
+      - pgvector-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.33.0
+    command: ["--host", "0.0.0.0", "--port", "8080", "--scheme", "http"]
+    environment:
+      # Bring your own vectors: no vectorizer module, the exercises send the embeddings.
+      DEFAULT_VECTORIZER_MODULE: none
+      ENABLE_MODULES: ""
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: /var/lib/weaviate
+      CLUSTER_HOSTNAME: node1
+    ports:
+      - "${WEAVIATE_PORT:-8090}:8080"
+      - "${WEAVIATE_GRPC_PORT:-50051}:50051"
+    volumes:
+      - weaviate-data:/var/lib/weaviate
+
+volumes:
+  pgvector-data:
+  weaviate-data:
