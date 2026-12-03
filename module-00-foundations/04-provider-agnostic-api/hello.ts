@@ -1,7 +1,7 @@
 // Hello, model: stream one answer from an LLM with the AI SDK.
 //
-// Run (Ollama, free):     node module-00-foundations/01-hello-model/hello.ts
-// Run (hosted, own key):  MODEL=openai:gpt-4.1-mini node --env-file=.env module-00-foundations/01-hello-model/hello.ts
+// Run (Ollama, free):     node module-00-foundations/04-provider-agnostic-api/hello.ts
+// Run (hosted, own key):  MODEL=openai:gpt-4.1-mini node --env-file=.env module-00-foundations/04-provider-agnostic-api/hello.ts
 import { createAnthropic } from '@ai-sdk/anthropic';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { createOpenAI } from '@ai-sdk/openai';

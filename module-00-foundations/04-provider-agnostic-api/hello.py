@@ -1,7 +1,7 @@
 """Hello, model: stream one answer from an LLM with LiteLLM.
 
-Run (Ollama, free):      uv run module-00-foundations/01-hello-model/hello.py
-Run (hosted, own key):   MODEL=openai/gpt-4.1-mini uv run module-00-foundations/01-hello-model/hello.py
+Run (Ollama, free):      uv run module-00-foundations/04-provider-agnostic-api/hello.py
+Run (hosted, own key):   MODEL=openai/gpt-4.1-mini uv run module-00-foundations/04-provider-agnostic-api/hello.py
 """
 
 import os

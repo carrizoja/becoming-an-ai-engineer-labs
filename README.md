@@ -53,8 +53,8 @@ npm install
 ## 3. Run your first exercise
 
 ```bash
-uv run module-00-foundations/01-hello-model/hello.py
-node module-00-foundations/01-hello-model/hello.ts
+uv run module-00-foundations/04-provider-agnostic-api/hello.py
+node module-00-foundations/04-provider-agnostic-api/hello.ts
 ```
 
 Both stream a one-sentence answer from Ollama. To use another model, prefix the command, for example `MODEL=ollama_chat/qwen2.5 uv run ...`.
@@ -63,7 +63,9 @@ Both stream a one-sentence answer from Ollama. To use another model, prefix the 
 
 ```
 module-00-foundations/
-  01-hello-model/        hello.py, hello.ts, README.md
+  01-what-is-an-llm/     one folder per lesson: a .py, a .ts, and a README.md
+  ...
+  05-local-models-with-ollama/
 module-01-prompt-engineering/
   ...
 ```
