@@ -351,6 +351,7 @@ dependencies = [
     { name = "llama-index-core" },
     { name = "llama-index-embeddings-ollama" },
     { name = "llama-index-llms-ollama" },
+    { name = "llama-index-vector-stores-chroma" },
     { name = "pgvector" },
     { name = "pinecone" },
     { name = "psycopg", extra = ["binary"] },
@@ -375,6 +376,7 @@ requires-dist = [
     { name = "llama-index-core", specifier = "==0.14.26" },
     { name = "llama-index-embeddings-ollama", specifier = "==0.11.0" },
     { name = "llama-index-llms-ollama", specifier = "==0.12.0" },
+    { name = "llama-index-vector-stores-chroma", specifier = "==0.7.0" },
     { name = "pgvector", specifier = "==0.5.1" },
     { name = "pinecone", specifier = "==10.3.0" },
     { name = "psycopg", extras = ["binary"], specifier = "==3.3.9" },
@@ -2101,6 +2103,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/0e/8e/611ef85e09aeb24dea347b7330fd12d1c24e40ad2a556f9c4ea450946989/llama_index_llms_ollama-0.12.0.tar.gz", hash = "sha256:813262d539dc8e02facf98e3cc3317c2cb8ae858cfb20ab30a4ad09091e4d0ec", size = 9131, upload-time = "2026-11-14T02:18:28.483Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b2/65/83678cd458bf5c6cf998a9a485f8931fd7644621b72d2f6c865400098056/llama_index_llms_ollama-0.12.0-py3-none-any.whl", hash = "sha256:5540c82a395e38db74caeed3d8fb5f4903b8ec12862d3881e6299735dd78b66d", size = 8800, upload-time = "2026-11-14T02:18:27.247Z" },
+]
+
+[[package]]
+name = "llama-index-vector-stores-chroma"
+version = "0.7.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "chromadb" },
+    { name = "llama-index-core" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ff/91/d055274a3aa843b76526f918846cf12671c14fceaf4d97090453201ab2de/llama_index_vector_stores_chroma-0.7.0.tar.gz", hash = "sha256:13cd4cf782be25cdbd772ccd7b05a8bc79eb4d41b32446a8e7e0d4b32245aa20", size = 8250, upload-time = "2026-11-14T02:36:53.868Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c0/f9/cb11c666a692be8a86e5203860dc5772a1f8147cd5e97f03094195f8d4e5/llama_index_vector_stores_chroma-0.7.0-py3-none-any.whl", hash = "sha256:bd5400a02842756aa3a7201ba27c8d8b9132620b8522e670683519f0dd75261d", size = 8074, upload-time = "2026-11-14T02:36:53.035Z" },
 ]
 
 [[package]]

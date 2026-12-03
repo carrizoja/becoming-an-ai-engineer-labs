@@ -13,6 +13,7 @@ dependencies = [
     "llama-index-core==0.14.26",
     "llama-index-embeddings-ollama==0.11.0",
     "llama-index-llms-ollama==0.12.0",
+    "llama-index-vector-stores-chroma==0.7.0",
     "pgvector==0.5.1",
     "pinecone==10.3.0",
     "psycopg[binary]==3.3.9",
