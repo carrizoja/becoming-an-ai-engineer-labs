@@ -10,6 +10,7 @@ dependencies = [
     "langchain-ollama==1.2.0",
     "langchain-text-splitters==1.2.0",
     "litellm>=1.70",
+    "llama-index-core==0.14.26",
     "pgvector==0.5.1",
     "pinecone==10.3.0",
     "psycopg[binary]==3.3.9",
