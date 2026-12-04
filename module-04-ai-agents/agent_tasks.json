@@ -1,0 +1,95 @@
+[
+  {
+    "id": "greeting",
+    "kind": "no_tool",
+    "request": "Hi there! How are you today?",
+    "expected_sections": [],
+    "step_budget": 1
+  },
+  {
+    "id": "thanks",
+    "kind": "no_tool",
+    "request": "Thanks, that explanation was really clear. Have a good evening!",
+    "expected_sections": [],
+    "step_budget": 1
+  },
+  {
+    "id": "small-talk",
+    "kind": "no_tool",
+    "request": "Good morning! I'm excited to keep studying today.",
+    "expected_sections": [],
+    "step_budget": 1
+  },
+  {
+    "id": "temperature",
+    "kind": "one_search",
+    "request": "What does the temperature setting control when a model generates text?",
+    "expected_sections": ["what-is-an-llm--temperature-how-much-randomness-you-allow"],
+    "step_budget": 2
+  },
+  {
+    "id": "count-tokens",
+    "kind": "one_search",
+    "request": "What is the reliable way to count tokens, according to the course?",
+    "expected_sections": ["tokens-and-context-windows--count-tokens-the-reliable-way"],
+    "step_budget": 2
+  },
+  {
+    "id": "schema-truth",
+    "kind": "one_search",
+    "request": "What does a JSON schema not guarantee about a model's structured output?",
+    "expected_sections": ["structured-output--schemas-constrain-shape-not-truth"],
+    "step_budget": 2
+  },
+  {
+    "id": "good-tools",
+    "kind": "one_search",
+    "request": "What makes a tool definition good, according to the tool calling lesson?",
+    "expected_sections": ["tool-calling-basics--writing-good-tools"],
+    "step_budget": 2
+  },
+  {
+    "id": "pass-rate",
+    "kind": "one_search",
+    "request": "How do I run a table of prompt test cases and compute a pass rate?",
+    "expected_sections": ["testing-prompts--run-the-table-and-compute-a-pass-rate"],
+    "step_budget": 2
+  },
+  {
+    "id": "temperature-vs-testing",
+    "kind": "two_searches",
+    "request": "Compare what the course says temperature does with how it says to test prompts whose output changes between runs.",
+    "expected_sections": [
+      "what-is-an-llm--temperature-how-much-randomness-you-allow",
+      "testing-prompts--living-with-nondeterminism"
+    ],
+    "step_budget": 3
+  },
+  {
+    "id": "structured-vs-tools",
+    "kind": "two_searches",
+    "request": "Compare how structured output enforcement works with how a tool call works.",
+    "expected_sections": [
+      "structured-output--how-enforcement-actually-works",
+      "tool-calling-basics--how-a-tool-call-works"
+    ],
+    "step_budget": 3
+  },
+  {
+    "id": "cold-start-vs-budget",
+    "kind": "two_searches",
+    "request": "What does the course say about cold starts with Ollama, and how does it suggest budgeting the context window?",
+    "expected_sections": [
+      "local-models-with-ollama--cold-starts-and-the-context-window",
+      "tokens-and-context-windows--budgeting-the-context-window"
+    ],
+    "step_budget": 3
+  },
+  {
+    "id": "kubernetes",
+    "kind": "unanswerable",
+    "request": "How does the course recommend deploying agents to a Kubernetes cluster?",
+    "expected_sections": [],
+    "step_budget": 3
+  }
+]

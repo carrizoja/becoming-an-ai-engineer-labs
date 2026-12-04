@@ -86,6 +86,37 @@ From Module 2 on, exercises are Python-only. They need:
 
    The exercises create a serverless index named `ai-engineer-course-rag` (aws, us-east-1) on first use. Without a key, Pinecone is skipped with a one-line message.
 
+## 5. Module 4 setup: agents
+
+Module 4 builds on Module 2: it needs `nomic-embed-text` (above) and imports Module 2's `rag` package through [`module-04-ai-agents/bootstrap.py`](module-04-ai-agents/bootstrap.py), so nothing is copied. No Docker is needed; every agent searches Chroma.
+
+1. The chat model, once:
+
+   ```bash
+   ollama pull llama3.1:8b
+   ```
+
+   Module 4 uses `llama3.1:8b` at temperature 0 for every agent. The [spike](module-04-ai-agents/spike.py) measured why: `llama3.2` (3B) searched successfully on 0 of 18 answerable questions, while `llama3.1:8b` searched on 18 of 18 with valid arguments every time. `llama3.2` stays the faithfulness judge, as in Module 2, so scores stay comparable. Override the agent model with `MODEL=...`.
+
+2. The pinned framework versions come with `uv sync`:
+
+   | Package | Version |
+   |---------|---------|
+   | `langchain` | 1.5.2 |
+   | `langchain-chroma` | 1.2.0 |
+   | `langchain-ollama` | 1.2.0 |
+   | `langgraph` | 1.2.25 |
+
+3. Run an exercise from the repository root, for example:
+
+   ```bash
+   uv run module-04-ai-agents/01-agent-loop/agent_loop.py
+   ```
+
+   Agents make several model calls per question, so the longer exercises print their progress. On a laptop, `02` and `03` take several minutes, `04` about 7, and `05` about 1. Shorter probes: `MAX_QUESTIONS=3` for `03`, and `MAX_TASKS=3` or `VERSIONS=hand-written` for `04`.
+
+The deterministic tests need no model: `uv run pytest module-04-ai-agents/tests`.
+
 ## Coverage matrix
 
 Where each tool and technique runs. Links go to the exercise folder.
@@ -103,6 +134,11 @@ Where each tool and technique runs. Links go to the exercise folder.
 | Citations and structured output | [module-02 · 05-grounded-answers](module-02-rag-vector-databases/05-grounded-answers/) |
 | recall@k | [module-02 · 06-evaluating-rag](module-02-rag-vector-databases/06-evaluating-rag/) |
 | LLM-as-judge | [module-02 · 06-evaluating-rag](module-02-rag-vector-databases/06-evaluating-rag/) |
+| Agent loop (state, tool registry, step cap) | [module-04 · 01-agent-loop](module-04-ai-agents/01-agent-loop/) |
+| Retrieval as a tool | [module-04 · 02-retrieval-as-a-tool](module-04-ai-agents/02-retrieval-as-a-tool/) |
+| LangGraph (`create_agent`, `StateGraph`) | [module-04 · 03-agents-with-langgraph](module-04-ai-agents/03-agents-with-langgraph/) |
+| Trajectory evaluation | [module-04 · 04-evaluating-agents](module-04-ai-agents/04-evaluating-agents/) |
+| Agent guardrails (model-call cap, human approval, injection) | [module-04 · 05-agent-guardrails](module-04-ai-agents/05-agent-guardrails/) |
 
 ## Layout
 
@@ -119,4 +155,11 @@ module-02-rag-vector-databases/
   ...
   06-evaluating-rag/
   docker-compose.yml     pgvector and Weaviate
+module-04-ai-agents/
+  bootstrap.py           imports Module 2's rag package
+  agent_tasks.json       labelled tasks for trajectory evaluation
+  01-agent-loop/         one folder per lesson: a .py
+  ...
+  05-agent-guardrails/
+  tests/                 deterministic tests, no model needed
 ```
