@@ -32,7 +32,7 @@
         "total": 18
       },
       "raw_score_example": 0.6877502147306361,
-      "raw_score_meaning": "cosine similarity; higher is closer"
+      "raw_score_meaning": "exp(-cosine distance); higher is closer, not a cosine similarity"
     },
     "defaults": {
       "baseline_79_chunks": {

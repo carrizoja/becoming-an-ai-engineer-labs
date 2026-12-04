@@ -133,7 +133,7 @@ def run_llamaindex(chunks: list[Chunk], questions: list[Question]) -> tuple[dict
         "retrieval": score_dict(score_retrieval(rows, K)),
         "section_level": section_hits([(q, [value.rsplit("--", 1)[0] for value in ids]) for q, ids in rows]),
         "raw_score_example": first_score,
-        "raw_score_meaning": "cosine similarity; higher is closer",
+        "raw_score_meaning": "exp(-cosine distance); higher is closer, not a cosine similarity",
     }, index
 
 

@@ -6,6 +6,7 @@ Module 2's pipeline rebuilt with LangChain and LlamaIndex, on the same 79 chunks
 |--------|---------------|-------|
 | [01-what-frameworks-replace](01-what-frameworks-replace/) | Module 2's steps mapped onto both frameworks, and what their defaults hide | Nothing beyond `uv sync` |
 | [02-rag-with-langchain](02-rag-with-langchain/) | The same chunks in Chroma through LangChain, a retrieve-then-answer chain, and Module 2's scores | Ollama |
+| [03-rag-with-llamaindex](03-rag-with-llamaindex/) | The same chunks through LlamaIndex's CitationQueryEngine, with its built-in prompt and with Module 2's | Ollama |
 
 ## Shared code
 
