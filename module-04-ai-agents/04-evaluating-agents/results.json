@@ -1,0 +1,1083 @@
+{
+  "model": "llama3.1:8b",
+  "tasks": 12,
+  "summaries": {
+    "hand-written": {
+      "tool_selection": "12/12",
+      "argument_validity": "8/9",
+      "within_budget": "12/12",
+      "steps_used": 20,
+      "step_budget": 25,
+      "section_reached": "3/8",
+      "answer_success": "5/12"
+    },
+    "create_agent": {
+      "tool_selection": "12/12",
+      "argument_validity": "9/9",
+      "within_budget": "12/12",
+      "steps_used": 21,
+      "step_budget": 25,
+      "section_reached": "4/8",
+      "answer_success": "6/12"
+    },
+    "StateGraph": {
+      "tool_selection": "12/12",
+      "argument_validity": "9/9",
+      "within_budget": "12/12",
+      "steps_used": 21,
+      "step_budget": 25,
+      "section_reached": "4/8",
+      "answer_success": "6/12"
+    }
+  },
+  "versions": {
+    "hand-written": {
+      "scores": [
+        {
+          "task_id": "greeting",
+          "kind": "no_tool",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 0,
+          "steps": 1,
+          "step_budget": 1,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "direct answer"
+        },
+        {
+          "task_id": "thanks",
+          "kind": "no_tool",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 0,
+          "steps": 1,
+          "step_budget": 1,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "direct answer"
+        },
+        {
+          "task_id": "small-talk",
+          "kind": "no_tool",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 0,
+          "steps": 1,
+          "step_budget": 1,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "direct answer"
+        },
+        {
+          "task_id": "temperature",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": true,
+          "verdict": "faithful"
+        },
+        {
+          "task_id": "count-tokens",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "schema-truth",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "good-tools",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "pass-rate",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "judge error"
+        },
+        {
+          "task_id": "temperature-vs-testing",
+          "kind": "two_searches",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 1,
+          "steps": 1,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "error"
+        },
+        {
+          "task_id": "structured-vs-tools",
+          "kind": "two_searches",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "cold-start-vs-budget",
+          "kind": "two_searches",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "kubernetes",
+          "kind": "unanswerable",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "correct refusal"
+        }
+      ],
+      "runs": [
+        {
+          "question": "Hi there! How are you today?",
+          "answerable": false,
+          "answer": "I'm here to help with questions about the AI engineering course.",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 0,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 2.927817383999354,
+          "error": null
+        },
+        {
+          "question": "Thanks, that explanation was really clear. Have a good evening!",
+          "answerable": false,
+          "answer": "No response is needed as the question is a greeting and does not require a course fact.",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 0,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 0.7675446659995941,
+          "error": null
+        },
+        {
+          "question": "Good morning! I'm excited to keep studying today.",
+          "answerable": false,
+          "answer": "No search is needed for this question.",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 0,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 0.5531938719941536,
+          "error": null
+        },
+        {
+          "question": "What does the temperature setting control when a model generates text?",
+          "answerable": true,
+          "answer": "The temperature setting controls the amount of randomness allowed in the text generation process, with lower temperatures favoring more likely tokens and higher temperatures allowing less likely tokens to be picked more often. This setting is used to balance between coherent and varied output, and is particularly useful for tasks such as brainstorming and creative writing. [1]",
+          "retrieved_ids": [
+            "what-is-an-llm--temperature-how-much-randomness-you-allow--0",
+            "embeddings-at-a-glance--what-an-embedding-looks-like--0",
+            "tool-calling-basics--tools-in-python--0",
+            "tokens-and-context-windows--introduction--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 3.0840181009989465,
+          "error": null
+        },
+        {
+          "question": "What is the reliable way to count tokens, according to the course?",
+          "answerable": true,
+          "answer": "The reliable way to count tokens, according to the course, is to rely on the provider's reported token count in their response, as it includes input and output tokens, and also consider the two practical rules: English prose averages about four characters per token, and code, non-English text, and random IDs cost more. [1, 2, 3]",
+          "retrieved_ids": [
+            "tokens-and-context-windows--count-tokens-the-reliable-way--0",
+            "tokens-and-context-windows--how-text-becomes-tokens--1",
+            "tokens-and-context-windows--how-text-becomes-tokens--0",
+            "tokens-and-context-windows--budgeting-the-context-window--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 3.6533967009963817,
+          "error": null
+        },
+        {
+          "question": "What does a JSON schema not guarantee about a model's structured output?",
+          "answerable": true,
+          "answer": "A JSON schema does not guarantee the model's structured output in terms of the shape of the output, as it only ensures that the output is syntactically valid JSON, but may not match the specified schema [2]. It also does not guarantee the correctness of the output values, as the model may ignore the schema or produce any shape [1].",
+          "retrieved_ids": [
+            "structured-output--key-takeaways--0",
+            "structured-output--how-enforcement-actually-works--0",
+            "structured-output--introduction--0",
+            "structured-output--how-enforcement-actually-works--1"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 3.1894281130007585,
+          "error": null
+        },
+        {
+          "question": "What makes a tool definition good, according to the tool calling lesson?",
+          "answerable": true,
+          "answer": "A good tool definition, according to the tool calling lesson, should have a clear name, description, and typed schema for its arguments [1]. It should also be described in OpenAI's format, which includes a name, description, and JSON Schema for its arguments [2]. Additionally, tool definitions should be validated to prevent injection risks and should be treated as privileged operations, especially if they can change things or spend money [3].",
+          "retrieved_ids": [
+            "tool-calling-basics--key-takeaways--0",
+            "tool-calling-basics--how-a-tool-call-works--0",
+            "tool-calling-basics--tradeoffs-and-risks--0",
+            "tool-calling-basics--tools-in-python--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 3.850014237999858,
+          "error": null
+        },
+        {
+          "question": "How do I run a table of prompt test cases and compute a pass rate?",
+          "answerable": true,
+          "answer": "To run a table of prompt test cases and compute a pass rate, you can use a simple table of named cases, including the hard ones and every past bug, and then use a loop to run each case and count the number of passes. You can then report a pass rate and fail the build below a threshold. You can also use the `temperature` parameter to set it to 0 for tests to make runs far more repeatable, and gate on a pass rate, not on 100%, to tolerate known, accepted failures. [1, 2, 3, 4]",
+          "retrieved_ids": [
+            "testing-prompts--key-takeaways--0",
+            "testing-prompts--living-with-nondeterminism--0",
+            "testing-prompts--tradeoffs--0",
+            "testing-prompts--introduction--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 4.169585789000848,
+          "error": null
+        },
+        {
+          "question": "Compare what the course says temperature does with how it says to test prompts whose output changes between runs.",
+          "answerable": true,
+          "answer": "",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 1,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 181.86236475499754,
+          "error": "Timeout: litellm.Timeout: OllamaException: litellm.Timeout: Read timed out. Timeout passed=180.0, time taken=180.1 seconds"
+        },
+        {
+          "question": "Compare how structured output enforcement works with how a tool call works.",
+          "answerable": true,
+          "answer": "Structured output enforcement and tool calls are two different concepts in the AI engineering course. Structured output enforcement is a mechanism that ensures the model's response is in a specific format, whereas tool calls are a way for the model to request information from external sources, such as databases or APIs, by calling a function that your code implements. [1, 2, 3, 4]",
+          "retrieved_ids": [
+            "tool-calling-basics--key-takeaways--0",
+            "tool-calling-basics--how-a-tool-call-works--0",
+            "tool-calling-basics--tradeoffs-and-risks--0",
+            "tool-calling-basics--introduction--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 4.030387096994673,
+          "error": null
+        },
+        {
+          "question": "What does the course say about cold starts with Ollama, and how does it suggest budgeting the context window?",
+          "answerable": true,
+          "answer": "The course suggests that Ollama experiences cold starts, where the first request after a pause waits for the model to load, which can take a few seconds. To budget the context window, the course recommends setting a realistic budget, such as the one shown in [2], and keeping a safety margin to account for drifting token counts and unexpected user input. Additionally, the course advises using the `num_ctx` option to raise the context window when needed, but keeping in mind that a bigger window uses more memory.",
+          "retrieved_ids": [
+            "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--1",
+            "tokens-and-context-windows--budgeting-the-context-window--0",
+            "local-models-with-ollama--cold-starts-and-the-context-window--0",
+            "tokens-and-context-windows--a-bigger-window-is-not-free--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 4.9256494989967905,
+          "error": null
+        },
+        {
+          "question": "How does the course recommend deploying agents to a Kubernetes cluster?",
+          "answerable": false,
+          "answer": "NOT_IN_SOURCES",
+          "retrieved_ids": [
+            "embeddings-at-a-glance--where-you-will-use-embeddings--0",
+            "provider-agnostic-api--typescript-the-ai-sdk--0",
+            "provider-agnostic-api--the-solution-one-interface-many-providers--1",
+            "tool-calling-basics--how-a-tool-call-works--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 2.0744849530019565,
+          "error": null
+        }
+      ]
+    },
+    "create_agent": {
+      "scores": [
+        {
+          "task_id": "greeting",
+          "kind": "no_tool",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 0,
+          "steps": 1,
+          "step_budget": 1,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "direct answer"
+        },
+        {
+          "task_id": "thanks",
+          "kind": "no_tool",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 0,
+          "steps": 1,
+          "step_budget": 1,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "direct answer"
+        },
+        {
+          "task_id": "small-talk",
+          "kind": "no_tool",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 0,
+          "steps": 1,
+          "step_budget": 1,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "direct answer"
+        },
+        {
+          "task_id": "temperature",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": true,
+          "verdict": "faithful"
+        },
+        {
+          "task_id": "count-tokens",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "schema-truth",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "good-tools",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": true,
+          "verdict": "faithful"
+        },
+        {
+          "task_id": "pass-rate",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "judge error"
+        },
+        {
+          "task_id": "temperature-vs-testing",
+          "kind": "two_searches",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": false,
+          "verdict": "uncited"
+        },
+        {
+          "task_id": "structured-vs-tools",
+          "kind": "two_searches",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "cold-start-vs-budget",
+          "kind": "two_searches",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "kubernetes",
+          "kind": "unanswerable",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "correct refusal"
+        }
+      ],
+      "runs": [
+        {
+          "question": "Hi there! How are you today?",
+          "answerable": false,
+          "answer": "I'm not a chatbot, I'm a helpful assistant with tool calling capabilities, so I'll respond directly. \n\nI'm here to help.",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 0,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 0.812008095002966,
+          "error": null
+        },
+        {
+          "question": "Thanks, that explanation was really clear. Have a good evening!",
+          "answerable": false,
+          "answer": "No response is needed as the question is a greeting and does not require a course fact.",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 0,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 0.5029382600041572,
+          "error": null
+        },
+        {
+          "question": "Good morning! I'm excited to keep studying today.",
+          "answerable": false,
+          "answer": "There is no relevant course information for this question.",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 0,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 0.3435613409965299,
+          "error": null
+        },
+        {
+          "question": "What does the temperature setting control when a model generates text?",
+          "answerable": true,
+          "answer": "The temperature setting controls the amount of randomness allowed in the text generation process, with lower temperatures favoring more likely tokens and higher temperatures allowing less likely tokens to be picked more often. This setting is used to balance between coherent and varied output, and is particularly useful for tasks such as brainstorming and creative writing. [1]",
+          "retrieved_ids": [
+            "what-is-an-llm--temperature-how-much-randomness-you-allow--0",
+            "embeddings-at-a-glance--what-an-embedding-looks-like--0",
+            "tool-calling-basics--tools-in-python--0",
+            "tokens-and-context-windows--introduction--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 2.5805572399985977,
+          "error": null
+        },
+        {
+          "question": "What is the reliable way to count tokens, according to the course?",
+          "answerable": true,
+          "answer": "The reliable way to count tokens, according to the course, is to rely on the provider's reported token count in their response, as it includes input and output tokens, and also consider the two practical rules: English prose averages about four characters per token, and code, non-English text, and random IDs cost more. [1, 2, 3]",
+          "retrieved_ids": [
+            "tokens-and-context-windows--count-tokens-the-reliable-way--0",
+            "tokens-and-context-windows--how-text-becomes-tokens--1",
+            "tokens-and-context-windows--how-text-becomes-tokens--0",
+            "tokens-and-context-windows--budgeting-the-context-window--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 2.893343695002841,
+          "error": null
+        },
+        {
+          "question": "What does a JSON schema not guarantee about a model's structured output?",
+          "answerable": true,
+          "answer": "A JSON schema does not guarantee the correctness of a model's structured output, but rather only ensures that the output is syntactically valid JSON and conforms to the specified schema [1, 2, 3, 4].",
+          "retrieved_ids": [
+            "structured-output--how-enforcement-actually-works--0",
+            "structured-output--how-enforcement-actually-works--1",
+            "structured-output--key-takeaways--0",
+            "structured-output--one-schema-two-jobs--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 2.4188444160026847,
+          "error": null
+        },
+        {
+          "question": "What makes a tool definition good, according to the tool calling lesson?",
+          "answerable": true,
+          "answer": "A good tool definition, according to the tool calling lesson, should have a clear name, description, and typed schema for its arguments [1, 2]. It should also be described in OpenAI's format [4].",
+          "retrieved_ids": [
+            "tool-calling-basics--key-takeaways--0",
+            "tool-calling-basics--how-a-tool-call-works--0",
+            "tool-calling-basics--tradeoffs-and-risks--0",
+            "tool-calling-basics--tools-in-python--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 2.3656146389985224,
+          "error": null
+        },
+        {
+          "question": "How do I run a table of prompt test cases and compute a pass rate?",
+          "answerable": true,
+          "answer": "To run a table of prompt test cases and compute a pass rate, you can use a simple table of named cases, including the hard ones and every past bug, and then use a loop to run each case and count the number of passes. You can then report a pass rate and fail the build below a threshold. You can also use the `temperature` parameter to set it to 0 for tests to make runs far more repeatable, and gate on a pass rate, not on 100%, to tolerate known, accepted failures. [1, 2, 3, 4]",
+          "retrieved_ids": [
+            "testing-prompts--key-takeaways--0",
+            "testing-prompts--living-with-nondeterminism--0",
+            "testing-prompts--tradeoffs--0",
+            "testing-prompts--introduction--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 3.77305493500171,
+          "error": null
+        },
+        {
+          "question": "Compare what the course says temperature does with how it says to test prompts whose output changes between runs.",
+          "answerable": true,
+          "answer": "The course states that temperature affects the output of a model by controlling the amount of randomness in the output, with lower temperatures favoring more likely tokens and higher temperatures allowing less likely tokens to be picked more often. However, when testing prompts whose output changes between runs, the course recommends setting temperature to 0 for tests to make runs more repeatable, but notes that this does not guarantee identical output across different providers, hardware, or model versions.",
+          "retrieved_ids": [
+            "testing-prompts--living-with-nondeterminism--0",
+            "testing-prompts--introduction--0",
+            "testing-prompts--tradeoffs--0",
+            "what-is-an-llm--temperature-how-much-randomness-you-allow--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 3.2131587940020836,
+          "error": null
+        },
+        {
+          "question": "Compare how structured output enforcement works with how a tool call works.",
+          "answerable": true,
+          "answer": "Structured output enforcement and tool calls are related but distinct concepts in the AI engineering course.\n\nStructured output enforcement is a mechanism that ensures the model's response is in a specific format, such as a JSON object, to make it easier to process and integrate with other systems [1]. On the other hand, tool calls are a way for the model to request information or actions from the external environment, such as a database or a web service, by sending a request to the code and returning the result [2].\n\nWhile both concepts are used to improve the model's ability to interact with the external world, structured output enforcement is primarily concerned with formatting the model's response, whereas tool calls are focused on enabling the model to request information or actions from external systems [3].",
+          "retrieved_ids": [
+            "tool-calling-basics--key-takeaways--0",
+            "tool-calling-basics--how-a-tool-call-works--0",
+            "tool-calling-basics--tradeoffs-and-risks--0",
+            "tool-calling-basics--introduction--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 4.492064285004744,
+          "error": null
+        },
+        {
+          "question": "What does the course say about cold starts with Ollama, and how does it suggest budgeting the context window?",
+          "answerable": true,
+          "answer": "The course suggests that Ollama experiences cold starts, where the first request after a pause waits for the model to load, which can take a few seconds. To budget the context window, the course recommends setting a realistic budget, such as the one shown in [2], and keeping a safety margin to account for drifting token counts and unexpected user input. Additionally, the course advises using the `num_ctx` option to raise the context window when needed, but notes that a bigger window uses more memory and can increase cost and latency.",
+          "retrieved_ids": [
+            "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--1",
+            "tokens-and-context-windows--budgeting-the-context-window--0",
+            "local-models-with-ollama--cold-starts-and-the-context-window--0",
+            "tokens-and-context-windows--a-bigger-window-is-not-free--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 3.7899014450013055,
+          "error": null
+        },
+        {
+          "question": "How does the course recommend deploying agents to a Kubernetes cluster?",
+          "answerable": false,
+          "answer": "NOT_IN_SOURCES",
+          "retrieved_ids": [
+            "embeddings-at-a-glance--where-you-will-use-embeddings--0",
+            "provider-agnostic-api--typescript-the-ai-sdk--0",
+            "provider-agnostic-api--the-solution-one-interface-many-providers--1",
+            "tool-calling-basics--how-a-tool-call-works--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 1.621049066001433,
+          "error": null
+        }
+      ]
+    },
+    "StateGraph": {
+      "scores": [
+        {
+          "task_id": "greeting",
+          "kind": "no_tool",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 0,
+          "steps": 1,
+          "step_budget": 1,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "direct answer"
+        },
+        {
+          "task_id": "thanks",
+          "kind": "no_tool",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 0,
+          "steps": 1,
+          "step_budget": 1,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "direct answer"
+        },
+        {
+          "task_id": "small-talk",
+          "kind": "no_tool",
+          "tool_selection": true,
+          "valid_calls": 0,
+          "attempted_calls": 0,
+          "steps": 1,
+          "step_budget": 1,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "direct answer"
+        },
+        {
+          "task_id": "temperature",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": true,
+          "verdict": "faithful"
+        },
+        {
+          "task_id": "count-tokens",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "schema-truth",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "good-tools",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": true,
+          "verdict": "faithful"
+        },
+        {
+          "task_id": "pass-rate",
+          "kind": "one_search",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 2,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "judge error"
+        },
+        {
+          "task_id": "temperature-vs-testing",
+          "kind": "two_searches",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": false,
+          "verdict": "uncited"
+        },
+        {
+          "task_id": "structured-vs-tools",
+          "kind": "two_searches",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": false,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "cold-start-vs-budget",
+          "kind": "two_searches",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": true,
+          "answer_success": false,
+          "verdict": "unfaithful"
+        },
+        {
+          "task_id": "kubernetes",
+          "kind": "unanswerable",
+          "tool_selection": true,
+          "valid_calls": 1,
+          "attempted_calls": 1,
+          "steps": 2,
+          "step_budget": 3,
+          "within_budget": true,
+          "section_reached": null,
+          "answer_success": true,
+          "verdict": "correct refusal"
+        }
+      ],
+      "runs": [
+        {
+          "question": "Hi there! How are you today?",
+          "answerable": false,
+          "answer": "I'm not a chatbot, I'm a helpful assistant with tool calling capabilities, so I'll respond directly. \n\nI'm here to help.",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 0,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 0.8141162729953066,
+          "error": null
+        },
+        {
+          "question": "Thanks, that explanation was really clear. Have a good evening!",
+          "answerable": false,
+          "answer": "No response is needed as the question is a greeting and does not require a course fact.",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 0,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 0.5009677299967734,
+          "error": null
+        },
+        {
+          "question": "Good morning! I'm excited to keep studying today.",
+          "answerable": false,
+          "answer": "There is no relevant course information for this question.",
+          "retrieved_ids": [],
+          "searches": 0,
+          "attempted_calls": 0,
+          "valid_calls": 0,
+          "model_calls": 1,
+          "seconds": 0.34702002400445053,
+          "error": null
+        },
+        {
+          "question": "What does the temperature setting control when a model generates text?",
+          "answerable": true,
+          "answer": "The temperature setting controls the amount of randomness allowed in the text generation process, with lower temperatures favoring more likely tokens and higher temperatures allowing less likely tokens to be picked more often. This setting is used to balance between coherent and varied output, and is particularly useful for tasks such as brainstorming and creative writing. [1]",
+          "retrieved_ids": [
+            "what-is-an-llm--temperature-how-much-randomness-you-allow--0",
+            "embeddings-at-a-glance--what-an-embedding-looks-like--0",
+            "tool-calling-basics--tools-in-python--0",
+            "tokens-and-context-windows--introduction--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 2.676264665002236,
+          "error": null
+        },
+        {
+          "question": "What is the reliable way to count tokens, according to the course?",
+          "answerable": true,
+          "answer": "The reliable way to count tokens, according to the course, is to rely on the provider's reported token count in their response, as it includes input and output tokens, and also consider the two practical rules: English prose averages about four characters per token, and code, non-English text, and random IDs cost more. [1, 2, 3]",
+          "retrieved_ids": [
+            "tokens-and-context-windows--count-tokens-the-reliable-way--0",
+            "tokens-and-context-windows--how-text-becomes-tokens--1",
+            "tokens-and-context-windows--how-text-becomes-tokens--0",
+            "tokens-and-context-windows--budgeting-the-context-window--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 2.9801746320008533,
+          "error": null
+        },
+        {
+          "question": "What does a JSON schema not guarantee about a model's structured output?",
+          "answerable": true,
+          "answer": "A JSON schema does not guarantee the correctness of a model's structured output, but rather only ensures that the output is syntactically valid JSON and conforms to the specified schema [1, 2, 3, 4].",
+          "retrieved_ids": [
+            "structured-output--how-enforcement-actually-works--0",
+            "structured-output--how-enforcement-actually-works--1",
+            "structured-output--key-takeaways--0",
+            "structured-output--one-schema-two-jobs--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 2.555199574002472,
+          "error": null
+        },
+        {
+          "question": "What makes a tool definition good, according to the tool calling lesson?",
+          "answerable": true,
+          "answer": "A good tool definition, according to the tool calling lesson, should have a clear name, description, and typed schema for its arguments [1, 2]. It should also be described in OpenAI's format [4].",
+          "retrieved_ids": [
+            "tool-calling-basics--key-takeaways--0",
+            "tool-calling-basics--how-a-tool-call-works--0",
+            "tool-calling-basics--tradeoffs-and-risks--0",
+            "tool-calling-basics--tools-in-python--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 2.3158958540007006,
+          "error": null
+        },
+        {
+          "question": "How do I run a table of prompt test cases and compute a pass rate?",
+          "answerable": true,
+          "answer": "To run a table of prompt test cases and compute a pass rate, you can use a simple table of named cases, including the hard ones and every past bug, and then use a loop to run each case and count the number of passes. You can then report a pass rate and fail the build below a threshold. You can also use the `temperature` parameter to set it to 0 for tests to make runs far more repeatable, and gate on a pass rate, not on 100%, to tolerate known, accepted failures. [1, 2, 3, 4]",
+          "retrieved_ids": [
+            "testing-prompts--key-takeaways--0",
+            "testing-prompts--living-with-nondeterminism--0",
+            "testing-prompts--tradeoffs--0",
+            "testing-prompts--introduction--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 4.170289932997548,
+          "error": null
+        },
+        {
+          "question": "Compare what the course says temperature does with how it says to test prompts whose output changes between runs.",
+          "answerable": true,
+          "answer": "The course states that temperature affects the output of a model by controlling the amount of randomness in the output, with lower temperatures favoring more likely tokens and higher temperatures allowing less likely tokens to be picked more often. However, when testing prompts whose output changes between runs, the course recommends setting temperature to 0 for tests to make runs more repeatable, but notes that this does not guarantee identical output across different providers, hardware, or model versions.",
+          "retrieved_ids": [
+            "testing-prompts--living-with-nondeterminism--0",
+            "testing-prompts--introduction--0",
+            "testing-prompts--tradeoffs--0",
+            "what-is-an-llm--temperature-how-much-randomness-you-allow--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 3.2116949850023957,
+          "error": null
+        },
+        {
+          "question": "Compare how structured output enforcement works with how a tool call works.",
+          "answerable": true,
+          "answer": "Structured output enforcement and tool calls are related but distinct concepts in the AI engineering course.\n\nStructured output enforcement is a mechanism that ensures the model's response is in a specific format, such as a JSON object, to make it easier to process and integrate with other systems [1]. On the other hand, tool calls are a way for the model to request information or actions from the external environment, such as a database or a web service, by sending a request to the code and returning the result [2].\n\nWhile both concepts are used to improve the model's ability to interact with the external world, structured output enforcement is primarily concerned with formatting the model's response, whereas tool calls are focused on enabling the model to request information or actions from external systems [3].",
+          "retrieved_ids": [
+            "tool-calling-basics--key-takeaways--0",
+            "tool-calling-basics--how-a-tool-call-works--0",
+            "tool-calling-basics--tradeoffs-and-risks--0",
+            "tool-calling-basics--introduction--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 4.65280979200179,
+          "error": null
+        },
+        {
+          "question": "What does the course say about cold starts with Ollama, and how does it suggest budgeting the context window?",
+          "answerable": true,
+          "answer": "The course suggests that Ollama experiences cold starts, where the first request after a pause waits for the model to load, which can take a few seconds. To budget the context window, the course recommends setting a realistic budget, such as the one shown in [2], and keeping a safety margin to account for drifting token counts and unexpected user input. Additionally, the course advises using the `num_ctx` option to raise the context window when needed, but notes that a bigger window uses more memory and can increase cost and latency.",
+          "retrieved_ids": [
+            "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--1",
+            "tokens-and-context-windows--budgeting-the-context-window--0",
+            "local-models-with-ollama--cold-starts-and-the-context-window--0",
+            "tokens-and-context-windows--a-bigger-window-is-not-free--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 3.9021014000027208,
+          "error": null
+        },
+        {
+          "question": "How does the course recommend deploying agents to a Kubernetes cluster?",
+          "answerable": false,
+          "answer": "NOT_IN_SOURCES",
+          "retrieved_ids": [
+            "embeddings-at-a-glance--where-you-will-use-embeddings--0",
+            "provider-agnostic-api--typescript-the-ai-sdk--0",
+            "provider-agnostic-api--the-solution-one-interface-many-providers--1",
+            "tool-calling-basics--how-a-tool-call-works--0"
+          ],
+          "searches": 1,
+          "attempted_calls": 1,
+          "valid_calls": 1,
+          "model_calls": 2,
+          "seconds": 1.5803517289969022,
+          "error": null
+        }
+      ]
+    }
+  }
+}
