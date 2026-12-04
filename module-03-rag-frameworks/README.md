@@ -7,6 +7,8 @@ Module 2's pipeline rebuilt with LangChain and LlamaIndex, on the same 79 chunks
 | [01-what-frameworks-replace](01-what-frameworks-replace/) | Module 2's steps mapped onto both frameworks, and what their defaults hide | Nothing beyond `uv sync` |
 | [02-rag-with-langchain](02-rag-with-langchain/) | The same chunks in Chroma through LangChain, a retrieve-then-answer chain, and Module 2's scores | Ollama |
 | [03-rag-with-llamaindex](03-rag-with-llamaindex/) | The same chunks through LlamaIndex's CitationQueryEngine, with its built-in prompt and with Module 2's | Ollama |
+| [04-framework-defaults](04-framework-defaults/) | Each framework's default splitter on Module 2's sections, scored at section level next to the baseline, and the default prompts | Ollama |
+| [05-typescript-bridge](05-typescript-bridge/) | **TypeScript.** The same chunks through LangChain.js into pgvector, with retrieval that matches the Python run | Ollama, Docker (pgvector) |
 
 ## Shared code
 
