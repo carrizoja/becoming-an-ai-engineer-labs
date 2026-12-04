@@ -9,6 +9,7 @@ dependencies = [
     "langchain-chroma==1.2.0",
     "langchain-ollama==1.2.0",
     "langchain-text-splitters==1.2.0",
+    "langgraph==1.2.25",
     "litellm>=1.70",
     "llama-index-core==0.14.26",
     "llama-index-embeddings-ollama==0.11.0",
