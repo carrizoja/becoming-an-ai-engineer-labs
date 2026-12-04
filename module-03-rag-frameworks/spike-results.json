@@ -1,0 +1,96 @@
+{
+  "run_date": "2026-12-03",
+  "python": {
+    "corpus_chunks": 79,
+    "questions": 19,
+    "answerable_questions": 18,
+    "models": {
+      "embedding": "nomic-embed-text",
+      "chat": "llama3.2"
+    },
+    "langchain": {
+      "retrieval": {
+        "recall_at_5": 0.75,
+        "hits": 14,
+        "total": 18
+      },
+      "section_level": {
+        "hits": 15,
+        "total": 18
+      },
+      "raw_score_example": 0.3743295669555664,
+      "raw_score_meaning": "cosine distance; lower is closer"
+    },
+    "llamaindex": {
+      "retrieval": {
+        "recall_at_5": 0.75,
+        "hits": 14,
+        "total": 18
+      },
+      "section_level": {
+        "hits": 15,
+        "total": 18
+      },
+      "raw_score_example": 0.6877502147306361,
+      "raw_score_meaning": "exp(-cosine distance); higher is closer, not a cosine similarity"
+    },
+    "defaults": {
+      "baseline_79_chunks": {
+        "hits": 15,
+        "total": 18
+      },
+      "langchain": {
+        "splitter": "RecursiveCharacterTextSplitter",
+        "chunk_size_characters": 4000,
+        "chunk_overlap_characters": 200,
+        "separators": [
+          "\n\n",
+          "\n",
+          " ",
+          ""
+        ],
+        "chunks": 68,
+        "section_level": {
+          "hits": 15,
+          "total": 18
+        }
+      },
+      "llamaindex": {
+        "splitter": "SentenceSplitter",
+        "chunk_size_tokens": 1024,
+        "chunk_overlap_tokens": 200,
+        "separator": " ",
+        "paragraph_separator": "\n\n\n",
+        "secondary_chunking_regex": "[^,.;。？！]+[,.;。？！]?|[,.;。？！]",
+        "chunks": 68,
+        "section_level": {
+          "hits": 15,
+          "total": 18
+        }
+      }
+    },
+    "llamaindex_citations": {
+      "available": true,
+      "citation_chunk_size": 512,
+      "citation_chunk_overlap": 20,
+      "qa_prompt": "Please provide an answer based solely on the provided sources. When referencing information from a source, cite the appropriate source(s) using their corresponding numbers. Every answer should include at least one source citation. Only cite a source when you are explicitly referencing it. If none of the sources are helpful, you should indicate that. For example:\nSource 1:\nThe sky is red in the evening and blue in the morning.\nSource 2:\nWater is wet when the sky is red.\nQuery: When is water wet?\nAnswer: Water will be wet when the sky is red [2], which occurs in the evening [1].\nNow it's your turn. Below are several numbered sources of information:\n------\n{context_str}\n------\nQuery: {query_str}\nAnswer: ",
+      "refine_prompt": "Please provide an answer based solely on the provided sources. When referencing information from a source, cite the appropriate source(s) using their corresponding numbers. Every answer should include at least one source citation. Only cite a source when you are explicitly referencing it. If none of the sources are helpful, you should indicate that. For example:\nSource 1:\nThe sky is red in the evening and blue in the morning.\nSource 2:\nWater is wet when the sky is red.\nQuery: When is water wet?\nAnswer: Water will be wet when the sky is red [2], which occurs in the evening [1].\nNow it's your turn. We have provided an existing answer: {existing_answer}Below are several numbered sources of information. Use them to refine the existing answer. If the provided sources are not helpful, you will repeat the existing answer.\nBegin refining!\n------\n{context_msg}\n------\nQuery: {query_str}\nAnswer: "
+    }
+  },
+  "typescript": {
+    "corpus_chunks": 79,
+    "questions": 19,
+    "retrieval": {
+      "recall_at_5": 0.75,
+      "hits": 14,
+      "total": 18
+    },
+    "id_type": {
+      "data_type": "uuid",
+      "udt_name": "uuid"
+    },
+    "id_strategy": "deterministic UUIDv5-shaped SHA-256 digest; original chunk id remains in metadata",
+    "raw_score_example": 0.3743295522941049,
+    "raw_score_meaning": "cosine distance; lower is closer"
+  }
+}
