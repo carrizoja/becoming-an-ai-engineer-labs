@@ -73,7 +73,13 @@ def test_search_course_returns_numbered_sources():
 def test_search_course_matches_module4_tool(monkeypatch):
     """Same retrieval, same text: Module 4's in-process tool and the MCP tool agree on each query."""
     _, module4_langgraph = bootstrap.load_module4()
-    monkeypatch.setattr(module4_langgraph, "retrieve", lambda store, query, k: [(c, 0.0) for c in fake_search(query)])
+    requested_k = []
+
+    def module4_retrieve(store, query, k):
+        requested_k.append(k)
+        return [(chunk, 0.0) for chunk in fake_search(query)]
+
+    monkeypatch.setattr(module4_langgraph, "retrieve", module4_retrieve)
 
     async def check(session):
         return [(await session.call_tool("search_course", {"query": q})).content[0].text for q in QUERIES]
@@ -82,6 +88,9 @@ def test_search_course_matches_module4_tool(monkeypatch):
     for query, mcp_text in zip(QUERIES, mcp_texts):
         in_process = module4_langgraph.search_tool(None, [], {"valid": 0})
         assert in_process.invoke({"query": query}) == mcp_text
+    # Both tools ask for the same number of chunks, so equal text is not an artifact of the stub.
+    assert requested_k == [course_server.K_TOOL] * len(QUERIES)
+    assert module4_langgraph.K_TOOL == course_server.K_TOOL
 
 
 def test_reads_a_lesson_resource():

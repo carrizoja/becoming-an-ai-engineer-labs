@@ -18,6 +18,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import sys
 import time
 from contextlib import asynccontextmanager
@@ -33,6 +34,7 @@ from mcp.shared.message import SessionMessage
 QUERY = os.getenv("QUERY", "what is a token")
 SERVER = Path(__file__).resolve().parents[1] / "course_server.py"
 PREVIEW = 300
+SOURCE_HEADER = re.compile(r"^\[\d+\] \(", re.MULTILINE)
 
 
 @dataclass
@@ -124,7 +126,7 @@ async def main() -> int:
                 print(f"   content blocks: {[block.type for block in result.content]}")
                 text = result.content[0].text
                 first_source = text.split("\n\n[2]")[0]
-                print(f"   sources returned: {text.count(chr(10) + '[') + 1}")
+                print(f"   sources returned: {len(SOURCE_HEADER.findall(text))}")
                 print("   first source:")
                 print("   " + first_source.replace("\n", "\n   ") + "\n")
 

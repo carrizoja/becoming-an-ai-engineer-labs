@@ -93,11 +93,13 @@ def chroma_search(collection: str = "module_05_server") -> Search:
     return lambda query: [chunk for chunk, _ in retrieve(store, query, K_TOOL)]
 
 
+LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
+
 if __name__ == "__main__":
-    server = create_server(
-        chroma_search(),
-        load_corpus(),
-        port=int(os.getenv("PORT", "8765")),
-        log_level=os.getenv("LOG_LEVEL", "INFO"),
-    )
+    # Check settings before indexing, which takes about 10 s.
+    log_level = os.getenv("LOG_LEVEL", "INFO").upper()
+    if log_level not in LOG_LEVELS:
+        raise SystemExit(f"LOG_LEVEL must be one of {', '.join(LOG_LEVELS)}, not {log_level!r}")
+    port = int(os.getenv("PORT", "8765"))
+    server = create_server(chroma_search(), load_corpus(), port=port, log_level=log_level)
     server.run(transport=os.getenv("TRANSPORT", "stdio"))
