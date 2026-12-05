@@ -1,4 +1,9 @@
-"""An MCP server that exposes Module 2's retriever as the `search_course` tool.
+"""An MCP server that exposes Module 2's retriever and lessons.
+
+It offers the three MCP primitives:
+- tool `search_course`: the top 4 chunks for a query, as numbered sources;
+- resources `lesson://{slug}`: the full text of one course lesson, read-only;
+- prompt `cite_sources`: Module 2's numbered-sources answering instructions.
 
 Run over stdio (the default) or Streamable HTTP:
     uv run module-05-mcp/course_server.py
@@ -9,6 +14,7 @@ from __future__ import annotations
 
 import os
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 # Over stdio, stdout carries JSON-RPC messages only. LiteLLM logs every embedding call to
@@ -21,31 +27,70 @@ if str(MODULE_5) not in sys.path:
 
 import bootstrap  # noqa: F401
 from mcp.server.fastmcp import FastMCP
-from rag.adapters.chroma_store import ChromaStore
-from rag.data import load_corpus
-from rag.pipeline import index, retrieve
+from rag.data import Chunk, load_corpus
+from rag.pipeline import INSTRUCTIONS
 
 K_TOOL = 4
+HOST = "127.0.0.1"
 
-mcp = FastMCP("course", host="127.0.0.1", port=int(os.getenv("PORT", "8765")))
-store = ChromaStore(collection="module_05_server")
-index(store, load_corpus())
+Search = Callable[[str], list[Chunk]]
 
 
-def format_results(query: str) -> str:
-    """Number the top chunks from 1, as Module 4's tool does for a first search."""
-    chunks = [chunk for chunk, _ in retrieve(store, query, K_TOOL)]
+def format_results(chunks: list[Chunk]) -> str:
+    """Number the chunks from 1, as Module 4's tool does for a question's first search."""
     return "\n\n".join(
         f"[{number}] ({chunk.lesson_title} > {chunk.heading})\n{chunk.text}"
         for number, chunk in enumerate(chunks, start=1)
     )
 
 
-@mcp.tool()
-def search_course(query: str) -> str:
-    """Search course lessons using a focused semantic query."""
-    return format_results(query)
+def lesson_text(corpus: list[Chunk], slug: str) -> str:
+    """Join a lesson's chunks under their headings. Chunks overlap, so text can repeat."""
+    chunks = [chunk for chunk in corpus if chunk.lesson == slug]
+    if not chunks:
+        raise ValueError(f"Unknown lesson: {slug}")
+    parts = [f"# {chunks[0].lesson_title}"]
+    heading = None
+    for chunk in chunks:
+        if chunk.heading != heading:
+            heading = chunk.heading
+            parts.append(f"## {heading}")
+        parts.append(chunk.text)
+    return "\n\n".join(parts)
+
+
+def create_server(search: Search, corpus: list[Chunk], port: int = 8765) -> FastMCP:
+    """Build the server around any search function, so tests can pass one without Ollama."""
+    mcp = FastMCP("course", host=HOST, port=port)
+
+    @mcp.tool()
+    def search_course(query: str) -> str:
+        """Search course lessons using a focused semantic query."""
+        return format_results(search(query))
+
+    @mcp.resource("lesson://{slug}", mime_type="text/markdown")
+    def lesson(slug: str) -> str:
+        """The full text of one course lesson."""
+        return lesson_text(corpus, slug)
+
+    @mcp.prompt()
+    def cite_sources(question: str, sources: str) -> str:
+        """Answer a question from numbered sources, citing them like [2]."""
+        return f"Sources:\n\n{sources}\n\nQuestion: {question}\n\n{INSTRUCTIONS}"
+
+    return mcp
+
+
+def chroma_search(collection: str = "module_05_server") -> Search:
+    """Index the corpus in Chroma with Module 2's pipeline and search it. Needs Ollama."""
+    from rag.adapters.chroma_store import ChromaStore
+    from rag.pipeline import index, retrieve
+
+    store = ChromaStore(collection=collection)
+    index(store, load_corpus())
+    return lambda query: [chunk for chunk, _ in retrieve(store, query, K_TOOL)]
 
 
 if __name__ == "__main__":
-    mcp.run(transport=os.getenv("TRANSPORT", "stdio"))
+    server = create_server(chroma_search(), load_corpus(), port=int(os.getenv("PORT", "8765")))
+    server.run(transport=os.getenv("TRANSPORT", "stdio"))
