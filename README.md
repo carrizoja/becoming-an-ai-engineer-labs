@@ -134,6 +134,10 @@ Where each tool and technique runs. Links go to the exercise folder.
 | Citations and structured output | [module-02 · 05-grounded-answers](module-02-rag-vector-databases/05-grounded-answers/) |
 | recall@k | [module-02 · 06-evaluating-rag](module-02-rag-vector-databases/06-evaluating-rag/) |
 | LLM-as-judge | [module-02 · 06-evaluating-rag](module-02-rag-vector-databases/06-evaluating-rag/) |
+| LangChain (Python RAG chain) | [module-03 · 02-rag-with-langchain](module-03-rag-frameworks/02-rag-with-langchain/) |
+| LlamaIndex (`CitationQueryEngine`) | [module-03 · 03-rag-with-llamaindex](module-03-rag-frameworks/03-rag-with-llamaindex/) |
+| Framework defaults (splitters, prompts) | [module-03 · 04-framework-defaults](module-03-rag-frameworks/04-framework-defaults/) |
+| LangChain.js + pgvector | [module-03 · 05-typescript-bridge](module-03-rag-frameworks/05-typescript-bridge/) |
 | Agent loop (state, tool registry, step cap) | [module-04 · 01-agent-loop](module-04-ai-agents/01-agent-loop/) |
 | Retrieval as a tool | [module-04 · 02-retrieval-as-a-tool](module-04-ai-agents/02-retrieval-as-a-tool/) |
 | LangGraph (`create_agent`, `StateGraph`) | [module-04 · 03-agents-with-langgraph](module-04-ai-agents/03-agents-with-langgraph/) |
@@ -155,6 +159,11 @@ module-02-rag-vector-databases/
   ...
   06-evaluating-rag/
   docker-compose.yml     pgvector and Weaviate
+module-03-rag-frameworks/
+  bootstrap.py           imports Module 2's rag package
+  01-what-frameworks-replace/   one folder per lesson: a .py (05 is a .ts) and a README.md
+  ...
+  05-typescript-bridge/
 module-04-ai-agents/
   bootstrap.py           imports Module 2's rag package
   agent_tasks.json       labelled tasks for trajectory evaluation
