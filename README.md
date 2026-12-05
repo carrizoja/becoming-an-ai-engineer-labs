@@ -1,6 +1,6 @@
 # Becoming an AI Engineer: Labs
 
-Runnable exercises for [Becoming an AI Engineer](https://github.com/carrizoja/becoming-an-ai-engineer). Every lesson with a hands-on exercise links to its folder here. Modules 0 and 1 run in **Python (LiteLLM)** and **TypeScript (AI SDK)**; from Module 2 on, exercises are **Python-only**. Every exercise works with a free local model or with your own API key.
+Runnable exercises for [Becoming an AI Engineer](https://github.com/carrizoja/becoming-an-ai-engineer). Every lesson with a hands-on exercise links to its folder here. Modules 0 and 1 run in **Python (LiteLLM)** and **TypeScript (AI SDK)**; from Module 2 on, exercises are **Python-only**, except Module 3's TypeScript bridge (LangChain.js). Every exercise works with a free local model or with your own API key.
 
 ## 1. Choose how you reach a model
 
@@ -61,7 +61,7 @@ Both stream a one-sentence answer from Ollama. To use another model, prefix the 
 
 ## 4. Module 2 setup: embeddings, Docker, Pinecone
 
-From Module 2 on, exercises are Python-only. They need:
+Module 2 exercises are Python-only. They need:
 
 1. The embedding model, once:
 
@@ -86,7 +86,28 @@ From Module 2 on, exercises are Python-only. They need:
 
    The exercises create a serverless index named `ai-engineer-course-rag` (aws, us-east-1) on first use. Without a key, Pinecone is skipped with a one-line message.
 
-## 5. Module 4 setup: agents
+## 5. Module 3 setup: LangChain and LlamaIndex
+
+Module 3 rebuilds Module 2's pipeline with LangChain and LlamaIndex on the same chunks, questions, and evaluation code. It needs nothing beyond Section 4:
+
+1. `uv sync` and `npm install` (Section 2) already install the frameworks, pinned to exact versions because their APIs change fast:
+
+   | Language | Packages |
+   |----------|----------|
+   | Python | `langchain==1.5.2`, `langchain-chroma==1.2.0`, `langchain-ollama==1.2.0`, `langchain-text-splitters==1.2.0`, `llama-index-core==0.14.26`, `llama-index-embeddings-ollama==0.11.0`, `llama-index-llms-ollama==0.12.0`, `llama-index-vector-stores-chroma==0.7.0` |
+   | TypeScript | `@langchain/core@1.5.2`, `@langchain/ollama@1.3.1`, `@langchain/pgvector@0.1.0`, `pg@8.23.1` |
+
+2. Ollama with `nomic-embed-text` and `llama3.2`. Exercises 01 to 04 use Chroma in-process, with no Docker.
+3. Docker only for exercise 05, the TypeScript bridge, which stores the chunks in Module 2's pgvector:
+
+   ```bash
+   docker compose -f module-02-rag-vector-databases/docker-compose.yml up -d --wait pgvector
+   node module-03-rag-frameworks/05-typescript-bridge/typescript_bridge.ts
+   ```
+
+Module 3 does not copy Module 2's code: [module-03-rag-frameworks/bootstrap.py](module-03-rag-frameworks/bootstrap.py) imports the `rag` package from Module 2, so both modules score with identical code.
+
+## 6. Module 4 setup: agents
 
 Module 4 builds on Module 2: it needs `nomic-embed-text` (above) and imports Module 2's `rag` package through [`module-04-ai-agents/bootstrap.py`](module-04-ai-agents/bootstrap.py), so nothing is copied. No Docker is needed; every agent searches Chroma.
 
