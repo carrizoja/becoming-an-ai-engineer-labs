@@ -8,6 +8,8 @@ It offers the three MCP primitives:
 Run over stdio (the default) or Streamable HTTP:
     uv run module-05-mcp/course_server.py
     TRANSPORT=streamable-http PORT=8765 uv run module-05-mcp/course_server.py
+
+The server logs each request to stderr at INFO; set LOG_LEVEL=WARNING to keep it quiet.
 """
 
 from __future__ import annotations
@@ -59,9 +61,9 @@ def lesson_text(corpus: list[Chunk], slug: str) -> str:
     return "\n\n".join(parts)
 
 
-def create_server(search: Search, corpus: list[Chunk], port: int = 8765) -> FastMCP:
+def create_server(search: Search, corpus: list[Chunk], port: int = 8765, log_level: str = "INFO") -> FastMCP:
     """Build the server around any search function, so tests can pass one without Ollama."""
-    mcp = FastMCP("course", host=HOST, port=port)
+    mcp = FastMCP("course", host=HOST, port=port, log_level=log_level)
 
     @mcp.tool()
     def search_course(query: str) -> str:
@@ -92,5 +94,10 @@ def chroma_search(collection: str = "module_05_server") -> Search:
 
 
 if __name__ == "__main__":
-    server = create_server(chroma_search(), load_corpus(), port=int(os.getenv("PORT", "8765")))
+    server = create_server(
+        chroma_search(),
+        load_corpus(),
+        port=int(os.getenv("PORT", "8765")),
+        log_level=os.getenv("LOG_LEVEL", "INFO"),
+    )
     server.run(transport=os.getenv("TRANSPORT", "stdio"))
