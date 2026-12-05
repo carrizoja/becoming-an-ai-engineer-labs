@@ -218,7 +218,7 @@ async def main() -> int:
         "model": MODEL,
         "versions": {p: version(p) for p in ["mcp", "langchain-mcp-adapters", "langchain", "langgraph", "langchain-ollama"]},
         "imports": confirm_imports(),
-        "module4_imports": [module4.__file__, module4_langgraph.__file__],
+        "module4_imports": [str(Path(m.__file__).relative_to(bootstrap.REPOSITORY_ROOT)) for m in (module4, module4_langgraph)],
         "questions": len(questions),
     }
     print("Adapter session modes...", flush=True)

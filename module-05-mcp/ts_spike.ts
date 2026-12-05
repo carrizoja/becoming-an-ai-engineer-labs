@@ -1,7 +1,7 @@
 // Spike: list and call the course server's tool from TypeScript over Streamable HTTP.
 import { createMCPClient } from '@ai-sdk/mcp';
 
-const url = process.env.MCP_URL ?? 'http://127.0.0.1:8766/mcp';
+const url = process.env.MCP_URL ?? 'http://127.0.0.1:8765/mcp';
 const client = await createMCPClient({ transport: { type: 'http', url } });
 try {
   const tools = await client.tools();

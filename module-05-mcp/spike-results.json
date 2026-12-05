@@ -18,8 +18,8 @@
     "create_agent": "langchain.agents.factory.create_agent"
   },
   "module4_imports": [
-    "/home/koche/Projects/ai-engineer-course-labs-worktrees/module-5-mcp/module-04-ai-agents/spike.py",
-    "/home/koche/Projects/ai-engineer-course-labs-worktrees/module-5-mcp/module-04-ai-agents/03-agents-with-langgraph/agents_with_langgraph.py"
+    "module-04-ai-agents/spike.py",
+    "module-04-ai-agents/03-agents-with-langgraph/agents_with_langgraph.py"
   ],
   "questions": 19,
   "adapter_session_modes": {
