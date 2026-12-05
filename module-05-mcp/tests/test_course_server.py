@@ -104,6 +104,19 @@ def test_reads_a_lesson_resource():
     assert all(chunk.text in contents[0].text for chunk in lesson)
 
 
+def test_lesson_index_is_a_listed_resource():
+    async def check(session):
+        listed = (await session.list_resources()).resources
+        read = await session.read_resource("lesson://index")
+        return listed, read.contents
+
+    listed, contents = session_run(check)
+    assert [str(resource.uri) for resource in listed] == ["lesson://index"]
+    lines = contents[0].text.splitlines()
+    assert len(lines) == len({chunk.lesson for chunk in CORPUS})
+    assert lines[0] == f"{CORPUS[0].lesson}: {CORPUS[0].lesson_title}"
+
+
 def test_unknown_lesson_is_an_error():
     async def check(session):
         with pytest.raises(McpError) as error:

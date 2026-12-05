@@ -2,7 +2,7 @@
 
 It offers the three MCP primitives:
 - tool `search_course`: the top 4 chunks for a query, as numbered sources;
-- resources `lesson://{slug}`: the full text of one course lesson, read-only;
+- resources: `lesson://index` lists the lessons, and `lesson://{slug}` holds one lesson's text;
 - prompt `cite_sources`: Module 2's numbered-sources answering instructions.
 
 Run over stdio (the default) or Streamable HTTP:
@@ -61,6 +61,12 @@ def lesson_text(corpus: list[Chunk], slug: str) -> str:
     return "\n\n".join(parts)
 
 
+def lesson_index(corpus: list[Chunk]) -> str:
+    """One line per lesson, `slug: title`, in corpus order."""
+    titles = {chunk.lesson: chunk.lesson_title for chunk in corpus}
+    return "\n".join(f"{slug}: {title}" for slug, title in titles.items())
+
+
 def create_server(search: Search, corpus: list[Chunk], port: int = 8765, log_level: str = "INFO") -> FastMCP:
     """Build the server around any search function, so tests can pass one without Ollama."""
     mcp = FastMCP("course", host=HOST, port=port, log_level=log_level)
@@ -69,6 +75,11 @@ def create_server(search: Search, corpus: list[Chunk], port: int = 8765, log_lev
     def search_course(query: str) -> str:
         """Search course lessons using a focused semantic query."""
         return format_results(search(query))
+
+    @mcp.resource("lesson://index", mime_type="text/plain")
+    def lessons() -> str:
+        """The course lessons a client can read, one `slug: title` per line."""
+        return lesson_index(corpus)
 
     @mcp.resource("lesson://{slug}", mime_type="text/markdown")
     def lesson(slug: str) -> str:
