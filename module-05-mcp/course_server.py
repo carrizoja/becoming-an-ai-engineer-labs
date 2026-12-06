@@ -10,10 +10,12 @@ Run over stdio (the default) or Streamable HTTP:
     TRANSPORT=streamable-http PORT=8765 uv run module-05-mcp/course_server.py
 
 The server logs each request to stderr at INFO; set LOG_LEVEL=WARNING to keep it quiet.
+Over HTTP, set AUTH_TOKEN to require `Authorization: Bearer <AUTH_TOKEN>` on every request.
 """
 
 from __future__ import annotations
 
+import hmac
 import logging
 import os
 import sys
@@ -30,6 +32,8 @@ if str(MODULE_5) not in sys.path:
 
 import anyio
 import bootstrap  # noqa: F401
+from mcp.server.auth.provider import AccessToken
+from mcp.server.auth.settings import AuthSettings
 from mcp.server.fastmcp import FastMCP
 from rag.data import Chunk, load_corpus
 from rag.pipeline import INSTRUCTIONS
@@ -87,9 +91,45 @@ def lesson_index(corpus: list[Chunk]) -> str:
     return "\n".join(f"{slug}: {title}" for slug, title in titles.items())
 
 
-def create_server(search: Search, corpus: list[Chunk], port: int = 8765, log_level: str = "INFO") -> FastMCP:
-    """Build the server around any search function, so tests can pass one without Ollama."""
-    mcp = FastMCP("course", host=HOST, port=port, log_level=log_level)
+class StaticTokenVerifier:
+    """Accept one shared bearer token. Fine on 127.0.0.1; a remote server verifies OAuth tokens instead."""
+
+    def __init__(self, token: str) -> None:
+        self._token = token
+
+    async def verify_token(self, token: str) -> AccessToken | None:
+        if hmac.compare_digest(token.encode(), self._token.encode()):
+            return AccessToken(token=token, client_id="local", scopes=[])
+        return None
+
+
+def create_server(
+    search: Search, corpus: list[Chunk], port: int = 8765, log_level: str = "INFO", token: str | None = None
+) -> FastMCP:
+    """Build the server around any search function, so tests can pass one without Ollama.
+
+    With `token`, every Streamable HTTP request must carry `Authorization: Bearer <token>`;
+    the SDK's bearer middleware answers 401 otherwise. Over stdio there is no HTTP, and the
+    process that started the server is the only client, so the token does not apply.
+    """
+    auth = None
+    if token:
+        auth = AuthSettings(
+            # Required by the SDK's metadata; no authorization server runs here.
+            issuer_url=f"http://{HOST}:{port}",
+            resource_server_url=f"http://{HOST}:{port}/mcp",
+            # A shared static token names no audience to check. With OAuth access tokens, set
+            # this to True so the server refuses tokens issued for another resource.
+            validate_token_resource=False,
+        )
+    mcp = FastMCP(
+        "course",
+        host=HOST,
+        port=port,
+        log_level=log_level,
+        auth=auth,
+        token_verifier=StaticTokenVerifier(token) if token else None,
+    )
 
     @mcp.tool()
     def search_course(query: str) -> str:
@@ -132,5 +172,6 @@ if __name__ == "__main__":
     if log_level not in LOG_LEVELS:
         raise SystemExit(f"LOG_LEVEL must be one of {', '.join(LOG_LEVELS)}, not {log_level!r}")
     port = int(os.getenv("PORT", "8765"))
-    server = create_server(chroma_search(), load_corpus(), port=port, log_level=log_level)
+    token = os.getenv("AUTH_TOKEN") or None
+    server = create_server(chroma_search(), load_corpus(), port=port, log_level=log_level, token=token)
     server.run(transport=os.getenv("TRANSPORT", "stdio"))

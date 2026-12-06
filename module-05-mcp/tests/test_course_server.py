@@ -156,3 +156,33 @@ def test_drops_only_the_sdk_closed_stream_error_logged_at_session_end(caplog):
     log_exception(RuntimeError("broken"), "Error in standalone SSE writer")
     log_exception(anyio.ClosedResourceError(), "Error in SSE writer")
     assert [r.getMessage() for r in caplog.records] == ["Error in standalone SSE writer", "Error in SSE writer"]
+
+
+def test_http_requires_the_bearer_token_when_one_is_set():
+    from starlette.testclient import TestClient
+
+    server = course_server.create_server(fake_search, CORPUS, token="secret-token")
+    body = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+        "protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}}
+    headers = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
+
+    with TestClient(server.streamable_http_app(), base_url="http://127.0.0.1:8765") as client:
+        missing = client.post("/mcp", json=body, headers=headers)
+        wrong = client.post("/mcp", json=body, headers={**headers, "Authorization": "Bearer nope"})
+        right = client.post("/mcp", json=body, headers={**headers, "Authorization": "Bearer secret-token"})
+
+    assert missing.status_code == 401 and "Bearer" in missing.headers["www-authenticate"]
+    assert wrong.status_code == 401
+    assert right.status_code == 200
+
+
+def test_http_needs_no_token_when_none_is_set():
+    from starlette.testclient import TestClient
+
+    server = course_server.create_server(fake_search, CORPUS)
+    body = {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+        "protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "test", "version": "0"}}}
+    headers = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
+
+    with TestClient(server.streamable_http_app(), base_url="http://127.0.0.1:8765") as client:
+        assert client.post("/mcp", json=body, headers=headers).status_code == 200
