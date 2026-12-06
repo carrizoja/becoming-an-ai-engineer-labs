@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import signal
 import socket
+import subprocess
 import sys
 from pathlib import Path
 
@@ -42,3 +44,28 @@ def test_typescript_client_uses_module_4_system_prompt_verbatim():
 
     assert json.dumps(module4.SYSTEM_PROMPT) in source
     assert f"isStepCount({module4.MAX_STEPS})" in source
+
+
+def test_answer_text_keeps_every_line_of_a_multi_line_answer():
+    lines = ["Tool call: search_course({})", "Model calls: 2", "Answer: First line [1].", "", "Second line [2]."]
+
+    assert remote_mcp.answer_text(lines) == "First line [1].\n\nSecond line [2]."
+    assert remote_mcp.answer_text(["Model calls: 1"]) == ""
+
+
+def test_stop_kills_a_server_that_ignores_terminate():
+    ignores_sigterm = "import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); print('ready', flush=True); time.sleep(60)"
+    server = subprocess.Popen([sys.executable, "-c", ignores_sigterm], stdout=subprocess.PIPE, text=True)
+    assert server.stdout is not None and server.stdout.readline() == "ready\n"
+
+    remote_mcp.stop(server, timeout=0.5)
+
+    assert server.returncode == -signal.SIGKILL
+
+
+def test_stop_leaves_a_server_that_exits_on_terminate_with_sigterm():
+    server = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+
+    remote_mcp.stop(server)
+
+    assert server.returncode == -signal.SIGTERM

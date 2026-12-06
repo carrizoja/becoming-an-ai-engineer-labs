@@ -14,6 +14,7 @@ Run from the repository root (needs Ollama and Node 22.18+; about 30 s):
 
 Other inputs:
     QUESTION="What is few-shot prompting?" PORT=8766 uv run module-05-mcp/04-remote-mcp/remote_mcp.py
+TS_TIMEOUT (seconds, default 300) bounds the TypeScript client's run.
 """
 
 from __future__ import annotations
@@ -46,6 +47,7 @@ SERVER = MODULE_5 / "course_server.py"
 TS_CLIENT = Path(__file__).with_name("remote_mcp.ts")
 URL = f"http://{HOST}:{PORT}/mcp"
 SOURCE = re.compile(r"^\[\d+\] \(")
+TS_TIMEOUT = float(os.getenv("TS_TIMEOUT", "300"))
 
 
 def reachable(host: str, port: int, timeout: float = 1.0) -> bool:
@@ -99,8 +101,9 @@ async def python_agent() -> list[str]:
     tools = await client.get_tools()
     print(f"Connected to {URL}; tools: {', '.join(tool.name for tool in tools)}")
     print(f"Model: ollama:{MODEL}")
+    search = next(tool for tool in tools if tool.name == "search_course")
     started = time.perf_counter()
-    await tools[0].ainvoke({"query": QUESTION})
+    await search.ainvoke({"query": QUESTION})
     print(f"One call with the default tools (new HTTP session): {time.perf_counter() - started:.2f} s")
 
     model = ChatOllama(model=MODEL, base_url=module4.OLLAMA_URL, temperature=0)
@@ -120,32 +123,56 @@ async def python_agent() -> list[str]:
     lines.append(f"Model calls: {len(ai_messages)}")
     lines.append(f"Answer: {str(ai_messages[-1].content).strip()}")
     print("\n".join(lines))
-    return lines
+    # One line per printed line, the same shape as the TypeScript client's captured stdout.
+    return "\n".join(lines).splitlines()
 
 
 def typescript_client() -> list[str]:
     env = {**os.environ, "MCP_URL": URL, "QUESTION": QUESTION, "MODEL": f"ollama:{MODEL}"}
-    completed = subprocess.run(
-        ["node", str(TS_CLIENT)], env=env, capture_output=True, text=True, cwd=bootstrap.REPOSITORY_ROOT
-    )
+    try:
+        completed = subprocess.run(
+            ["node", str(TS_CLIENT)],
+            env=env,
+            capture_output=True,
+            text=True,
+            cwd=bootstrap.REPOSITORY_ROOT,
+            timeout=TS_TIMEOUT,  # run() kills the child when the timeout expires
+        )
+    except subprocess.TimeoutExpired as error:
+        raise RuntimeError(f"remote_mcp.ts did not finish within {TS_TIMEOUT:.0f} s") from error
     print(completed.stdout.rstrip())
     if completed.returncode != 0:
         raise RuntimeError(f"remote_mcp.ts exited with code {completed.returncode}:\n{completed.stderr}")
     return completed.stdout.splitlines()
 
 
+def answer_text(lines: list[str]) -> str:
+    """The answer, from its "Answer: " line to the end of the output; answers can span lines."""
+    for index, line in enumerate(lines):
+        if line.startswith("Answer: "):
+            return "\n".join([line[len("Answer: ") :], *lines[index + 1 :]]).strip()
+    return ""
+
+
+def stop(server: subprocess.Popen, timeout: float = 10) -> None:
+    """Ask the server to stop; kill it if it is still running after `timeout` seconds."""
+    server.terminate()
+    try:
+        server.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        server.kill()
+        server.wait()
+
+
 def compare(python_lines: list[str], ts_lines: list[str]) -> None:
     def sources(lines: list[str]) -> list[str]:
         return [line.strip() for line in lines if SOURCE.match(line.strip())]
-
-    def answer(lines: list[str]) -> str:
-        return next((line for line in lines if line.startswith("Answer: ")), "Answer: ")[len("Answer: ") :]
 
     print("\n4. Same question, same server, two languages")
     print(f"   searches: Python {sum(l.startswith('Tool call:') for l in python_lines)}, "
           f"TypeScript {sum(l.startswith('Tool call:') for l in ts_lines)}")
     print(f"   same sources: {sources(python_lines) == sources(ts_lines)}")
-    print(f"   same answer text: {answer(python_lines) == answer(ts_lines)}")
+    print(f"   same answer text: {answer_text(python_lines) == answer_text(ts_lines)}")
 
 
 def main() -> int:
@@ -171,8 +198,7 @@ def main() -> int:
         ts_lines = typescript_client()
         compare(python_lines, ts_lines)
     finally:
-        server.terminate()
-        server.wait(timeout=10)
+        stop(server)
     print(f"\n5. Server stopped (exit code {server.returncode}); "
           f"reachable on {HOST}:{PORT}: {reachable(HOST, PORT)}")
     return 0
