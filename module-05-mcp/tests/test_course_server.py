@@ -136,3 +136,23 @@ def test_cite_sources_prompt_uses_module2_instructions():
     assert messages[0].content.text == (
         f"Sources:\n\n[1] (A > B)\ntext\n\nQuestion: What is a token?\n\n{INSTRUCTIONS}"
     )
+
+
+def log_exception(error: Exception, message: str) -> None:
+    import logging
+
+    try:
+        raise error
+    except Exception:
+        logging.getLogger("mcp.server.streamable_http").exception(message)
+
+
+def test_drops_only_the_sdk_closed_stream_error_logged_at_session_end(caplog):
+    import anyio
+
+    log_exception(anyio.ClosedResourceError(), "Error in standalone SSE writer")
+    assert caplog.records == []
+
+    log_exception(RuntimeError("broken"), "Error in standalone SSE writer")
+    log_exception(anyio.ClosedResourceError(), "Error in SSE writer")
+    assert [r.getMessage() for r in caplog.records] == ["Error in standalone SSE writer", "Error in SSE writer"]

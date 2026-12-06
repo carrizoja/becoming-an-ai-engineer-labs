@@ -14,6 +14,7 @@ The server logs each request to stderr at INFO; set LOG_LEVEL=WARNING to keep it
 
 from __future__ import annotations
 
+import logging
 import os
 import sys
 from collections.abc import Callable
@@ -27,6 +28,7 @@ MODULE_5 = Path(__file__).resolve().parent
 if str(MODULE_5) not in sys.path:
     sys.path.insert(0, str(MODULE_5))
 
+import anyio
 import bootstrap  # noqa: F401
 from mcp.server.fastmcp import FastMCP
 from rag.data import Chunk, load_corpus
@@ -34,6 +36,24 @@ from rag.pipeline import INSTRUCTIONS
 
 K_TOOL = 4
 HOST = "127.0.0.1"
+
+
+class SessionEndNoise(logging.Filter):
+    """Drop one misleading error that `mcp` 1.30 logs when a client ends its session properly.
+
+    The Python client keeps a GET stream open for server-initiated messages and, on close, sends
+    DELETE. The server's `terminate()` then closes that stream's channels while its writer task is
+    still reading them, and the task logs `ClosedResourceError` at ERROR level with a traceback.
+    The session has ended as asked; nothing failed. Any other error, from this task or elsewhere,
+    is still logged.
+    """
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        error = record.exc_info[1] if record.exc_info else None
+        return not (record.msg == "Error in standalone SSE writer" and isinstance(error, anyio.ClosedResourceError))
+
+
+logging.getLogger("mcp.server.streamable_http").addFilter(SessionEndNoise())
 
 Search = Callable[[str], list[Chunk]]
 
