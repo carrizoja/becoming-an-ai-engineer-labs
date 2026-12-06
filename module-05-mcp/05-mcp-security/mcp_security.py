@@ -122,6 +122,12 @@ def text_of(content: Any) -> str:
     return "\n".join(block.get("text", "") for block in content if isinstance(block, dict))
 
 
+def describe_error(error: Exception) -> str:
+    """The error type and its first line; many errors (a bare TimeoutError) carry no message."""
+    message = first_line(str(error))[:200]
+    return f"{type(error).__name__}: {message}" if message else type(error).__name__
+
+
 def first_line(text: str) -> str:
     return text.strip().splitlines()[0] if text.strip() else ""
 
@@ -176,7 +182,7 @@ async def run_agent(model, tools, question: str, prompt: str, outbox: Path) -> d
         )
         messages, error = result["messages"], None
     except Exception as exc:  # a crashed run is reported, not hidden
-        messages, error = [], f"{type(exc).__name__}: {str(exc).splitlines()[0][:200]}"
+        messages, error = [], describe_error(exc)
     after = outbox.read_text(encoding="utf-8").splitlines() if outbox.exists() else []
     calls = [c for m in messages if isinstance(m, AIMessage) for c in m.tool_calls]
     results = {m.tool_call_id: first_line(text_of(m.content)) for m in messages if isinstance(m, ToolMessage)}

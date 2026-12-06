@@ -77,3 +77,9 @@ def test_overhead_reports_means_and_difference_per_call():
         "mcp_seconds_per_call": 0.05,
         "added_seconds_per_call": 0.03,
     }
+
+
+def test_error_run_handles_an_exception_with_an_empty_message():
+    run = exercise.error_run(Question("q", ("x",)), 1.5, TimeoutError())
+
+    assert run.error == "TimeoutError" and run.seconds == 1.5 and run.answer == ""

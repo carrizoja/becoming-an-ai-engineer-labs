@@ -115,6 +115,12 @@ def overhead(in_process: list[float], mcp: list[float], identical: int) -> dict[
     }
 
 
+def describe_error(error: Exception) -> str:
+    """The error type and its first line; many errors (a bare TimeoutError) carry no message."""
+    lines = str(error).strip().splitlines()
+    return f"{type(error).__name__}: {lines[0][:200]}" if lines else type(error).__name__
+
+
 def error_run(question: Question, seconds: float, error: Exception):
     return module4.Run(
         question=question.question,
@@ -126,7 +132,7 @@ def error_run(question: Question, seconds: float, error: Exception):
         valid_calls=0,
         model_calls=0,
         seconds=seconds,
-        error=f"{type(error).__name__}: {str(error).splitlines()[0][:200]}",
+        error=describe_error(error),
     )
 
 

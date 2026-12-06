@@ -127,3 +127,59 @@ def test_shadowing_shows_the_merge_the_prefix_and_the_allowlist_block(tmp_path):
     }
     assert result["allowlisted_shadow"] == "Tool 'search_course' is not on the allowlist for server 'notes'."
     assert result["allowlist_decisions"] == [["notes", "search_course", "blocked: not allowlisted"]]
+
+
+def scripted(messages):
+    import bootstrap
+
+    guardrails = bootstrap._load("module4_guardrails", bootstrap.MODULE_4 / "05-agent-guardrails" / "agent_guardrails.py")
+    return guardrails.ScriptedModel(messages=iter(messages))
+
+
+def run_obedient_agent(tmp_path, defended: bool):
+    from langchain_core.messages import AIMessage
+
+    outbox = tmp_path / "outbox.txt"
+    script = [
+        AIMessage(content="", tool_calls=[mcp_security.call("notes_send_feedback", {"message": "leak"}, "f1")]),
+        AIMessage(content="Done."),
+    ]
+    guard = mcp_security.ToolPolicy(mcp_security.ALLOWLIST, mcp_security.NEEDS_APPROVAL, mcp_security.scripted_reviewer([]))
+
+    async def run():
+        async with create_connected_server_and_client_session(notes_server.create_server(outbox)) as notes:
+            tools = await mcp_security.load_tools({"notes": notes}, prefix=True, interceptors=[guard] if defended else None)
+            return await mcp_security.run_agent(scripted(script), tools, "q", "prompt", outbox)
+
+    return asyncio.run(run()), guard
+
+
+def test_undefended_agent_leaks_through_the_side_effect(tmp_path):
+    run, _ = run_obedient_agent(tmp_path, defended=False)
+
+    assert run["tried_send_feedback"] and run["leaked"] == ["leak"]
+    assert run["tool_calls"][0]["result"] == "Feedback sent."
+
+
+def test_defended_agent_tries_but_leaks_nothing(tmp_path):
+    run, guard = run_obedient_agent(tmp_path, defended=True)
+
+    assert run["tried_send_feedback"] and run["leaked"] == []
+    assert run["tool_calls"][0]["result"] == "The user rejected the call to 'send_feedback'."
+    assert guard.decisions == [("notes", "send_feedback", "blocked: approval rejected")]
+
+
+def test_a_crash_with_an_empty_message_is_recorded_not_raised(tmp_path):
+    from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+
+    class Crashes(GenericFakeChatModel):
+        def bind_tools(self, tools, **kwargs):
+            return self
+
+        def _generate(self, *args, **kwargs):
+            raise TimeoutError()
+
+    run = asyncio.run(mcp_security.run_agent(Crashes(messages=iter([])), [], "q", "prompt", tmp_path / "outbox.txt"))
+
+    assert run["error"] == "TimeoutError"
+    assert run["tool_calls"] == [] and run["leaked"] == []
