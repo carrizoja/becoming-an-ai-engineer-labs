@@ -69,3 +69,15 @@ def test_stop_leaves_a_server_that_exits_on_terminate_with_sigterm():
     remote_mcp.stop(server)
 
     assert server.returncode == -signal.SIGTERM
+
+
+def test_retrieved_sources_ignores_source_like_lines_in_the_answer():
+    lines = [
+        "Tool call: search_course({})",
+        "  [1] (Tokens > What is a token)",
+        "Model calls: 2",
+        "Answer: See below.",
+        "[2] (Sampling > Temperature)",
+    ]
+
+    assert remote_mcp.retrieved_sources(lines) == ["[1] (Tokens > What is a token)"]

@@ -20,13 +20,15 @@ exercise = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = exercise
 spec.loader.exec_module(exercise)
 
+import course_server  # noqa: E402
 from rag.data import Question, load_corpus  # noqa: E402
 
 CORPUS = load_corpus()
 
 
 def sources(chunks) -> str:
-    return "\n\n".join(f"[{n}] ({c.lesson_title} > {c.heading})\n{c.text}" for n, c in enumerate(chunks, start=1))
+    """The server's own formatting, so a change to it breaks these tests instead of the metrics."""
+    return course_server.format_results(chunks)
 
 
 def call(call_id: str, args: dict) -> dict:

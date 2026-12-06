@@ -45,3 +45,19 @@ def test_walkthrough_prints_every_primitive(capsys):
     assert "cite_sources(question, sources):" in out
     assert "cite_sources with the tool's result -> one user message" in out
     assert "If no source answers the question, reply with only NOT_IN_SOURCES." in out
+
+
+def test_source_count_ignores_chunk_lines_that_start_with_a_bracket(capsys):
+    from dataclasses import replace
+
+    hits = [replace(CORPUS[0], text="[a link](https://example.com)\n[note] more text"), *CORPUS[1:4]]
+    server = course_server.create_server(lambda query: hits, CORPUS)
+
+    async def run():
+        async with create_connected_server_and_client_session(server) as session:
+            await building_a_server.walkthrough(session, query="a question", lesson=CORPUS[0].lesson)
+
+    asyncio.run(run())
+    out = capsys.readouterr().out
+    assert 'search_course("a question") returned 4 sources:' in out
+    assert "[a link]" not in out.split("2. Resources")[0]

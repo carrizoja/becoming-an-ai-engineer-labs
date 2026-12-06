@@ -20,6 +20,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -32,6 +33,8 @@ LESSON = os.getenv("LESSON", "tokens-and-context-windows")
 SERVER = Path(__file__).resolve().parents[1] / "course_server.py"
 INSPECTOR = "npx -y @modelcontextprotocol/inspector@2.18.0"
 PREVIEW = 400
+# A numbered source header, "[2] (Lesson > Heading)"; chunk text can start a line with "[" too.
+SOURCE_HEADER = re.compile(r"^\[\d+\] \(.*$", re.MULTILINE)
 
 
 def indent(text: str, prefix: str = "   ") -> str:
@@ -50,7 +53,7 @@ async def walkthrough(session: ClientSession, query: str = QUERY, lesson: str = 
         print(f"   output schema: {json.dumps(tool.outputSchema)}")
     result = await session.call_tool("search_course", {"query": query})
     sources = result.content[0].text
-    headers = [line for line in sources.splitlines() if line.startswith("[")]
+    headers = SOURCE_HEADER.findall(sources)
     print(f'   search_course("{query}") returned {len(headers)} sources:')
     print(indent("\n".join(headers), "     "))
     print()

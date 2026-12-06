@@ -164,14 +164,21 @@ def stop(server: subprocess.Popen, timeout: float = 10) -> None:
         server.wait()
 
 
-def compare(python_lines: list[str], ts_lines: list[str]) -> None:
-    def sources(lines: list[str]) -> list[str]:
-        return [line.strip() for line in lines if SOURCE.match(line.strip())]
+def retrieved_sources(lines: list[str]) -> list[str]:
+    """Source headers printed before the answer; an answer can quote a header too."""
+    before_answer = []
+    for line in lines:
+        if line.startswith("Answer: "):
+            break
+        before_answer.append(line.strip())
+    return [line for line in before_answer if SOURCE.match(line)]
 
+
+def compare(python_lines: list[str], ts_lines: list[str]) -> None:
     print("\n4. Same question, same server, two languages")
     print(f"   searches: Python {sum(l.startswith('Tool call:') for l in python_lines)}, "
           f"TypeScript {sum(l.startswith('Tool call:') for l in ts_lines)}")
-    print(f"   same sources: {sources(python_lines) == sources(ts_lines)}")
+    print(f"   same sources: {retrieved_sources(python_lines) == retrieved_sources(ts_lines)}")
     print(f"   same answer text: {answer_text(python_lines) == answer_text(ts_lines)}")
 
 
