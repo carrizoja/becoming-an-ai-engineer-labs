@@ -18,7 +18,7 @@ def test_imports_module_2_rag():
 
 
 def test_loads_module_4_agent_settings():
-    module4 = bootstrap.load_module4()
+    module4, _ = bootstrap.load_module4()
     assert module4.SYSTEM_PROMPT
     assert module4.MAX_STEPS > 0
 

@@ -40,9 +40,12 @@ def load_module2_evaluation() -> ModuleType:
     return _load("module2_evaluation", MODULE_2 / "06-evaluating-rag" / "evaluate_rag.py")
 
 
-def load_module4() -> ModuleType:
-    """Return Module 4's spike helpers: `OLLAMA_URL`, `SYSTEM_PROMPT`, `MAX_STEPS`, and the evaluation."""
-    return _load("spike", MODULE_4 / "spike.py")
+def load_module4() -> tuple[ModuleType, ModuleType]:
+    """Return Module 4's spike helpers (`OLLAMA_URL`, `SYSTEM_PROMPT`, `MAX_STEPS`, `Run`) and its
+    LangGraph exercise. Same interface as Module 5's bootstrap, so Module 5's code runs here too."""
+    spike = _load("spike", MODULE_4 / "spike.py")
+    langgraph_exercise = _load("module4_langgraph", MODULE_4 / "03-agents-with-langgraph" / "agents_with_langgraph.py")
+    return spike, langgraph_exercise
 
 
 def load_course_server() -> ModuleType:

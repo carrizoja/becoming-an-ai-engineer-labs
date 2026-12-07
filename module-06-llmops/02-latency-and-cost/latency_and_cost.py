@@ -123,7 +123,7 @@ async def run_questions(traced: bool, endpoint: str | None = None) -> list[Run]:
     from langchain_ollama import ChatOllama
     from rag.data import load_questions
 
-    module4 = bootstrap.load_module4()
+    module4, _ = bootstrap.load_module4()
     questions = load_questions()[: MAX_QUESTIONS or None]
     model = ChatOllama(model=MODEL, base_url=module4.OLLAMA_URL, temperature=0)
     server, env, interceptors = bootstrap.COURSE_SERVER, {**os.environ, "LOG_LEVEL": "WARNING"}, []

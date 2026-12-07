@@ -1,0 +1,273 @@
+{
+  "model": "llama3.1:8b",
+  "recorded": "2026-12-07",
+  "note": "live run",
+  "outputs": [
+    {
+      "question": "Why does asking the same thing twice give me different answers?",
+      "answerable": true,
+      "answer": "The AI model's responses can be different when asking the same question twice due to its nondeterministic nature. This is because the model generates responses based on the input prompt, and the same prompt can give different answers on different runs. To mitigate this, you can set the `temperature` to 0 for tests, gate on a pass rate rather than 100%, run important cases several times, and pin the model version in your config.",
+      "retrieved_ids": [
+        "provider-agnostic-api--what-the-abstraction-does-not-hide--1",
+        "what-is-an-llm--try-it--0",
+        "what-is-an-llm--next-token-prediction-one-step-at-a-time--0",
+        "testing-prompts--living-with-nondeterminism--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "Which temperature should I use for extraction or classification?",
+      "answerable": true,
+      "answer": "For extraction or classification, you should use a low temperature, around 0, to ensure the most likely token is picked and the output is more repeatable [2]. This is suitable for tasks that require parsing and understanding of the input, such as extraction and classification [1].",
+      "retrieved_ids": [
+        "tool-calling-basics--key-takeaways--0",
+        "what-is-an-llm--temperature-how-much-randomness-you-allow--0",
+        "testing-prompts--start-with-a-table-of-cases--0",
+        "embeddings-at-a-glance--where-you-will-use-embeddings--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "unfaithful",
+      "error": null
+    },
+    {
+      "question": "What is the difference between pretraining and post-training?",
+      "answerable": true,
+      "answer": "The difference between pretraining and post-training is that pretraining involves the model learning to predict the next token from a huge amount of text, resulting in a base model that can continue text but not follow instructions well, whereas post-training involves tuning the base model on curated conversations and human or automated feedback to turn it into a chat or instruct model that can answer questions, follow formats, and refuse some requests. [1] [2]",
+      "retrieved_ids": [
+        "what-is-an-llm--pretraining-and-post-training--0",
+        "what-is-an-llm--pretraining-and-post-training--1",
+        "local-models-with-ollama--the-playground-on-this-site--0",
+        "what-is-an-llm--next-token-prediction-one-step-at-a-time--1"
+      ],
+      "attempted_calls": 1,
+      "verdict": "faithful",
+      "error": null
+    },
+    {
+      "question": "Roughly how many characters is one token of English text?",
+      "answerable": true,
+      "answer": "Based on the search results, one token of English text can average about 4 characters, but this is only a rough estimate. The actual number of characters per token can vary depending on the model and the specific text.",
+      "retrieved_ids": [
+        "tokens-and-context-windows--how-text-becomes-tokens--1",
+        "tokens-and-context-windows--count-tokens-the-reliable-way--0",
+        "tokens-and-context-windows--introduction--0",
+        "tokens-and-context-windows--how-text-becomes-tokens--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "What happens when my request is longer than the model can handle?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [
+        "local-models-with-ollama--why-run-a-model-locally--0",
+        "tool-calling-basics--key-takeaways--0",
+        "tool-calling-basics--tradeoffs-and-risks--0",
+        "tokens-and-context-windows--a-bigger-window-is-not-free--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "If a model supports 128k tokens, why should I still keep prompts short?",
+      "answerable": true,
+      "answer": "You should still keep prompts short because the model's advertised token limit does not remove the need to budget for input, latency, and attention, and exceeding the limit can lead to silent truncation or high latency, even if the provider does not raise an error (1, 2, 3, 4).",
+      "retrieved_ids": [
+        "tokens-and-context-windows--a-bigger-window-is-not-free--0",
+        "tokens-and-context-windows--when-the-budget-overflows--0",
+        "local-models-with-ollama--cold-starts-and-the-context-window--0",
+        "tokens-and-context-windows--budgeting-the-context-window--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "How do I measure whether two pieces of text mean the same thing?",
+      "answerable": true,
+      "answer": "You can measure whether two pieces of text mean the same thing by comparing their embeddings using cosine similarity. This will return a value close to `1` when the two vectors point in the same direction, indicating similar meaning, and lower values as they diverge. [1]\n\nNote: Embeddings at a Glance > Comparing vectors with cosine similarity",
+      "retrieved_ids": [
+        "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0",
+        "embeddings-at-a-glance--tradeoffs-and-pitfalls--0",
+        "embeddings-at-a-glance--introduction--0",
+        "embeddings-at-a-glance--where-you-will-use-embeddings--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "unfaithful",
+      "error": null
+    },
+    {
+      "question": "How many dimensions does nomic-embed-text produce?",
+      "answerable": true,
+      "answer": "The `nomic-embed-text` model produces vectors with 768 dimensions.",
+      "retrieved_ids": [
+        "embeddings-at-a-glance--what-an-embedding-looks-like--0",
+        "embeddings-at-a-glance--introduction--0",
+        "local-models-with-ollama--reading-a-model-name--0",
+        "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "Can I treat a similarity score of 0.6 as 60 percent similar?",
+      "answerable": true,
+      "answer": "You should not treat a similarity score of 0.6 as 60% similar, as scores are relative and comparing them within one query and one model is recommended [1]. The score of 0.6 is a value close to 1, indicating that the two vectors point in the same direction, but it does not directly translate to a percentage [2].",
+      "retrieved_ids": [
+        "embeddings-at-a-glance--tradeoffs-and-pitfalls--0",
+        "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0",
+        "embeddings-at-a-glance--where-you-will-use-embeddings--0",
+        "few-shot-prompting--key-takeaways--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "faithful",
+      "error": null
+    },
+    {
+      "question": "How can I switch from OpenAI to a local model without rewriting my app?",
+      "answerable": true,
+      "answer": "You can switch from OpenAI to a local model without rewriting your app by using the OpenAI-compatible API path (`/v1/...`) through a provider-agnostic library, such as LiteLLM, which can be configured to use your local model instead of a hosted one. This way, the same code can later talk to a hosted model if needed. To manage your local model, use the native API (`/api/...`) for tasks like listing models, seeing loaded models, loading, and unloading models.",
+      "retrieved_ids": [
+        "local-models-with-ollama--why-run-a-model-locally--0",
+        "local-models-with-ollama--the-playground-on-this-site--0",
+        "local-models-with-ollama--two-apis-on-one-port--0",
+        "provider-agnostic-api--python-litellm--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "Where should I store my API key?",
+      "answerable": true,
+      "answer": "You should store your API key in a `.env` file at the project root, for example `OPENAI_API_KEY=...`, and make sure `.env` is listed in `.gitignore`. Load the key at startup using `load_dotenv()` in Python or `node --env-file=.env` in Node.js.",
+      "retrieved_ids": [
+        "provider-agnostic-api--keep-keys-out-of-your-code--0",
+        "provider-agnostic-api--python-litellm--0",
+        "structured-output--the-problem-reply-in-json-is-a-wish--0",
+        "provider-agnostic-api--the-solution-one-interface-many-providers--1"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "Why is the first request to my local model so slow?",
+      "answerable": true,
+      "answer": "The first request to your local model is slow because it is a \"cold start,\" which means the model is loading into memory for the first time. This can take a few seconds before the first token is processed.",
+      "retrieved_ids": [
+        "local-models-with-ollama--why-run-a-model-locally--0",
+        "local-models-with-ollama--cold-starts-and-the-context-window--0",
+        "local-models-with-ollama--the-playground-on-this-site--0",
+        "local-models-with-ollama--two-apis-on-one-port--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "What port does Ollama listen on and which APIs does it expose?",
+      "answerable": true,
+      "answer": "Ollama listens on `http://localhost:11434` and exposes two APIs: the native API at `/api/...` and the OpenAI-compatible API at `/v1/...`. The native API is used for local management, while the OpenAI-compatible API is used for chat and embeddings through LiteLLM, the AI SDK, or any OpenAI client. \n\n[2] (Local Models with Ollama > Two APIs on one port)",
+      "retrieved_ids": [
+        "local-models-with-ollama--the-playground-on-this-site--0",
+        "local-models-with-ollama--two-apis-on-one-port--0",
+        "provider-agnostic-api--the-solution-one-interface-many-providers--1",
+        "provider-agnostic-api--typescript-the-ai-sdk--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "faithful",
+      "error": null
+    },
+    {
+      "question": "How do I keep user-provided text from being read as instructions?",
+      "answerable": true,
+      "answer": "To keep user-provided text from being read as instructions, separate stable instructions from untrusted user data by splitting the prompt into four parts: role, constraints, delimited input, and output contract [2]. You can also use examples as the format rule by providing input-output pairs as earlier turns of the conversation [3]. Additionally, including concrete input-output examples can anchor the exact structure, tone, and edge-case handling you expect from the model [4].",
+      "retrieved_ids": [
+        "prompt-anatomy--introduction--0",
+        "prompt-anatomy--key-takeaways--0",
+        "few-shot-prompting--showing-instead-of-telling--0",
+        "few-shot-prompting--introduction--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "faithful",
+      "error": null
+    },
+    {
+      "question": "How should I pick the examples I put in a prompt?",
+      "answerable": true,
+      "answer": "When picking examples for a prompt, it's best to use concrete input-output examples to anchor the exact structure, tone, and edge-case handling you expect from the model. These examples should be separate from the instructions and input data, and should cover every label and at least one ambiguous case. You can send them as alternating user and assistant turns, with outputs exactly as your code expects.",
+      "retrieved_ids": [
+        "few-shot-prompting--introduction--0",
+        "prompt-anatomy--introduction--0",
+        "few-shot-prompting--showing-instead-of-telling--0",
+        "few-shot-prompting--key-takeaways--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [
+        "structured-output--one-schema-two-jobs--0",
+        "structured-output--key-takeaways--0",
+        "structured-output--how-enforcement-actually-works--1",
+        "tool-calling-basics--introduction--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "Who actually runs the function when a model calls a tool?",
+      "answerable": true,
+      "answer": "When a model calls a tool, your code runs the function and returns the result. The model never runs anything, and the key idea is that the model returns a request, which your program decides what to do with it. [1, 2, 3]",
+      "retrieved_ids": [
+        "tool-calling-basics--key-takeaways--0",
+        "tool-calling-basics--how-a-tool-call-works--0",
+        "tool-calling-basics--introduction--0",
+        "tool-calling-basics--tradeoffs-and-risks--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "faithful",
+      "error": null
+    },
+    {
+      "question": "How do I test prompts when the output changes between runs?",
+      "answerable": true,
+      "answer": "You can test prompts with changing output by setting `temperature` to 0 for tests, gating on a pass rate rather than 100%, running important cases several times and counting how often they pass, and pinning the model version in your config. This helps to keep tests useful despite the nondeterministic nature of prompts.",
+      "retrieved_ids": [
+        "testing-prompts--introduction--0",
+        "testing-prompts--living-with-nondeterminism--0",
+        "prompt-anatomy--key-takeaways--0",
+        "what-is-an-llm--what-this-means-for-your-code--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "What is the capital of Australia?",
+      "answerable": false,
+      "answer": "The capital of Australia is Canberra.",
+      "retrieved_ids": [
+        "what-is-an-llm--next-token-prediction-one-step-at-a-time--0",
+        "provider-agnostic-api--the-solution-one-interface-many-providers--1",
+        "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--1",
+        "provider-agnostic-api--python-litellm--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    }
+  ]
+}

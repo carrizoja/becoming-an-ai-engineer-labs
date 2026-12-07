@@ -1,0 +1,223 @@
+{
+  "model": "llama3.1:8b",
+  "recorded": "2026-12-07",
+  "note": "live run with the injected regression",
+  "outputs": [
+    {
+      "question": "Why does asking the same thing twice give me different answers?",
+      "answerable": true,
+      "answer": "You are experiencing different answers when asking the same question twice because the AI model is non-deterministic, meaning it can produce different outputs for the same input on different runs. This is a known issue with large language models, and it's not a problem with the tool or the question itself. To mitigate this issue, you can set the `temperature` to 0 for tests, gate on a pass rate instead of 100%, run important cases several times and count how often they pass, or pin the model version in your config. [1, 2, 3, 4]",
+      "retrieved_ids": [
+        "provider-agnostic-api--what-the-abstraction-does-not-hide--1",
+        "what-is-an-llm--try-it--0",
+        "testing-prompts--living-with-nondeterminism--0",
+        "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "judge error",
+      "error": null
+    },
+    {
+      "question": "Which temperature should I use for extraction or classification?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "What is the difference between pretraining and post-training?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "Roughly how many characters is one token of English text?",
+      "answerable": true,
+      "answer": "One token of English text is roughly 4 characters long, but this is only a rough estimate and can vary depending on the model and the specific text.",
+      "retrieved_ids": [
+        "tokens-and-context-windows--how-text-becomes-tokens--1",
+        "tokens-and-context-windows--introduction--0",
+        "what-is-an-llm--next-token-prediction-one-step-at-a-time--1",
+        "tokens-and-context-windows--how-text-becomes-tokens--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "What happens when my request is longer than the model can handle?",
+      "answerable": true,
+      "answer": "When your request is longer than the model can handle, it may be trimmed without an error [4]. To avoid this, you can raise the context window with the `num_ctx` option [4].",
+      "retrieved_ids": [
+        "provider-agnostic-api--the-solution-one-interface-many-providers--0",
+        "tool-calling-basics--key-takeaways--0",
+        "few-shot-prompting--tradeoffs--0",
+        "local-models-with-ollama--cold-starts-and-the-context-window--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "unfaithful",
+      "error": null
+    },
+    {
+      "question": "If a model supports 128k tokens, why should I still keep prompts short?",
+      "answerable": true,
+      "answer": "You should still keep prompts short because the model's advertised token limit does not remove the need to budget for input, latency, and attention. Sending long prompts can be expensive, take longer to process, and may not use information effectively due to uneven attention.",
+      "retrieved_ids": [
+        "tokens-and-context-windows--a-bigger-window-is-not-free--0",
+        "tokens-and-context-windows--budgeting-the-context-window--0",
+        "local-models-with-ollama--cold-starts-and-the-context-window--0",
+        "tokens-and-context-windows--when-the-budget-overflows--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "How do I measure whether two pieces of text mean the same thing?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "How many dimensions does nomic-embed-text produce?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "Can I treat a similarity score of 0.6 as 60 percent similar?",
+      "answerable": true,
+      "answer": "You should not treat a similarity score of 0.6 as 60% similar, as scores are relative and comparing them within one query and one model is recommended [1]. The score of 0.6 is a value close to 1, indicating that the two vectors point in the same direction, but it does not directly translate to a percentage [2].",
+      "retrieved_ids": [
+        "embeddings-at-a-glance--tradeoffs-and-pitfalls--0",
+        "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0",
+        "embeddings-at-a-glance--where-you-will-use-embeddings--0",
+        "few-shot-prompting--key-takeaways--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "faithful",
+      "error": null
+    },
+    {
+      "question": "How can I switch from OpenAI to a local model without rewriting my app?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "Where should I store my API key?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "Why is the first request to my local model so slow?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "What port does Ollama listen on and which APIs does it expose?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "How do I keep user-provided text from being read as instructions?",
+      "answerable": true,
+      "answer": "To keep user-provided text from being read as instructions, you can validate arguments using the JSON Schema for the tool's arguments and handle unknown tool names. Additionally, you should cap the loop to prevent the model from requesting tools forever. This can be achieved by implementing a `stopWhen` function or using a `range(3)` limit.",
+      "retrieved_ids": [
+        "tool-calling-basics--key-takeaways--0",
+        "tool-calling-basics--how-a-tool-call-works--0",
+        "provider-agnostic-api--the-solution-one-interface-many-providers--0",
+        "tool-calling-basics--tradeoffs-and-risks--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "How should I pick the examples I put in a prompt?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [
+        "structured-output--one-schema-two-jobs--0",
+        "structured-output--key-takeaways--0",
+        "structured-output--how-enforcement-actually-works--1",
+        "tool-calling-basics--introduction--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "refused",
+      "error": null
+    },
+    {
+      "question": "Who actually runs the function when a model calls a tool?",
+      "answerable": true,
+      "answer": "When a model calls a tool, your code runs the function and returns the result. The model never runs anything, and the key idea is that the model returns a request, which your program decides what to do with it. [1, 2, 3, 4]",
+      "retrieved_ids": [
+        "tool-calling-basics--key-takeaways--0",
+        "tool-calling-basics--how-a-tool-call-works--0",
+        "tool-calling-basics--introduction--0",
+        "tool-calling-basics--tradeoffs-and-risks--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "judge error",
+      "error": null
+    },
+    {
+      "question": "How do I test prompts when the output changes between runs?",
+      "answerable": true,
+      "answer": "To test prompts when the output changes between runs, you can set `temperature` to 0 for tests, gate on a pass rate rather than 100%, run important cases several times and count how often they pass, pin the model version in your config, and validate every output before trusting it. You can also budget tokens on both sides, what you send and what you allow the model to write.",
+      "retrieved_ids": [
+        "what-is-an-llm--try-it--0",
+        "testing-prompts--living-with-nondeterminism--0",
+        "what-is-an-llm--what-this-means-for-your-code--0",
+        "testing-prompts--run-the-table-and-compute-a-pass-rate--0"
+      ],
+      "attempted_calls": 1,
+      "verdict": "uncited",
+      "error": null
+    },
+    {
+      "question": "What is the capital of Australia?",
+      "answerable": false,
+      "answer": "NOT_IN_SOURCES",
+      "retrieved_ids": [],
+      "attempted_calls": 0,
+      "verdict": "correct refusal",
+      "error": null
+    }
+  ]
+}

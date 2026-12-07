@@ -178,7 +178,7 @@ async def with_agent(work):
     from langchain_mcp_adapters.tools import load_mcp_tools
     from langchain_ollama import ChatOllama
 
-    module4 = bootstrap.load_module4()
+    module4, _ = bootstrap.load_module4()
     model = ChatOllama(model=MODEL, base_url=module4.OLLAMA_URL, temperature=0)
     client = MultiServerMCPClient({"course": {"transport": "stdio", "command": sys.executable,
                                               "args": [str(bootstrap.COURSE_SERVER)],
