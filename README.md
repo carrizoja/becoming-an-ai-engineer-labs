@@ -1,6 +1,6 @@
 # Becoming an AI Engineer: Labs
 
-Runnable exercises for [Becoming an AI Engineer](https://github.com/carrizoja/becoming-an-ai-engineer). Every lesson with a hands-on exercise links to its folder here. Modules 0 and 1 run in **Python (LiteLLM)** and **TypeScript (AI SDK)**; from Module 2 on, exercises are **Python-only**, except Module 3's TypeScript bridge (LangChain.js). Every exercise works with a free local model or with your own API key.
+Runnable exercises for [Becoming an AI Engineer](https://github.com/carrizoja/becoming-an-ai-engineer). Every lesson with a hands-on exercise links to its folder here. Modules 0 and 1 run in **Python (LiteLLM)** and **TypeScript (AI SDK)**; from Module 2 on, exercises are **Python-only**, except Module 3's TypeScript bridge (LangChain.js) and Module 5's TypeScript MCP client (AI SDK). Every exercise works with a free local model or with your own API key.
 
 ## 1. Choose how you reach a model
 
@@ -138,6 +138,57 @@ Module 4 builds on Module 2: it needs `nomic-embed-text` (above) and imports Mod
 
 The deterministic tests need no model: `uv run pytest module-04-ai-agents/tests`.
 
+## 7. Module 5 setup: MCP
+
+Module 5 serves Module 2's retriever and lessons over the Model Context Protocol and connects Module 4's agents to it. It needs Module 4's setup (`nomic-embed-text` and `llama3.1:8b`) and nothing else: no Docker, no account. [`module-05-mcp/bootstrap.py`](module-05-mcp/bootstrap.py) imports Module 2's `rag` package and Module 4's agent code, so nothing is copied.
+
+1. `uv sync` and `npm install` (Section 2) install the MCP packages, pinned to exact versions:
+
+   | Language | Package | Version |
+   |----------|---------|---------|
+   | Python | `mcp` (official SDK, `FastMCP`) | 1.30.0 |
+   | Python | `langchain-mcp-adapters` | 0.3.2 |
+   | TypeScript | `@ai-sdk/mcp` | 2.0.110 |
+
+   `langchain-mcp-adapters` does not support `mcp` 2.x yet, so the exercises stay on 1.30.0, the latest 1.x release. The MCP Inspector runs through `npx` at `@modelcontextprotocol/inspector@2.18.0`; nothing installs it.
+
+2. Run the course server, [`module-05-mcp/course_server.py`](module-05-mcp/course_server.py). Over stdio, its default transport, a client starts it for you, so you rarely run it by hand. Over HTTP, start it in its own terminal:
+
+   ```bash
+   # Streamable HTTP on http://127.0.0.1:8765/mcp
+   TRANSPORT=streamable-http uv run module-05-mcp/course_server.py
+
+   # The same, requiring "Authorization: Bearer <token>" on every request
+   TRANSPORT=streamable-http AUTH_TOKEN=<token> uv run module-05-mcp/course_server.py
+   ```
+
+   | Variable | Default | Effect |
+   |----------|---------|--------|
+   | `TRANSPORT` | `stdio` | `stdio` or `streamable-http` |
+   | `PORT` | `8765` | HTTP port; the server listens on `127.0.0.1` only |
+   | `AUTH_TOKEN` | unset | Over HTTP, require this bearer token; over stdio it has no effect |
+   | `LOG_LEVEL` | `INFO` | Server log level on stderr; `WARNING` keeps it quiet |
+
+   To inspect the server in a browser:
+
+   ```bash
+   npx -y @modelcontextprotocol/inspector@2.18.0 -e LOG_LEVEL=WARNING uv run module-05-mcp/course_server.py
+   ```
+
+3. Run an exercise from the repository root, for example:
+
+   ```bash
+   uv run module-05-mcp/01-what-mcp-is/what_mcp_is.py
+   ```
+
+   Every exercise starts the servers it needs and stops them when it ends. Exercises `01`, `02`, `04`, and `05` take under a minute; `03` evaluates every question and task twice, which takes about 6 minutes on a GPU (`MAX_QUESTIONS=3` and `MAX_TASKS=3` shorten it). Exercise `04` also runs the TypeScript client, [`remote_mcp.ts`](module-05-mcp/04-remote-mcp/remote_mcp.ts), which you can run alone against a server you started:
+
+   ```bash
+   node module-05-mcp/04-remote-mcp/remote_mcp.ts
+   ```
+
+The deterministic tests need no model: `uv run pytest module-05-mcp/tests`. Run Module 4's and Module 5's tests in separate commands: both modules define a `bootstrap` module, so one combined run fails.
+
 ## Coverage matrix
 
 Where each tool and technique runs. Links go to the exercise folder.
@@ -164,6 +215,11 @@ Where each tool and technique runs. Links go to the exercise folder.
 | LangGraph (`create_agent`, `StateGraph`) | [module-04 · 03-agents-with-langgraph](module-04-ai-agents/03-agents-with-langgraph/) |
 | Trajectory evaluation | [module-04 · 04-evaluating-agents](module-04-ai-agents/04-evaluating-agents/) |
 | Agent guardrails (model-call cap, human approval, injection) | [module-04 · 05-agent-guardrails](module-04-ai-agents/05-agent-guardrails/) |
+| MCP (protocol, stdio, JSON-RPC messages) | [module-05 · 01-what-mcp-is](module-05-mcp/01-what-mcp-is/) |
+| MCP server (`FastMCP`: tools, resources, prompts) and MCP Inspector | [module-05 · 02-building-a-server](module-05-mcp/02-building-a-server/) |
+| MCP client in an agent (`langchain-mcp-adapters`) | [module-05 · 03-agents-as-mcp-clients](module-05-mcp/03-agents-as-mcp-clients/) |
+| Remote MCP (Streamable HTTP, AI SDK `@ai-sdk/mcp`) | [module-05 · 04-remote-mcp](module-05-mcp/04-remote-mcp/) |
+| MCP security (tool poisoning, shadowing, allowlist, approval, bearer token) | [module-05 · 05-mcp-security](module-05-mcp/05-mcp-security/) |
 
 ## Layout
 
@@ -191,5 +247,12 @@ module-04-ai-agents/
   01-agent-loop/         one folder per lesson: a .py
   ...
   05-agent-guardrails/
+  tests/                 deterministic tests, no model needed
+module-05-mcp/
+  bootstrap.py           imports Module 2's rag package and Module 4's agent code
+  course_server.py       the course MCP server, shared by every exercise
+  01-what-mcp-is/        one folder per lesson: a .py (04 also has a .ts)
+  ...
+  05-mcp-security/
   tests/                 deterministic tests, no model needed
 ```
