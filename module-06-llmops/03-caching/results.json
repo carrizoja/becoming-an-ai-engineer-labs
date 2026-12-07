@@ -1,0 +1,76 @@
+{
+  "model": "llama3.1:8b",
+  "questions": 19,
+  "model_cache": {
+    "seconds_per_question": [
+      2.83,
+      2.157
+    ],
+    "model_calls": [
+      38,
+      38
+    ],
+    "hits": [
+      0,
+      19
+    ],
+    "answers_equal": "19/19",
+    "second_call_key_differences": [
+      {
+        "path": "[2].kwargs.usage_metadata.total_cost",
+        "first_pass": null,
+        "second_pass": 0
+      },
+      {
+        "path": "[3].kwargs.content[0].id",
+        "first_pass": "lc_c6d1aeff-eaf3-4727-a90a-5ce50990b85d",
+        "second_pass": "lc_43bc403b-7ba6-4925-ab93-8d08aad08200"
+      }
+    ]
+  },
+  "answer_cache": {
+    "seconds_per_question": [
+      2.827,
+      0.0
+    ],
+    "hits": 19,
+    "misses": 19,
+    "answers_equal": "19/19"
+  },
+  "embedding_cache": {
+    "model": "ollama/nomic-embed-text",
+    "seconds_per_pass": [
+      0.3861,
+      0.0021
+    ],
+    "hits": 19,
+    "misses": 19
+  },
+  "semantic_cache": {
+    "threshold": 0.95,
+    "lookups": [
+      {
+        "question": "Which temperature should I use for classification or extraction?",
+        "similarity": 0.9983,
+        "cached_question": "Which temperature should I use for extraction or classification?",
+        "cached_answer": "For extraction or classification, you should use a low temperature, around 0, to ensure the most likely token is picked and the output is more repeatable [2]. This is suitable for tasks that require parsing and understanding of the input, such as extraction and classification [1].",
+        "hit": true
+      },
+      {
+        "question": "Roughly how many characters is one token of Spanish text?",
+        "similarity": 1.0,
+        "cached_question": "Roughly how many characters is one token of English text?",
+        "cached_answer": "Based on the search results, one token of English text can average about 4 characters, but this is only a rough estimate. The actual number of characters per token can vary depending on the model and the specific text.",
+        "hit": true
+      },
+      {
+        "question": "Which temperature should I use for brainstorming or creative writing?",
+        "similarity": 0.7566,
+        "cached_question": "Which temperature should I use for extraction or classification?",
+        "cached_answer": "For extraction or classification, you should use a low temperature, around 0, to ensure the most likely token is picked and the output is more repeatable [2]. This is suitable for tasks that require parsing and understanding of the input, such as extraction and classification [1].",
+        "hit": false
+      }
+    ],
+    "wrong_hit_actual_answer": "NOT_IN_SOURCES"
+  }
+}
