@@ -13,8 +13,9 @@ The script:
 7. always removes the containers and the network at the end. The images and the Ollama model
    volume stay, so the next run starts faster; `CLEAN=1` removes the volume too.
 
-Run from the repository root (needs Docker; the first run downloads Ollama's image and the
-embedding model, about 1 GB; later runs take about 2 minutes):
+Run from the repository root (needs Docker and about 6.5 GB of disk: on disk, Ollama's image
+takes 5.1 GB, the server image 892 MB, and the embedding model 274 MB; the first run downloads
+them, and later runs take under a minute):
     uv run module-06-llmops/05-deploying-the-server/deploy.py
 """
 

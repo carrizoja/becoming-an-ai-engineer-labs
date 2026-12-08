@@ -225,7 +225,7 @@ Module 6 takes Module 4's agent and Module 5's course server to production: trac
    | `02-latency-and-cost` | about 2.5 minutes | `MAX_QUESTIONS`, `QUESTIONS_PER_DAY` (default 10,000); prices in [`prices.json`](module-06-llmops/02-latency-and-cost/prices.json), with their date and sources |
    | `03-caching` | about 3 minutes | `MAX_QUESTIONS`, `THRESHOLD` (default 0.95) |
    | `04-regression-gate` | about 2 minutes live; instant on recorded outputs | see step 4 |
-   | `05-deploying-the-server` | about 45 s; the first run downloads about 1 GB | `CLEAN=1` also removes the Ollama model volume |
+   | `05-deploying-the-server` | about 45 s; the first run downloads Ollama's image and the model and needs about 6.5 GB of disk | `CLEAN=1` also removes the Ollama model volume |
 
    Timings assume the model fits in GPU memory. Another program holding GPU memory (LM Studio, a second Ollama model) makes Ollama run part of the model on the CPU; `curl localhost:11434/api/ps` shows `size_vram` below `size` when that happens.
 
