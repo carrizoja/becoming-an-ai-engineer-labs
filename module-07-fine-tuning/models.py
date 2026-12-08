@@ -99,6 +99,17 @@ def loaded_ollama_models(url: str = OLLAMA_URL) -> list[str]:
         return []
 
 
+def missing_ollama_models(names: list[str], url: str = OLLAMA_URL) -> list[str] | None:
+    """The names Ollama has not pulled, or None when Ollama is not running. A name without a tag
+    matches its `:latest`."""
+    try:
+        with urllib.request.urlopen(f"{url}/api/tags", timeout=2) as response:
+            pulled = {m["name"] for m in json.load(response).get("models", [])}
+    except (urllib.error.URLError, OSError):
+        return None
+    return [n for n in names if n not in pulled and f"{n}:latest" not in pulled]
+
+
 def unload_ollama_models(url: str = OLLAMA_URL) -> list[str]:
     """Ask Ollama to free every loaded model, and return their names. A loaded Ollama model takes GPU
     memory that training needs: with `llama3.1:8b` loaded, float32 training runs out of memory."""
