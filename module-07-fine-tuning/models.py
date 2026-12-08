@@ -4,8 +4,9 @@ Settings come from the spike (see the README):
 - `Qwen/Qwen2.5-1.5B-Instruct` is the base model: ungated, Apache-2.0, and it fits LoRA training in
   float32 on an 11 GB GPU. `qwen2.5:1.5b` is the same model in Ollama.
 - `llama3.1:8b` writes the training set and judges answers.
-- float32 or NF4 (4-bit, QLoRA). float16 was slower on a Pascal GPU and saved no memory, so it is
-  not offered.
+- float32 trains the adapter. float16 (mixed precision) and NF4 (4-bit, QLoRA) are offered for
+  exercise 03's comparison: on a Pascal GPU float16 was slower and saved no memory, and NF4 cut peak
+  memory to a third at a third more time.
 
 torch, transformers, and peft are imported inside the functions that need them: they come from the
 `fine-tuning` dependency group, and the tests that need no model run without it.
@@ -30,7 +31,7 @@ OLLAMA_BASE_MODEL = "qwen2.5:1.5b"
 TEACHER = "llama3.1:8b"
 JUDGE = "llama3.1:8b"
 
-PRECISIONS = ("fp32", "nf4")
+PRECISIONS = ("fp32", "fp16", "nf4")
 DEVICES = ("cuda", "cpu")
 LORA_SETTINGS: dict[str, Any] = {
     "r": 16,
@@ -48,6 +49,8 @@ def check_settings(precision: str, device: str) -> None:
         raise ValueError(f"Unknown device {device!r}: use one of {', '.join(DEVICES)}.")
     if precision == "nf4" and device == "cpu":
         raise ValueError("nf4 needs a CUDA GPU (bitsandbytes); use fp32 on the CPU.")
+    if precision == "fp16" and device == "cpu":
+        raise ValueError("fp16 mixed precision needs a CUDA GPU; use fp32 on the CPU.")
 
 
 def _runs_on(capability: tuple[int, int], arch_list: list[str]) -> bool:
@@ -131,7 +134,8 @@ def prompt_text(tokenizer: Any, question: str, chunks: list[Chunk]) -> str:
 
 
 def load_settings(precision: str, device: str) -> dict[str, Any]:
-    """Keyword arguments for `AutoModelForCausalLM.from_pretrained`."""
+    """Keyword arguments for `AutoModelForCausalLM.from_pretrained`. fp16 loads float32 weights too:
+    the trainer's mixed precision (`fp16=True`) runs the forward pass in float16."""
     import torch
 
     check_settings(precision, device)

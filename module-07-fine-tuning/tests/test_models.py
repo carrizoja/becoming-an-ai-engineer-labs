@@ -29,7 +29,7 @@ def test_lora_settings_target_every_projection():
         "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"}
 
 
-@pytest.mark.parametrize("precision", ["fp16", "int8", ""])
+@pytest.mark.parametrize("precision", ["bf16", "int8", ""])
 def test_rejects_an_unknown_precision(precision):
     with pytest.raises(ValueError, match="precision"):
         models.check_settings(precision, "cuda")
@@ -40,13 +40,14 @@ def test_rejects_an_unknown_device():
         models.check_settings("fp32", "mps")
 
 
-def test_rejects_nf4_on_cpu():
-    with pytest.raises(ValueError, match="nf4"):
-        models.check_settings("nf4", "cpu")
+@pytest.mark.parametrize("precision", ["nf4", "fp16"])
+def test_rejects_gpu_only_precisions_on_cpu(precision):
+    with pytest.raises(ValueError, match=precision):
+        models.check_settings(precision, "cpu")
 
 
 def test_accepts_the_supported_settings():
-    for precision, device in [("fp32", "cuda"), ("nf4", "cuda"), ("fp32", "cpu")]:
+    for precision, device in [("fp32", "cuda"), ("fp16", "cuda"), ("nf4", "cuda"), ("fp32", "cpu")]:
         models.check_settings(precision, device)
 
 
