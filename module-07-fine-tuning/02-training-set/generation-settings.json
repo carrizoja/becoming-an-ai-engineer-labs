@@ -1,0 +1,534 @@
+{
+  "date": "2026-12-08",
+  "teacher": "llama3.1:8b",
+  "teacher_temperature": 0.7,
+  "answer_temperature": 0,
+  "base_model_template": "Qwen/Qwen2.5-1.5B-Instruct",
+  "embedding_model": "ollama/nomic-embed-text",
+  "retrieval_top_k": 4,
+  "answerable_per_chunk": 3,
+  "unanswerable_per_chunk": 1,
+  "validation_fraction": 0.1,
+  "split_seed": 7,
+  "contamination_threshold": 0.75,
+  "review_band": [
+    0.65,
+    0.75
+  ],
+  "max_chunks": null,
+  "prompts": {
+    "answerable": "Here is a passage from a course on AI engineering:\n\n{text}\n\nWrite {n} different questions a student could ask that this passage answers. Each question\nmust make sense on its own, without the passage. Reply with JSON: {{\"questions\": [\"...\", ...]}}",
+    "unanswerable": "Here is a passage from a course on AI engineering:\n\n{text}\n\nWrite {n} questions a student could ask on the same topic that this passage does NOT answer: they\nask for a detail, a number, or a fact the passage never states. Each question must make sense on its\nown, without the passage. Reply with JSON: {{\"questions\": [\"...\", ...]}}"
+  },
+  "counts": {
+    "chunks": {
+      "corpus": 79,
+      "evaluation_sources_excluded": 21,
+      "used": 58
+    },
+    "answerable": {
+      "questions": 174,
+      "kept": 164,
+      "dropped": {
+        "refused": 8,
+        "cites a missing source": 1,
+        "over three sentences": 1
+      }
+    },
+    "unanswerable": {
+      "questions": 58,
+      "kept": 13,
+      "dropped": {
+        "answered": 45
+      }
+    },
+    "templated": 177,
+    "deduplicated": {
+      "before": 177,
+      "after": 177
+    },
+    "split": {
+      "train": 160,
+      "validation": 17,
+      "train_chunks": 52,
+      "validation_chunks": 6
+    },
+    "contamination": {
+      "dropped_from_train": 11,
+      "dropped_from_validation": 0,
+      "train_final": 149,
+      "validation_final": 17,
+      "for_review": 78
+    }
+  },
+  "review": [
+    {
+      "question": "What is the maximum length of a review before the model starts to have trouble understanding it?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.748,
+      "chunk": "prompt-anatomy--the-same-task-with-structure--1"
+    },
+    {
+      "question": "What is the current limitation of first prompts to AI models?",
+      "evaluation_question": "If a model supports 128k tokens, why should I still keep prompts short?",
+      "similarity": 0.745,
+      "chunk": "prompt-anatomy--the-problem-one-paragraph-does-everything--0"
+    },
+    {
+      "question": "How do I implement a loop in my AI code to wait for the model to provide an answer?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.74,
+      "chunk": "tool-calling-basics--key-takeaways--0"
+    },
+    {
+      "question": "What is the minimum amount of RAM required to run 3B models in Ollama?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.739,
+      "chunk": "local-models-with-ollama--install-pull-run--0"
+    },
+    {
+      "question": "What causes longer responses from a language model to take more time to generate compared to shorter responses?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.737,
+      "chunk": "what-is-an-llm--introduction--0"
+    },
+    {
+      "question": "What are some potential issues I should be aware of when switching between different AI models?",
+      "evaluation_question": "How can I switch from OpenAI to a local model without rewriting my app?",
+      "similarity": 0.737,
+      "chunk": "provider-agnostic-api--what-the-abstraction-does-not-hide--0"
+    },
+    {
+      "question": "How does LiteLLM handle API key changes?",
+      "evaluation_question": "Where should I store my API key?",
+      "similarity": 0.734,
+      "chunk": "provider-agnostic-api--python-litellm--0"
+    },
+    {
+      "question": "How do different AI models, such as Llama and GPT, handle tokenization of the same text?",
+      "evaluation_question": "Roughly how many characters is one token of English text?",
+      "similarity": 0.728,
+      "chunk": "tokens-and-context-windows--how-text-becomes-tokens--0"
+    },
+    {
+      "question": "What are the key differences between stable instructions and untrusted user data in AI prompts?",
+      "evaluation_question": "How do I keep user-provided text from being read as instructions?",
+      "similarity": 0.728,
+      "chunk": "prompt-anatomy--introduction--0"
+    },
+    {
+      "question": "How can separating instructions from user data improve the reliability of AI systems?",
+      "evaluation_question": "How do I keep user-provided text from being read as instructions?",
+      "similarity": 0.727,
+      "chunk": "prompt-anatomy--introduction--0"
+    },
+    {
+      "question": "Why is prose the wrong format for a model's answer when it will be used in code?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.726,
+      "chunk": "structured-output--introduction--0"
+    },
+    {
+      "question": "What is the recommended approach to prevent a model from requesting tools indefinitely?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.726,
+      "chunk": "tool-calling-basics--tradeoffs-and-risks--0"
+    },
+    {
+      "question": "What is the purpose of running the script in CI when a prompt or model changes?",
+      "evaluation_question": "Who actually runs the function when a model calls a tool?",
+      "similarity": 0.726,
+      "chunk": "testing-prompts--run-the-table-and-compute-a-pass-rate--0"
+    },
+    {
+      "question": "What is the difference between sending a Zod schema and using a Pydantic model to the AI model?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.723,
+      "chunk": "structured-output--one-schema-two-jobs--0"
+    },
+    {
+      "question": "What should I do if I encounter an error while using an AI model, and how can I interpret the error message?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.722,
+      "chunk": "provider-agnostic-api--what-the-abstraction-does-not-hide--0"
+    },
+    {
+      "question": "What are some best practices for ensuring the reliability and accuracy of an AI model's output?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.718,
+      "chunk": "what-is-an-llm--what-this-means-for-your-code--0"
+    },
+    {
+      "question": "Why is testing necessary when changing code, even if it seems to work for two inputs?",
+      "evaluation_question": "How do I test prompts when the output changes between runs?",
+      "similarity": 0.715,
+      "chunk": "testing-prompts--introduction--0"
+    },
+    {
+      "question": "How can I evaluate the performance of my AI model in different scenarios?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.714,
+      "chunk": "few-shot-prompting--key-takeaways--0"
+    },
+    {
+      "question": "How should I format example inputs and outputs in a chat API?",
+      "evaluation_question": "How should I pick the examples I put in a prompt?",
+      "similarity": 0.712,
+      "chunk": "few-shot-prompting--showing-instead-of-telling--0"
+    },
+    {
+      "question": "What is the role of the program in the tool calling process?",
+      "evaluation_question": "Who actually runs the function when a model calls a tool?",
+      "similarity": 0.712,
+      "chunk": "tool-calling-basics--introduction--0"
+    },
+    {
+      "question": "How can models be designed to request additional information when needed?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.712,
+      "chunk": "tool-calling-basics--the-problem-confident-guesses--0"
+    },
+    {
+      "question": "How do I handle tool calls in my code, and what information should I provide about each tool?",
+      "evaluation_question": "Who actually runs the function when a model calls a tool?",
+      "similarity": 0.71,
+      "chunk": "tool-calling-basics--key-takeaways--0"
+    },
+    {
+      "question": "How should I format my user prompts to prevent injection attacks?",
+      "evaluation_question": "How do I keep user-provided text from being read as instructions?",
+      "similarity": 0.709,
+      "chunk": "prompt-anatomy--key-takeaways--0"
+    },
+    {
+      "question": "Why does a large language model sometimes give different answers to the same prompt?",
+      "evaluation_question": "Why does asking the same thing twice give me different answers?",
+      "similarity": 0.707,
+      "chunk": "what-is-an-llm--introduction--0"
+    },
+    {
+      "question": "What is the expected behavior when running a prompt multiple times in a model?",
+      "evaluation_question": "How do I test prompts when the output changes between runs?",
+      "similarity": 0.707,
+      "chunk": "what-is-an-llm--try-it--0"
+    },
+    {
+      "question": "What are the implications of using examples as test data in AI model training?",
+      "evaluation_question": "How should I pick the examples I put in a prompt?",
+      "similarity": 0.707,
+      "chunk": "few-shot-prompting--tradeoffs--0"
+    },
+    {
+      "question": "What are some common mistakes that can lead to invalid objects in AI models?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.704,
+      "chunk": "structured-output--schemas-constrain-shape-not-truth--0"
+    },
+    {
+      "question": "What is the name of the script that is run in CI when a prompt or model changes?",
+      "evaluation_question": "How do I test prompts when the output changes between runs?",
+      "similarity": 0.704,
+      "chunk": "testing-prompts--run-the-table-and-compute-a-pass-rate--0"
+    },
+    {
+      "question": "How do models handle uncertainty or lack of knowledge in their responses?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.702,
+      "chunk": "tool-calling-basics--the-problem-confident-guesses--0"
+    },
+    {
+      "question": "How should the output format be presented in a prompt to avoid confusion?",
+      "evaluation_question": "How should I pick the examples I put in a prompt?",
+      "similarity": 0.701,
+      "chunk": "prompt-anatomy--the-same-task-with-structure--1"
+    },
+    {
+      "question": "What is a key characteristic of embeddings that enables them to represent similar texts similarly?",
+      "evaluation_question": "How do I measure whether two pieces of text mean the same thing?",
+      "similarity": 0.7,
+      "chunk": "embeddings-at-a-glance--introduction--0"
+    },
+    {
+      "question": "How can I effectively communicate complex AI model behaviors to others?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.699,
+      "chunk": "few-shot-prompting--key-takeaways--0"
+    },
+    {
+      "question": "What are some best practices for creating test cases for AI models?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.698,
+      "chunk": "few-shot-prompting--key-takeaways--0"
+    },
+    {
+      "question": "Why do models process text as tokens rather than characters or words?",
+      "evaluation_question": "Roughly how many characters is one token of English text?",
+      "similarity": 0.697,
+      "chunk": "tokens-and-context-windows--introduction--0"
+    },
+    {
+      "question": "What is the difference in model identification between Python and TypeScript?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.696,
+      "chunk": "provider-agnostic-api--the-solution-one-interface-many-providers--1"
+    },
+    {
+      "question": "What are the advantages of using local Ollama for testing compared to a hosted model?",
+      "evaluation_question": "How can I switch from OpenAI to a local model without rewriting my app?",
+      "similarity": 0.696,
+      "chunk": "testing-prompts--tradeoffs--0"
+    },
+    {
+      "question": "What triggers the re-running of a test suite in the context of AI model development?",
+      "evaluation_question": "How do I test prompts when the output changes between runs?",
+      "similarity": 0.696,
+      "chunk": "testing-prompts--key-takeaways--0"
+    },
+    {
+      "question": "What limitations should I be aware of when using a post-trained model?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.695,
+      "chunk": "what-is-an-llm--pretraining-and-post-training--1"
+    },
+    {
+      "question": "What is the recommended structure for crafting effective and reliable AI prompts?",
+      "evaluation_question": "How should I pick the examples I put in a prompt?",
+      "similarity": 0.694,
+      "chunk": "prompt-anatomy--introduction--0"
+    },
+    {
+      "question": "What are some potential issues with using a prompt that is too vague or open-ended?",
+      "evaluation_question": "How should I pick the examples I put in a prompt?",
+      "similarity": 0.694,
+      "chunk": "few-shot-prompting--the-problem-rules-that-leave-room--0"
+    },
+    {
+      "question": "How does the model generate its output?",
+      "evaluation_question": "Who actually runs the function when a model calls a tool?",
+      "similarity": 0.693,
+      "chunk": "what-is-an-llm--next-token-prediction-one-step-at-a-time--1"
+    },
+    {
+      "question": "How can manual testing for AI models be improved to increase its effectiveness?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.692,
+      "chunk": "testing-prompts--the-problem-vibes-do-not-scale--0"
+    },
+    {
+      "question": "What happens when the same input is run through a model multiple times?",
+      "evaluation_question": "How do I test prompts when the output changes between runs?",
+      "similarity": 0.691,
+      "chunk": "what-is-an-llm--try-it--0"
+    },
+    {
+      "question": "How should you report and fix errors that occur during the development of an AI model?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.691,
+      "chunk": "testing-prompts--assert-what-you-can-check--1"
+    },
+    {
+      "question": "What is the maximum number of characters allowed in the delimited input?",
+      "evaluation_question": "Roughly how many characters is one token of English text?",
+      "similarity": 0.691,
+      "chunk": "prompt-anatomy--four-building-blocks--0"
+    },
+    {
+      "question": "What is the size of the JSON Schema sent to the model?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.691,
+      "chunk": "structured-output--one-schema-two-jobs--0"
+    },
+    {
+      "question": "What happens if the model sees one label much more frequently than the others?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.69,
+      "chunk": "few-shot-prompting--choosing-high-signal-examples--1"
+    },
+    {
+      "question": "What is the recommended solution to improve the results of first prompts?",
+      "evaluation_question": "How should I pick the examples I put in a prompt?",
+      "similarity": 0.688,
+      "chunk": "prompt-anatomy--the-problem-one-paragraph-does-everything--0"
+    },
+    {
+      "question": "What is the format for identifying a model using a provider prefix in Python?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.686,
+      "chunk": "provider-agnostic-api--the-solution-one-interface-many-providers--1"
+    },
+    {
+      "question": "What is the purpose of delimiting untrusted text in the input data of my AI model?",
+      "evaluation_question": "How do I keep user-provided text from being read as instructions?",
+      "similarity": 0.686,
+      "chunk": "prompt-anatomy--four-building-blocks--0"
+    },
+    {
+      "question": "What is the most reliable way to send examples in a chat API?",
+      "evaluation_question": "How should I pick the examples I put in a prompt?",
+      "similarity": 0.684,
+      "chunk": "few-shot-prompting--showing-instead-of-telling--0"
+    },
+    {
+      "question": "What is an embedding in the context of text representation?",
+      "evaluation_question": "How many dimensions does nomic-embed-text produce?",
+      "similarity": 0.681,
+      "chunk": "embeddings-at-a-glance--introduction--0"
+    },
+    {
+      "question": "How can we improve the clarity of a prompt for a machine learning model?",
+      "evaluation_question": "If a model supports 128k tokens, why should I still keep prompts short?",
+      "similarity": 0.68,
+      "chunk": "few-shot-prompting--the-problem-rules-that-leave-room--0"
+    },
+    {
+      "question": "What should we do if our model fails to parse an object correctly?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.678,
+      "chunk": "structured-output--schemas-constrain-shape-not-truth--0"
+    },
+    {
+      "question": "How do I define the output shape of my model in Python?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.676,
+      "chunk": "structured-output--key-takeaways--0"
+    },
+    {
+      "question": "How can a small change in AI provider or model choice lead to significant refactoring in a codebase?",
+      "evaluation_question": "How can I switch from OpenAI to a local model without rewriting my app?",
+      "similarity": 0.675,
+      "chunk": "provider-agnostic-api--the-problem-every-provider-speaks-a-different-dialect--0"
+    },
+    {
+      "question": "How do the names change between model runs?",
+      "evaluation_question": "Who actually runs the function when a model calls a tool?",
+      "similarity": 0.674,
+      "chunk": "what-is-an-llm--try-it--0"
+    },
+    {
+      "question": "Can you give an example of how to identify a model using a provider prefix in TypeScript?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.674,
+      "chunk": "provider-agnostic-api--the-solution-one-interface-many-providers--1"
+    },
+    {
+      "question": "How can I start implementing tests for my prompts without using a specific framework?",
+      "evaluation_question": "How do I test prompts when the output changes between runs?",
+      "similarity": 0.674,
+      "chunk": "testing-prompts--introduction--0"
+    },
+    {
+      "question": "What specific environment variable does LiteLLM use to read API keys?",
+      "evaluation_question": "Where should I store my API key?",
+      "similarity": 0.672,
+      "chunk": "provider-agnostic-api--python-litellm--0"
+    },
+    {
+      "question": "Why was the AI model unable to obey the injection?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.672,
+      "chunk": "prompt-anatomy--the-problem-one-paragraph-does-everything--0"
+    },
+    {
+      "question": "How do I handle missing information when defining the constraints of my AI model?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.672,
+      "chunk": "prompt-anatomy--four-building-blocks--0"
+    },
+    {
+      "question": "How should I structure the description of a tool to guide the model's use of it?",
+      "evaluation_question": "Who actually runs the function when a model calls a tool?",
+      "similarity": 0.672,
+      "chunk": "tool-calling-basics--writing-good-tools--0"
+    },
+    {
+      "question": "What information does a post-trained model have access to?",
+      "evaluation_question": "What is the difference between pretraining and post-training?",
+      "similarity": 0.67,
+      "chunk": "what-is-an-llm--pretraining-and-post-training--1"
+    },
+    {
+      "question": "How large of a data set can a local model handle before it needs to be migrated to a hosted model?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.668,
+      "chunk": "local-models-with-ollama--why-run-a-model-locally--0"
+    },
+    {
+      "question": "What is the default AI model used for exercises in this course?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.667,
+      "chunk": "local-models-with-ollama--introduction--0"
+    },
+    {
+      "question": "What information do I need to provide to define the role and objective of my AI model?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.667,
+      "chunk": "prompt-anatomy--four-building-blocks--0"
+    },
+    {
+      "question": "How does LiteLLM handle tool definitions compared to the SDK?",
+      "evaluation_question": "How do I measure whether two pieces of text mean the same thing?",
+      "similarity": 0.665,
+      "chunk": "tool-calling-basics--tools-in-python--0"
+    },
+    {
+      "question": "How do embeddings allow for certain AI applications?",
+      "evaluation_question": "How many dimensions does nomic-embed-text produce?",
+      "similarity": 0.661,
+      "chunk": "embeddings-at-a-glance--introduction--0"
+    },
+    {
+      "question": "What factors contribute to the latency of the model's responses?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.66,
+      "chunk": "what-is-an-llm--next-token-prediction-one-step-at-a-time--1"
+    },
+    {
+      "question": "What is the maximum number of concurrent API calls that can be made to the Ollama model?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.66,
+      "chunk": "provider-agnostic-api--the-solution-one-interface-many-providers--1"
+    },
+    {
+      "question": "What is the smallest unit of text that a model can process?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.659,
+      "chunk": "tokens-and-context-windows--introduction--0"
+    },
+    {
+      "question": "What are the limitations of a model's knowledge?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.658,
+      "chunk": "tool-calling-basics--introduction--0"
+    },
+    {
+      "question": "What format should the input text take for the review feature?",
+      "evaluation_question": "How should I pick the examples I put in a prompt?",
+      "similarity": 0.657,
+      "chunk": "prompt-anatomy--four-building-blocks--1"
+    },
+    {
+      "question": "How does a model handle words or phrases that don't appear frequently in the training data?",
+      "evaluation_question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "similarity": 0.655,
+      "chunk": "tokens-and-context-windows--introduction--0"
+    },
+    {
+      "question": "What are the advantages of using a local model over a hosted model?",
+      "evaluation_question": "Why is the first request to my local model so slow?",
+      "similarity": 0.653,
+      "chunk": "local-models-with-ollama--why-run-a-model-locally--0"
+    },
+    {
+      "question": "What are the potential drawbacks of sending a large number of examples with a model?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.651,
+      "chunk": "few-shot-prompting--tradeoffs--0"
+    },
+    {
+      "question": "What is the typical vocabulary size of the model?",
+      "evaluation_question": "What happens when my request is longer than the model can handle?",
+      "similarity": 0.651,
+      "chunk": "what-is-an-llm--next-token-prediction-one-step-at-a-time--0"
+    }
+  ]
+}
