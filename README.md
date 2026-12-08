@@ -189,6 +189,85 @@ Module 5 serves Module 2's retriever and lessons over the Model Context Protocol
 
 The deterministic tests need no model: `uv run pytest module-05-mcp/tests`. Run Module 4's and Module 5's tests in separate commands: both modules define a `bootstrap` module, so one combined run fails.
 
+## 8. Module 6 setup: LLMOps
+
+Module 6 takes Module 4's agent and Module 5's course server to production: tracing, latency and cost, caching, a regression gate in CI, and a container deployment. It needs Module 4's setup (`nomic-embed-text` and `llama3.1:8b`); exercise `05` also needs Docker. No account. [`module-06-llmops/bootstrap.py`](module-06-llmops/bootstrap.py) imports Module 2's `rag` package, Module 4's agent code, and Module 5's course server, so nothing is copied; [`module-06-llmops/tracing.py`](module-06-llmops/tracing.py) holds the tracing setup the exercises share.
+
+1. `uv sync` (Section 2) installs the tracing and caching packages, pinned to exact versions:
+
+   | Package | Version | Used for |
+   |---------|---------|----------|
+   | `arize-phoenix` | 20.6.0 | the local trace server and its UI |
+   | `arize-phoenix-otel` | 0.17.3 | `register()`: OpenTelemetry setup that sends spans to Phoenix |
+   | `openinference-instrumentation-langchain` | 0.1.91 | spans for the agent and its model calls |
+   | `openinference-instrumentation-mcp` | 2.1.9 | trace context from the MCP client to the server |
+   | `langchain-community` | 0.4.2 | LangChain's `SQLiteCache` |
+
+   They install OpenTelemetry's API and SDK 1.45.3. `langchain-community` prints a warning that it is being sunset; exercise `03` uses it only for the model cache.
+
+2. Phoenix: exercises `01` and `02` start it on `127.0.0.1:6006` (OpenTelemetry over gRPC on `4317`) with its data in a temporary folder, and stop it when they end. Free both ports first. To look at a trace in Phoenix's UI before it stops:
+
+   ```bash
+   KEEP_PHOENIX=1 uv run module-06-llmops/01-tracing/tracing_an_agent.py
+   ```
+
+   `PHOENIX_PORT` and `PHOENIX_GRPC_PORT` change the ports.
+
+3. Run an exercise from the repository root, for example:
+
+   ```bash
+   uv run module-06-llmops/01-tracing/tracing_an_agent.py
+   ```
+
+   | Exercise | Time on a GPU | Settings |
+   |----------|---------------|----------|
+   | `01-tracing` | about 40 s, most of it starting Phoenix and the server | `QUESTION` |
+   | `02-latency-and-cost` | about 2.5 minutes | `MAX_QUESTIONS`, `QUESTIONS_PER_DAY` (default 10,000); prices in [`prices.json`](module-06-llmops/02-latency-and-cost/prices.json), with their date and sources |
+   | `03-caching` | about 3 minutes | `MAX_QUESTIONS`, `THRESHOLD` (default 0.95) |
+   | `04-regression-gate` | about 2 minutes live; instant on recorded outputs | see step 4 |
+   | `05-deploying-the-server` | about 45 s; the first run downloads about 1 GB | `CLEAN=1` also removes the Ollama model volume |
+
+   Timings assume the model fits in GPU memory. Another program holding GPU memory (LM Studio, a second Ollama model) makes Ollama run part of the model on the CPU; `curl localhost:11434/api/ps` shows `size_vram` below `size` when that happens.
+
+4. The regression gate, [`regression_gate.py`](module-06-llmops/04-regression-gate/regression_gate.py), compares the agent's scores with [`baseline.json`](module-06-llmops/04-regression-gate/baseline.json) and exits 1 when a metric drops more than its tolerance:
+
+   ```bash
+   # Live: the agent and the judge on llama3.1:8b; run it before merging a change to prompts, tools, or models
+   uv run module-06-llmops/04-regression-gate/regression_gate.py live
+   # The same with a misleading tool description: the gate fails
+   uv run module-06-llmops/04-regression-gate/regression_gate.py live --inject-regression
+   # Recorded outputs, with no model: what CI runs
+   uv run module-06-llmops/04-regression-gate/regression_gate.py check module-06-llmops/04-regression-gate/recorded-outputs.json
+   # Accept a new baseline after an intended change; review and commit both files it writes
+   uv run module-06-llmops/04-regression-gate/regression_gate.py live --update-baseline
+   ```
+
+5. Docker, for exercise `05`: [`deploy.py`](module-06-llmops/05-deploying-the-server/deploy.py) builds the image, runs [`compose.yaml`](module-06-llmops/05-deploying-the-server/compose.yaml) as project `module-06-server`, and removes its containers and network when it ends. It needs port `8765` free on `127.0.0.1`. To run the server by hand:
+
+   ```bash
+   docker build -f module-06-llmops/05-deploying-the-server/Dockerfile --build-arg SERVER_VERSION=1.0.0 -t course-server:1.0.0 .
+   SERVER_TAG=1.0.0 AUTH_TOKEN=$(openssl rand -base64 32) \
+     docker compose -f module-06-llmops/05-deploying-the-server/compose.yaml up -d
+   curl http://127.0.0.1:8765/health
+   SERVER_TAG=1.0.0 AUTH_TOKEN=unused docker compose -f module-06-llmops/05-deploying-the-server/compose.yaml down
+   ```
+
+   | Variable | Default in the image | Effect |
+   |----------|----------------------|--------|
+   | `AUTH_TOKEN` | none: required | bearer token for `/mcp`; over HTTP the server refuses to start without it |
+   | `TRANSPORT` | `streamable-http` | `streamable-http` or `stdio` |
+   | `HOST` / `PORT` | `0.0.0.0` / `8765` | bind address inside the container; Compose publishes the port on the host's `127.0.0.1` only |
+   | `LOG_LEVEL` | `INFO` | logs are JSON, one object per line on stdout |
+   | `SERVER_VERSION` | the `--build-arg` | reported by `/health` |
+   | `SEARCH_RESULTS` | `4` | sources per search; `0` is the exercise's broken release |
+   | `SHUTDOWN_SECONDS` | `10` | how long SIGTERM waits for requests in flight |
+
+The deterministic tests need no model and no Docker: `uv run pytest module-06-llmops/tests`. As with Modules 4 and 5, run each module's tests in its own command.
+
+## Continuous integration
+
+[`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs on every pull request and on pushes to `main`: `uv sync --locked`, Modules 4, 5, and 6's deterministic tests, and the regression gate on recorded outputs. It runs no model; run the live gate (Section 8, step 4) before merging a change to prompts, tools, or models.
+
 ## Coverage matrix
 
 Where each tool and technique runs. Links go to the exercise folder.
@@ -220,6 +299,11 @@ Where each tool and technique runs. Links go to the exercise folder.
 | MCP client in an agent (`langchain-mcp-adapters`) | [module-05 · 03-agents-as-mcp-clients](module-05-mcp/03-agents-as-mcp-clients/) |
 | Remote MCP (Streamable HTTP, AI SDK `@ai-sdk/mcp`) | [module-05 · 04-remote-mcp](module-05-mcp/04-remote-mcp/) |
 | MCP security (tool poisoning, shadowing, allowlist, approval, bearer token) | [module-05 · 05-mcp-security](module-05-mcp/05-mcp-security/) |
+| Tracing (OpenTelemetry, OpenInference, Phoenix), across an MCP server | [module-06 · 01-tracing](module-06-llmops/01-tracing/) |
+| Latency and cost (p50/p95, time to first token, priced tokens) | [module-06 · 02-latency-and-cost](module-06-llmops/02-latency-and-cost/) |
+| Caching (LangChain model cache, exact, embedding, semantic) | [module-06 · 03-caching](module-06-llmops/03-caching/) |
+| Regression gate (baseline, tolerances) and GitHub Actions | [module-06 · 04-regression-gate](module-06-llmops/04-regression-gate/) |
+| Docker and Compose deployment (health check, JSON logs, graceful shutdown, rollback) | [module-06 · 05-deploying-the-server](module-06-llmops/05-deploying-the-server/) |
 
 ## Layout
 
@@ -255,4 +339,14 @@ module-05-mcp/
   ...
   05-mcp-security/
   tests/                 deterministic tests, no model needed
+module-06-llmops/
+  bootstrap.py           imports Module 2's rag package, Module 4's agent code, and Module 5's course server
+  tracing.py             Phoenix, OpenInference setup, and the span tree, shared by the exercises
+  traced_server.py       Module 5's course server with tracing, started by exercises 01 and 02
+  01-tracing/            one folder per lesson: a .py (05 also has a Dockerfile and compose.yaml)
+  ...
+  05-deploying-the-server/
+  tests/                 deterministic tests, no model or Docker needed
+.github/workflows/
+  tests.yml              CI: deterministic tests and the regression gate on recorded outputs
 ```
