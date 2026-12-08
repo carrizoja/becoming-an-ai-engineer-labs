@@ -68,6 +68,27 @@ def evaluate(answer_fn: AnswerFn, questions: list[Question], hits: list[list[Chu
     return rows
 
 
+def score_answers(answers: list[tuple[str, float]], questions: list[Question], hits: list[list[Chunk]],
+                  assess: AssessFn) -> list[dict[str, Any]]:
+    """Score answers recorded earlier, with the seconds each took. Exercise 04 generates every answer
+    on the GPU first and judges them after, because the judge and the model do not fit together."""
+    rows = []
+    for (answer, seconds), question, chunks in zip(answers, questions, hits, strict=True):
+        verdict, detail = assess(question, answer, chunks)
+        rows.append({"question": question.question, "answerable": question.answerable, "answer": answer,
+                     "seconds": round(seconds, 2), "verdict": verdict, "detail": detail,
+                     **format_checks(answer)})
+    return rows
+
+
+def format_rate(rows: list[dict[str, Any]]) -> float:
+    """Share of answers in the format the adapter is trained for: only NOT_IN_SOURCES, or cited, not
+    starting with a citation, within three sentences, and with no refusal mixed in."""
+    ok = sum(1 for r in rows if r["refusal_only"] or (
+        r["cites"] and not r["starts_with_citation"] and r["at_most_3_sentences"] and not r["mixed_refusal"]))
+    return round(ok / len(rows), 4) if rows else 0.0
+
+
 def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Faithfulness, citations, refusals, format, and time over one model's rows."""
     verdicts = Counter(r["verdict"] for r in rows)
@@ -85,6 +106,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "correct_refusals": f"{verdicts['correct refusal']}/{len(unanswerable)}",
         "starts_with_citation": sum(1 for r in rows if r["starts_with_citation"]),
         "within_three_sentences": f"{sum(1 for r in rows if r['at_most_3_sentences'])}/{len(rows)}",
+        "format_rate": format_rate(rows),
         "seconds_per_question": round(statistics.fmean(r["seconds"] for r in rows), 2) if rows else None,
         "verdicts": dict(verdicts),
     }

@@ -79,3 +79,27 @@ def test_summary_counts_faithfulness_citations_refusals_and_time():
     assert summary["within_three_sentences"] == "6/7"
     assert summary["seconds_per_question"] == 1.36
     assert summary["verdicts"] == {"faithful": 3, "unfaithful": 1, "refused": 1, "uncited": 1, "correct refusal": 1}
+
+
+def test_score_answers_scores_recorded_answers_and_keeps_their_times():
+    rows = evaluation.score_answers(
+        [("A token is text [1].", 2.5), ("NOT_IN_SOURCES", 0.4)],
+        [ANSWERABLE, UNANSWERABLE], [["chunk"], ["chunk"]],
+        assess=lambda question, answer, hits: ("faithful", "") if "[1]" in answer else ("correct refusal", ""),
+    )
+    assert [(r["verdict"], r["seconds"]) for r in rows] == [("faithful", 2.5), ("correct refusal", 0.4)]
+    assert rows[0]["question"] == "What is a token?" and rows[0]["answerable"] is True
+
+
+def test_format_rate_counts_answers_in_the_trained_format():
+    good = {"refusal_only": False, "mixed_refusal": False, "cites": True, "starts_with_citation": False,
+            "at_most_3_sentences": True}
+    rows = [
+        good,
+        {**good, "starts_with_citation": True},
+        {**good, "at_most_3_sentences": False},
+        {**good, "mixed_refusal": True},
+        {**good, "cites": False},
+        {**good, "refusal_only": True, "cites": False},
+    ]
+    assert evaluation.format_rate(rows) == round(2 / 6, 4)
