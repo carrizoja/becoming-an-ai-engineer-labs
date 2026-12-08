@@ -52,7 +52,7 @@ def test_check_fails_on_the_recorded_regression(capsys):
     assert gate.main(["check", str(GATE_DIR / "recorded-regression.json")]) == 1
     printed = capsys.readouterr().out
     assert "Gate FAILED:" in printed
-    for metric in ("recall_at_5", "hit_rate_at_5", "tool_call_rate", "faithfulness_rate"):
+    for metric in ("recall_at_5", "hit_rate_at_5", "tool_call_rate", "cited_answer_rate", "faithfulness_rate"):
         assert f"  {metric}: " in printed
 
 
@@ -88,11 +88,24 @@ def test_score_counts_citations_refusals_and_errors():
     ]
     scores = gate.score(outputs)
     assert scores["tool_call_rate"] == round(2 / 3, 4)
-    assert scores["cited_answer_rate"] == 0.5
+    assert scores["cited_answer_rate"] == round(1 / 3, 4)
     assert scores["faithfulness_rate"] == 1.0
-    assert scores["refusal_rate"] == 1.0
     assert scores["completed_rate"] == 0.75
     assert scores["hit_rate_at_5"] == round(1 / 3, 4)
+
+
+def test_refusing_an_answerable_question_is_not_a_cited_answer():
+    assert gate.score([output(ANSWERABLE, "refused", calls=0)])["cited_answer_rate"] == 0.0
+
+
+def test_score_rejects_outputs_it_cannot_score():
+    with pytest.raises(ValueError, match="no answerable questions"):
+        gate.score([output(UNANSWERABLE, "correct refusal")])
+    with pytest.raises(ValueError, match="no answerable questions"):
+        gate.score([])
+    stranger = gate.Output("Not a course question?", True, "a", [], 1, "uncited")
+    with pytest.raises(ValueError, match=r"not in the dataset: \['Not a course question\?'\]"):
+        gate.score([stranger])
 
 
 # ---------------------------------------------------------------- the live path, with a scripted model

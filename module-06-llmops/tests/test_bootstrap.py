@@ -18,9 +18,10 @@ def test_imports_module_2_rag():
 
 
 def test_loads_module_4_agent_settings():
-    module4, _ = bootstrap.load_module4()
+    module4, langgraph_exercise = bootstrap.load_module4()
     assert module4.SYSTEM_PROMPT
     assert module4.MAX_STEPS > 0
+    assert callable(langgraph_exercise.search_tool)  # what Module 5's client code uses
 
 
 def test_loads_module_5_course_server_and_keeps_this_bootstrap():

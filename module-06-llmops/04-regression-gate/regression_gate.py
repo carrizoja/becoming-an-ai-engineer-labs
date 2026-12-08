@@ -51,17 +51,16 @@ K = 5  # Module 4's lesson 2 scores retrieval at 5
 # The injected regression: a description that tells the model the tool is for something else.
 MISLEADING_DESCRIPTION = "Look up today's weather forecast for a city."
 
-# What counts as a passing answer for the citation metric: it either cites sources that exist,
-# or it refuses with NOT_IN_SOURCES.
-CITED_VERDICTS = {"faithful", "unfaithful", "judge error", "correct refusal", "refused"}
+# Verdicts of an answer that cites sources that exist. A refusal of an answerable question is not
+# one: counting it would reward the agent for giving up, which is what a broken tool causes.
+CITED_VERDICTS = {"faithful", "unfaithful", "judge error"}
 
 METRICS = {
     "recall_at_5": "share of the expected chunks the agent retrieved, answerable questions",
     "hit_rate_at_5": "answerable questions with at least one expected chunk retrieved",
     "tool_call_rate": "answerable questions where the agent called the tool",
-    "cited_answer_rate": "answers that cite existing sources or refuse",
+    "cited_answer_rate": "answerable questions answered with citations to existing sources",
     "faithfulness_rate": "judged answers the judge found faithful to their cited sources",
-    "refusal_rate": "unanswerable questions the agent refused",
     "completed_rate": "questions that finished without an error",
 }
 
@@ -83,23 +82,28 @@ class Output:
 
 
 def score(outputs: list[Output]) -> dict[str, float]:
-    """The gate's metrics, each between 0 and 1, higher is better."""
+    """The gate's metrics, each between 0 and 1, higher is better.
+
+    Refusing the unanswerable question is not gated: the baseline agent never refuses it (Module 4
+    measured the same), and a metric at 0 cannot drop. Add it once the agent refuses reliably."""
     from rag.data import load_questions
     from rag.evaluation import score_retrieval
 
     questions = {question.question: question for question in load_questions()}
+    unknown = [output.question for output in outputs if output.question not in questions]
+    if unknown:
+        raise ValueError(f"outputs for questions not in the dataset: {unknown[:3]}")
     answerable = [output for output in outputs if output.answerable]
-    unanswerable = [output for output in outputs if not output.answerable]
+    if not answerable:
+        raise ValueError("no answerable questions in the outputs; nothing to score")
     retrieval = score_retrieval([(questions[output.question], output.retrieved_ids) for output in outputs], K)
     judged = [output for output in outputs if output.verdict in ("faithful", "unfaithful")]
     return {
         "recall_at_5": round(retrieval.recall, 4),
         "hit_rate_at_5": round(retrieval.hits / retrieval.total, 4),
         "tool_call_rate": round(sum(output.attempted_calls > 0 for output in answerable) / len(answerable), 4),
-        "cited_answer_rate": round(sum(output.verdict in CITED_VERDICTS for output in outputs) / len(outputs), 4),
+        "cited_answer_rate": round(sum(output.verdict in CITED_VERDICTS for output in answerable) / len(answerable), 4),
         "faithfulness_rate": round(sum(output.verdict == "faithful" for output in judged) / len(judged), 4) if judged else 0.0,
-        "refusal_rate": round(sum(output.verdict == "correct refusal" for output in unanswerable) / len(unanswerable), 4)
-        if unanswerable else 1.0,
         "completed_rate": round(sum(output.error is None for output in outputs) / len(outputs), 4),
     }
 
