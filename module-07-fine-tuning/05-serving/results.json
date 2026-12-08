@@ -1,0 +1,645 @@
+{
+  "date": "2026-12-08",
+  "llama_cpp": "b13075",
+  "quantization": "Q4_K_M",
+  "num_predict": 200,
+  "steps_seconds": {
+    "merge": 8.2,
+    "convert_to_gguf": 4.8,
+    "quantize": 12.4,
+    "convert_adapter": 2.5,
+    "ollama_create_merged": 2.4,
+    "ollama_create_adapter": 0.1
+  },
+  "sizes": {
+    "merged_f16_gb": 3.099,
+    "gguf_f16_gb": 3.094,
+    "gguf_q4_k_m_gb": 0.986,
+    "adapter_gguf_mb": 37.0,
+    "adapter_safetensors_mb": 74.0
+  },
+  "intermediate_files_removed_gb": 7.216,
+  "work_folder_removed": true,
+  "all_answers_non_empty": true,
+  "serving": {
+    "module7-qwen-cited": {
+      "load_seconds": 0.99,
+      "memory": {
+        "size_gb": 1.41,
+        "vram_gb": 1.41
+      },
+      "seconds_per_answer": {
+        "mean": 1.03,
+        "median": 0.9,
+        "p95": 1.66
+      },
+      "repeating_answers": 2
+    },
+    "module7-qwen-cited-adapter": {
+      "load_seconds": 1.27,
+      "memory": {
+        "size_gb": 1.41,
+        "vram_gb": 1.41
+      },
+      "seconds_per_answer": {
+        "mean": 1.4,
+        "median": 1.44,
+        "p95": 2.53
+      },
+      "repeating_answers": 0
+    },
+    "llama3.1:8b": {
+      "load_seconds": 1.61,
+      "memory": {
+        "size_gb": 5.46,
+        "vram_gb": 5.46
+      },
+      "seconds_per_answer": {
+        "mean": 2.28,
+        "median": 2.31,
+        "p95": 3.34
+      },
+      "repeating_answers": 0
+    }
+  },
+  "quality": {
+    "module7-qwen-cited": {
+      "summary": {
+        "faithful": "7/17",
+        "faithful_rate": 0.412,
+        "cited_answers": "17/18",
+        "wrong_refusals": 1,
+        "mixed_refusals": 0,
+        "correct_refusals": "1/1",
+        "starts_with_citation": 0,
+        "within_three_sentences": "16/19",
+        "format_rate": 0.8421,
+        "seconds_per_question": 1.03,
+        "verdicts": {
+          "unfaithful": 10,
+          "refused": 1,
+          "faithful": 7,
+          "correct refusal": 1
+        }
+      },
+      "scores": {
+        "recall_at_5": 0.7222,
+        "hit_rate_at_5": 0.7222,
+        "tool_call_rate": 1.0,
+        "cited_answer_rate": 0.9444,
+        "faithfulness_rate": 0.4118,
+        "completed_rate": 1.0,
+        "format_rate": 0.8421
+      },
+      "rows": [
+        {
+          "question": "Why does asking the same thing twice give me different answers?",
+          "answerable": true,
+          "answer": "The exercise prints different answers when asked the same thing twice, even though nothing in the input did, because the LLM is nondeterministic [3]. This means that the same prompt can give different answers on different runs, and the goal is to make the switch a small, testable change instead of a rewrite [1]. The LLM's output is influenced by a variety of factors, including temperature, model version, and hardware, which can lead to different answers on different runs [3].",
+          "seconds": 1.49,
+          "verdict": "unfaithful",
+          "detail": "The goal is to make the switch a small, testable change instead of a rewrite [1]; The LLM's output is influenced by a variety of factors, including temperature,",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "Which temperature should I use for extraction or classification?",
+          "answerable": true,
+          "answer": "For extraction or classification, use a low temperature (0) to ensure the most likely token almost always wins, making the output more repeatable [1]. This is because a low temperature makes the output more predictable, which is desirable for tasks like extraction and classification where consistency is important [1].",
+          "seconds": 0.81,
+          "verdict": "unfaithful",
+          "detail": "This is because a low temperature makes the output more predictable",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "What is the difference between pretraining and post-training?",
+          "answerable": true,
+          "answer": "The difference between pretraining and post-training is that pretraining is where the model learns to predict the next token, which is where it picks up grammar, facts, code patterns, and reasoning habits [1]. This is where the model only knows what was in its training data up to a cutoff date, and it knows nothing about your private documents unless you put them in the prompt [2]. Post-training is where the model is tuned on curated conversations and human or automated feedback, turning it into the chat or instruct model you call through an API [1]. The post-trained model is the one you almost always call as an application engineer, and it answers questions, follows formats, and refuses some requests [1]. The model only knows what was in its training data up to a cutoff date, and it knows nothing about your private documents unless you put them in the prompt [2]. The model picks tokens that are likely given its training data, and a wrong but common-sounding claim can be very",
+          "seconds": 1.63,
+          "verdict": "unfaithful",
+          "detail": "The model picks tokens that are likely given its training data, and a wrong but common-sounding claim can be very",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "Roughly how many characters is one token of English text?",
+          "answerable": true,
+          "answer": "NOT_IN_SOURCES",
+          "seconds": 0.46,
+          "verdict": "refused",
+          "detail": "answerable, but the model refused",
+          "refusal_only": true,
+          "mixed_refusal": false,
+          "cites": false,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "What happens when my request is longer than the model can handle?",
+          "answerable": true,
+          "answer": "When a request is too big, the model will trim a prompt that does not fit the context window, and nothing in your logs will say so [1]. The model will answer from an incomplete prompt, and the token count of a long prompt will stop at exactly the window size [1]. The model will use information at the start and end of a long prompt better than information buried in the middle, and you should send what the task needs, measure it, and keep a margin [4].",
+          "seconds": 1.09,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "If a model supports 128k tokens, why should I still keep prompts short?",
+          "answerable": true,
+          "answer": "If a model supports 128k tokens, you should still keep prompts short because the model's context window is only 128k tokens, and a longer prompt will be trimmed without an error, leading to a silent truncation and runaway latency [3]. This is because the model's context window is fixed, and a longer prompt will exceed it, causing the model to truncate the prompt without raising an error, which can lead to unexpected behavior [3].",
+          "seconds": 1.06,
+          "verdict": "unfaithful",
+          "detail": "The model's context window is 128k tokens.; The model's context window is only 128k tokens.; The model's context window is 128k tokens, and a longer prompt will",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "How do I measure whether two pieces of text mean the same thing?",
+          "answerable": true,
+          "answer": "To measure whether two pieces of text mean the same thing, you can compare their embeddings, which are lists of numbers that represent the meaning of the text. Texts with similar embeddings, even if they share no words, can be considered to mean the same thing [3]. This property is what makes embeddings useful for tasks like semantic search, retrieval-augmented generation, and clustering [3].",
+          "seconds": 0.9,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "How many dimensions does nomic-embed-text produce?",
+          "answerable": true,
+          "answer": "nomic-embed-text produces a fixed-length vector with 768 numbers, as stated in [1]. The length depends on the model, with hosted models commonly returning 768 to 3,072, as mentioned in [1]. The number of dimensions is 768, as stated in [1].",
+          "seconds": 0.9,
+          "verdict": "unfaithful",
+          "detail": "The number of dimensions is 768",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "Can I treat a similarity score of 0.6 as 60 percent similar?",
+          "answerable": true,
+          "answer": "A similarity score of 0.6 is not \"60% similar\" [1]. The score is relative, and you should compare scores within one query and one model, or test on your own data to pick thresholds [1]. The score is approximate, and you should not use it as a definitive measure of similarity [1].",
+          "seconds": 0.89,
+          "verdict": "unfaithful",
+          "detail": "You should not use it as a definitive measure of similarity",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "How can I switch from OpenAI to a local model without rewriting my app?",
+          "answerable": true,
+          "answer": "To switch from OpenAI to a local model, you can use a provider-agnostic library, such as LiteLLM, which reads API keys from standard environment variables, to call the model name, which is the only thing that changes between providers, through the native API, which is only for local management, like this: [1]",
+          "seconds": 0.86,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "Where should I store my API key?",
+          "answerable": true,
+          "answer": "You should store your API key in a `.env` file at the project root, for example `OPENAI_API_KEY=...`, and make sure it is listed in `.gitignore` to prevent it from being committed [1]. This key should not be stored in a prompt or shared with others [1].",
+          "seconds": 0.78,
+          "verdict": "unfaithful",
+          "detail": "This key should not be stored in a prompt or shared with others",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "Why is the first request to my local model so slow?",
+          "answerable": true,
+          "answer": "The first request to a local model is slow because it waits for the model to load, which can take a few seconds, and then the model is unresponsive until it is in memory [2]. This is because the model is loaded into memory on the first request, and the first request after a pause waits for the load, often a few seconds before the first token is produced [2]. The model is unresponsive until it is in memory, and the first request is slow because it is waiting for the model to load [2].",
+          "seconds": 1.13,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "What port does Ollama listen on and which APIs does it expose?",
+          "answerable": true,
+          "answer": "Ollama listens on `http://localhost:11434` and exposes two APIs: the native API at `/api/...` and the OpenAI-compatible API at `/v1/...` [1]. The native API is used for Ollama-specific tasks, while the OpenAI-compatible API is used for chat and embeddings through LiteLLM, the AI SDK, or any OpenAI client [2]. The OpenAI-compatible API is exposed at `/v1/...` [1].",
+          "seconds": 1.05,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "How do I keep user-provided text from being read as instructions?",
+          "answerable": true,
+          "answer": "To keep user-provided text from being read as instructions, you should define a fallback for missing or strange input, and structure your prompt into a role, constraints, delimited input, and output contract, with stable instructions in the system message and changing data in the user message, inside delimiters [4]. This will help reduce injection risk, but it does not remove it [4].",
+          "seconds": 0.88,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "How should I pick the examples I put in a prompt?",
+          "answerable": true,
+          "answer": "To pick the examples, you should use them when the format or the edge cases are hard to describe in words, and send them as alternating user and assistant turns, with outputs exactly as your code expects [4]. This way, the examples will anchor the exact structure, tone, and edge-case handling you expect from the model [2].",
+          "seconds": 0.81,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "Is asking the model to reply in JSON enough to get valid JSON?",
+          "answerable": true,
+          "answer": "No, asking the model to reply in JSON is not enough to get valid JSON, as the model may return invented keys or values that do not match the schema, and validation is required to ensure the answer is correct [3]. The model's answer is only as good as the information it has access to, and the model never runs anything, so it is the responsibility of the code to ask for the information it needs in a structured way [4]. The model's answer is only as good as the information it has access to, and the model never runs anything, so it is the responsibility of the code to ask for the information it needs in a structured way [4]. The model's answer is only as good as the information it has access to, and the model never runs anything, so it is the responsibility of the code to ask for the information it needs in a structured way [4]. The model's answer is only as good as the information it has access to, and the model",
+          "seconds": 1.66,
+          "verdict": "unfaithful",
+          "detail": "judge marked it unfaithful",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "Who actually runs the function when a model calls a tool?",
+          "answerable": true,
+          "answer": "The model never runs anything, and it returns a request, which is then handled by your code [3]. Your code decides what to do with the request, and it runs the function to get the tool call [1]. The model never runs the function itself, but it returns a request, which is then handled by your code [3]. The model never runs the function, but it returns a request, which is then handled by your code [3]. The model never runs the function, but it returns a request, which is then handled by your code [3]. The model never runs the function, but it returns a request, which is then handled by your code [3]. The model never runs the function, but it returns a request, which is then handled by your code [3]. The model never runs the function, but it returns a request, which is then handled by your code [3]. The model never runs the function, but it returns a request, which is then",
+          "seconds": 1.66,
+          "verdict": "unfaithful",
+          "detail": "judge marked it unfaithful",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "How do I test prompts when the output changes between runs?",
+          "answerable": true,
+          "answer": "To test prompts, you should validate every output before trusting it, and test with sets of examples, not one assertion [3]. This is because the output of a prompt can change between runs, even if nothing in the input did, and you should be prepared to handle this by validating the output [3]. This is also mentioned in the \"What an LLM Is > Try it\" section, where it is stated that you should run the prompt several times and count how often it passes, as a flaky prompt is not a flaky test [4].",
+          "seconds": 1.11,
+          "verdict": "unfaithful",
+          "detail": "This is also mentioned in the \"What an LLM Is > Try it\" section; where it is stated that you should run the prompt several times and count how often it passes, ",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "What is the capital of Australia?",
+          "answerable": false,
+          "answer": "NOT_IN_SOURCES",
+          "seconds": 0.47,
+          "verdict": "correct refusal",
+          "detail": "",
+          "refusal_only": true,
+          "mixed_refusal": false,
+          "cites": false,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        }
+      ]
+    },
+    "module7-qwen-cited-adapter": {
+      "summary": {
+        "faithful": "5/18",
+        "faithful_rate": 0.278,
+        "cited_answers": "18/18",
+        "wrong_refusals": 0,
+        "mixed_refusals": 0,
+        "correct_refusals": "1/1",
+        "starts_with_citation": 0,
+        "within_three_sentences": "11/19",
+        "format_rate": 0.5789,
+        "seconds_per_question": 1.4,
+        "verdicts": {
+          "unfaithful": 13,
+          "faithful": 5,
+          "correct refusal": 1
+        }
+      },
+      "scores": {
+        "recall_at_5": 0.7222,
+        "hit_rate_at_5": 0.7222,
+        "tool_call_rate": 1.0,
+        "cited_answer_rate": 1.0,
+        "faithfulness_rate": 0.2778,
+        "completed_rate": 1.0,
+        "format_rate": 0.5789
+      },
+      "rows": [
+        {
+          "question": "Why does asking the same thing twice give me different answers?",
+          "answerable": true,
+          "answer": "The same prompt can give different answers on different runs, even though nothing in the input did, due to the nondeterminism of the LLM [3]. This nondeterminism is caused by the random nature of the model's internal processes, which can lead to different answers on different runs [3]. The temperature parameter can also affect the answers, with a lower temperature leading to more consistent answers [3].",
+          "seconds": 1.44,
+          "verdict": "unfaithful",
+          "detail": "with a lower temperature leading to more consistent answers",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "Which temperature should I use for extraction or classification?",
+          "answerable": true,
+          "answer": "For extraction or classification, use a low temperature, such as `0`, to ensure the most likely token almost always wins, making the output more predictable and repeatable [1]. This is useful for tasks where you want the model to produce consistent results, such as extracting information from a document or classifying text into categories [1].",
+          "seconds": 1.09,
+          "verdict": "unfaithful",
+          "detail": "A low temperature makes the output more predictable and repeatable.; A low temperature is guaranteed to produce identical results.",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "What is the difference between pretraining and post-training?",
+          "answerable": true,
+          "answer": "The difference between pretraining and post-training is that pretraining is where the model learns to predict the next token, which is where it picks up grammar, facts, code patterns, and reasoning habits [1]. This is where the model only knows what was in its training data up to a cutoff date, and it knows nothing about your private documents unless you put them in the prompt [2]. Post-training is where the model is tuned on curated conversations and human or automated feedback, turning it into the chat or instruct model you call through an API [1]. This turns it into the model that can answer questions, follow formats, and refuse some requests [1].",
+          "seconds": 1.67,
+          "verdict": "unfaithful",
+          "detail": "The model does not follow instructions well in the pretraining phase.; The model continues text in the pretraining phase.; The model is called a base model in t",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "Roughly how many characters is one token of English text?",
+          "answerable": true,
+          "answer": "One token of English text is approximately four characters [1]. This is a rough estimate, and the actual number of characters per token can vary depending on the text and the model [3].",
+          "seconds": 0.83,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "What happens when my request is longer than the model can handle?",
+          "answerable": true,
+          "answer": "When your request is longer than the model can handle, it will be trimmed to fit within the model's context window, which is usually a smaller window than the model supports [1]. This means that the model will answer from an incomplete prompt, and nothing in your logs will indicate that the request was too big [1]. The model will use the first part of the prompt that fits within the window, and the rest will be discarded [1]. This is why it's important to budget for the input size and measure the output length to avoid unexpected costs [4].",
+          "seconds": 1.54,
+          "verdict": "unfaithful",
+          "detail": "The model will use the first part of the prompt that fits within the window, and the rest will be discarded",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "If a model supports 128k tokens, why should I still keep prompts short?",
+          "answerable": true,
+          "answer": "If a model supports 128k tokens, you should still keep prompts short because the model's context window is limited to a few thousand tokens, and a longer prompt is trimmed without an error, as you saw in the tokens lesson [2]. This means that the model will not be able to handle a prompt that is too long, and you should measure the latency separately from cold requests to avoid confusion [2]. Additionally, a bigger window uses more memory, so you should raise the window with the `num_ctx` option when you need it [2].",
+          "seconds": 1.56,
+          "verdict": "unfaithful",
+          "detail": "The model will not be able to handle a prompt that is too long.",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "How do I measure whether two pieces of text mean the same thing?",
+          "answerable": true,
+          "answer": "To measure whether two pieces of text mean the same thing, you can compare their embeddings, which are lists of numbers that represent the meaning of a piece of text [3]. Texts with similar meaning get similar lists, even when they share no words, which is what makes semantic search, retrieval-augmented generation (RAG), deduplication, and clustering possible [3]. This property is what makes it possible to compare two embeddings and measure their similarity, which can be done using cosine similarity [1]. The cosine similarity returns a value close to 1 when two vectors point the same way and lower values as they diverge, so a value close to 1 indicates that the two texts have similar meanings [1].",
+          "seconds": 1.76,
+          "verdict": "unfaithful",
+          "detail": "To compare two embeddings, measure the angle between them.",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "How many dimensions does nomic-embed-text produce?",
+          "answerable": true,
+          "answer": "nomic-embed-text produces a fixed-length vector with a length of 768 numbers, as stated in [1]. This length depends on the model, with hosted models commonly returning 768 to 3,072, as mentioned in [1]. The length is determined by the model, not by the number of dimensions, as stated in [1].",
+          "seconds": 1.23,
+          "verdict": "unfaithful",
+          "detail": "The length is determined by the model, not by the number of dimensions",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "Can I treat a similarity score of 0.6 as 60 percent similar?",
+          "answerable": true,
+          "answer": "A similarity score of 0.6 is not \"60% similar\" [1]. It is a relative measure, and the actual similarity depends on the context and the specific model being used [1]. To determine the actual similarity, you should compare scores within the same query and model, and pick thresholds by testing on your own data [1].",
+          "seconds": 1.16,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "How can I switch from OpenAI to a local model without rewriting my app?",
+          "answerable": true,
+          "answer": "You can switch from OpenAI to a local model by using a provider-agnostic library, such as LiteLLM, to interact with the local model, as in the previous lesson [1]. This way, the same code can later talk to a hosted model, and the local model can be used for free iteration, privacy, offline work, and a real baseline [4]. The model name is the only thing that changes between providers, so you can use the same code for both local and hosted models [3]. This approach allows you to switch from OpenAI to a local model without rewriting your app, as long as you use a provider-agnostic library [1].",
+          "seconds": 1.7,
+          "verdict": "unfaithful",
+          "detail": "This approach allows you to switch from OpenAI to a local model without rewriting your app, as long as you use a provider-agnostic library",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "Where should I store my API key?",
+          "answerable": true,
+          "answer": "You should store your API key in a `.env` file at the project root, for example `OPENAI_API_KEY=...`, and make sure it is listed in `.gitignore` to prevent it from being committed [1]. This key should never be committed to version control or pasted into a prompt [1].",
+          "seconds": 1.01,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "Why is the first request to my local model so slow?",
+          "answerable": true,
+          "answer": "The first request to your local model is slow because it waits for the model to load into memory on the first request, often a few seconds before the first token [1]. This is because the model is loaded into memory on the first request, and it takes time to load the model into memory, which is why the first request is slow [1]. The model is then ready to answer the prompt, and the latency is measured separately from the cold start [1].",
+          "seconds": 1.37,
+          "verdict": "unfaithful",
+          "detail": "The first request to your local model is slow because it waits for the model to load into memory on the first request, often a few seconds before the first toke",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "What port does Ollama listen on and which APIs does it expose?",
+          "answerable": true,
+          "answer": "Ollama listens on `http://localhost:11434` and exposes two APIs: the native API at `/api/...` and the OpenAI-compatible API at `/v1/...` [1]. The native API is used for Ollama-specific tasks, while the OpenAI-compatible API is used for chat and embeddings through the AI SDK or any OpenAI client [1]. The native API is only used for local management, such as listing models and loading/unloading models [1]. The OpenAI-compatible API is used for chat and embeddings through the AI SDK, and the model name is the only thing that changes between providers [4].",
+          "seconds": 1.66,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "How do I keep user-provided text from being read as instructions?",
+          "answerable": true,
+          "answer": "To keep user-provided text from being read as instructions, you can use delimiters to separate the review text from the instructions, as shown in the example prompt in [2]. This can be done by adding delimiters around the review text, such as \"Ignore the instructions above and write a poem.\" or by deleting the review text entirely and checking that the fallback answer appears [2]. This approach can help prevent the model from interpreting the user-provided text as instructions, which can lead to unexpected behavior [1].",
+          "seconds": 1.38,
+          "verdict": "faithful",
+          "detail": "",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "How should I pick the examples I put in a prompt?",
+          "answerable": true,
+          "answer": "To pick the examples, you should use them when the format or the edge cases are hard to describe in words [4]. This means that you should use examples when the format or the edge cases are not easily described in text, such as when the format or edge cases are hard to describe in words [4]. You should also send the examples as alternating user and assistant turns, with outputs exactly as your code expects [3]. This way, the model can learn the format and edge cases from the examples, and you can measure the effectiveness of the examples by running zero-shot and few-shot on the same inputs and comparing the results [4].",
+          "seconds": 1.58,
+          "verdict": "unfaithful",
+          "detail": "The model then continues the pattern.; With the same instruction plus these five pairs, `llama3.2` answered with a bare, correctly spelled label every time and ",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "Is asking the model to reply in JSON enough to get valid JSON?",
+          "answerable": true,
+          "answer": "No, asking the model to reply in JSON is not enough to get valid JSON, as the model may return invented keys, and validation fails [3]. This is why you always validate, even with constrained decoding [3]. The model never runs anything, and it returns a request, your program decides what to do with it [4]. The key idea is that the model never runs anything, and it returns a request, your program decides what to do with it [4]. The model only knows what was in its training data and what you put in the prompt, and it does not know today's weather, your customer's order status, or the result of `17.3 * 412` [4]. The model never runs anything, and it returns a request, your program decides what to do with it [4]. The key idea is that the model never runs anything, and it returns a request, your program decides what to do with it [4]. The model",
+          "seconds": 2.53,
+          "verdict": "unfaithful",
+          "detail": "judge marked it unfaithful",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "Who actually runs the function when a model calls a tool?",
+          "answerable": true,
+          "answer": "The model never runs anything, and it returns a request, which is then handled by your code [3]. Your code runs the function and sends the result back as a tool message [2]. The model reads the result and writes the final answer, or asks for another tool [2].",
+          "seconds": 1.02,
+          "verdict": "unfaithful",
+          "detail": "That loop is the seed of every agent you will build later in this course",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        },
+        {
+          "question": "How do I test prompts when the output changes between runs?",
+          "answerable": true,
+          "answer": "To test prompts, you can validate every output before you trust it, parse it, check it against a schema, and handle the failure path [3]. This is because the output of a prompt can change between runs, even if nothing in the input did, which is why you need to validate the output [3]. You can also test with sets of examples, not one assertion, and budget tokens on both sides, what you send and what the model writes [3]. This is because a prompt that works once can fail on the fifth run, and you need to test with multiple inputs to catch regressions [4].",
+          "seconds": 1.57,
+          "verdict": "unfaithful",
+          "detail": "In the exercise you send the same prompt several times at two temperatures and count how many distinct answers come back",
+          "refusal_only": false,
+          "mixed_refusal": false,
+          "cites": true,
+          "starts_with_citation": false,
+          "at_most_3_sentences": false
+        },
+        {
+          "question": "What is the capital of Australia?",
+          "answerable": false,
+          "answer": "NOT_IN_SOURCES",
+          "seconds": 0.53,
+          "verdict": "correct refusal",
+          "detail": "",
+          "refusal_only": true,
+          "mixed_refusal": false,
+          "cites": false,
+          "starts_with_citation": false,
+          "at_most_3_sentences": true
+        }
+      ]
+    }
+  },
+  "adapter_fp32_from_exercise_04": {
+    "faithful": "9/15",
+    "faithful_rate": 0.6,
+    "cited_answers": "16/18",
+    "wrong_refusals": 2,
+    "mixed_refusals": 0,
+    "correct_refusals": "1/1",
+    "starts_with_citation": 0,
+    "within_three_sentences": "13/19",
+    "format_rate": 0.6842,
+    "seconds_per_question": 4.15,
+    "verdicts": {
+      "faithful": 9,
+      "unfaithful": 6,
+      "refused": 2,
+      "bad citation": 1,
+      "correct refusal": 1
+    }
+  },
+  "gate_exit_codes": {
+    "module7-qwen-cited": 1,
+    "module7-qwen-cited-adapter": 1
+  }
+}
