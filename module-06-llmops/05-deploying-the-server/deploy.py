@@ -174,7 +174,9 @@ def graceful_stop(container: str) -> dict[str, Any]:
 
 
 def remaining_containers() -> int:
-    return len(run(["docker", "ps", "-aq", "--filter", f"label=com.docker.compose.project={PROJECT}"]).stdout.split())
+    """Containers of this project still present; -1 when Docker cannot be asked."""
+    listed = run(["docker", "ps", "-aq", "--filter", f"label=com.docker.compose.project={PROJECT}"], check=False)
+    return len(listed.stdout.split()) if listed.returncode == 0 else -1
 
 
 def main() -> int:
@@ -183,6 +185,7 @@ def main() -> int:
         return 1
     token = secrets.token_urlsafe(32)  # passed to the container as AUTH_TOKEN, never written to disk
     results: dict[str, Any] = {}
+    completed = False
     try:
         print("1. Building course-server:1.0.0 and :1.1.0", flush=True)
         results["builds"] = [build(tag, args) for tag, args in RELEASES.items()]
@@ -203,10 +206,11 @@ def main() -> int:
 
         print("3. Where the port is published", flush=True)
         address = host_address()
+        # The address itself is printed but not saved: results.json is committed.
         exposure = results["exposure"] = {
             "published": published_ports(server_container()),
             "loopback_reachable": reachable("127.0.0.1"),
-            "host_address": address,
+            "host_address_found": address is not None,
             "host_address_reachable": reachable(address) if address else None,
         }
         print(f"   published on {exposure['published']}; 127.0.0.1 reachable: {exposure['loopback_reachable']}; "
@@ -238,12 +242,14 @@ def main() -> int:
         print("6. Graceful shutdown (SIGTERM)", flush=True)
         stop = results["stop"] = graceful_stop(server_container())
         print(f"   stopped in {stop['seconds']} s with exit code {stop['exit_code']}; last messages {stop['last_messages']}")
+        completed = True
     finally:
         compose("down", *(["--volumes"] if os.getenv("CLEAN") == "1" else []), tag="1.0.0", token=token, check=False)
         results["containers_left"] = remaining_containers()
         print(f"7. Removed the containers and the network; containers left: {results['containers_left']}")
+    if completed:  # a failed run keeps the last complete results
         RESULTS_PATH.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\nWrote {RESULTS_PATH.relative_to(REPOSITORY_ROOT)}")
+        print(f"\nWrote {RESULTS_PATH.relative_to(REPOSITORY_ROOT)}")
     return 0 if results["containers_left"] == 0 and results.get("stop", {}).get("exit_code") == 0 else 1
 
 

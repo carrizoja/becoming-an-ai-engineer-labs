@@ -33,10 +33,17 @@ def settings(**overrides):
     return server_module.settings_from_env({"SERVER_VERSION": "9.9.9", **overrides})
 
 
+def make_client(ollama_up: bool):
+    async def check_ollama(url: str) -> bool:
+        return ollama_up
+
+    server = server_module.build_server(lambda query: CORPUS[:4], CORPUS, settings(AUTH_TOKEN=TOKEN), check_ollama)
+    return TestClient(server.streamable_http_app(), base_url="http://127.0.0.1:8765")
+
+
 @pytest.fixture
 def client():
-    server = server_module.build_server(lambda query: CORPUS[:4], CORPUS, settings(AUTH_TOKEN=TOKEN))
-    with TestClient(server.streamable_http_app(), base_url="http://127.0.0.1:8765") as test_client:
+    with make_client(ollama_up=True) as test_client:
         yield test_client
     logging.getLogger().handlers[:] = []
 
@@ -45,16 +52,23 @@ def client():
 
 
 def test_settings_defaults_for_a_container():
-    assert server_module.settings_from_env({}) == {
-        "transport": "streamable-http", "host": "0.0.0.0", "port": 8765, "token": None, "log_level": "INFO",
-        "version": "dev", "search_results": 4, "shutdown_seconds": 10}
+    assert server_module.settings_from_env({"AUTH_TOKEN": "t"}) == {
+        "transport": "streamable-http", "host": "0.0.0.0", "port": 8765, "token": "t", "log_level": "INFO",
+        "version": "dev", "search_results": 4, "shutdown_seconds": 10, "ollama_url": "http://localhost:11434"}
+
+
+def test_http_without_a_token_refuses_to_start_but_stdio_needs_none():
+    for env in ({}, {"AUTH_TOKEN": ""}):
+        with pytest.raises(ValueError, match="AUTH_TOKEN is required over streamable-http"):
+            server_module.settings_from_env(env)
+    assert server_module.settings_from_env({"TRANSPORT": "stdio"})["token"] is None
 
 
 def test_settings_reject_a_bad_transport_or_log_level():
     with pytest.raises(ValueError, match=r"TRANSPORT must be one of \('streamable-http', 'stdio'\), not 'sse'"):
-        server_module.settings_from_env({"TRANSPORT": "sse"})
+        server_module.settings_from_env({"TRANSPORT": "sse", "AUTH_TOKEN": "t"})
     with pytest.raises(ValueError, match="LOG_LEVEL must be one of"):
-        server_module.settings_from_env({"LOG_LEVEL": "LOUD"})
+        server_module.settings_from_env({"LOG_LEVEL": "LOUD", "AUTH_TOKEN": "t"})
 
 
 # ---------------------------------------------------------------- the running app
@@ -63,7 +77,21 @@ def test_settings_reject_a_bad_transport_or_log_level():
 def test_health_answers_without_a_token(client):
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "version": "9.9.9", "chunks": len(CORPUS)}
+    assert response.json() == {"status": "ok", "version": "9.9.9", "chunks": len(CORPUS), "ollama": "ok"}
+
+
+def test_health_is_503_when_ollama_is_unreachable():
+    with make_client(ollama_up=False) as test_client:
+        response = test_client.get("/health")
+    logging.getLogger().handlers[:] = []
+    assert response.status_code == 503
+    assert response.json()["status"] == "degraded" and response.json()["ollama"] == "unreachable"
+
+
+def test_ollama_reachable_is_false_when_nothing_listens():
+    import asyncio
+
+    assert asyncio.run(server_module.ollama_reachable("http://127.0.0.1:9")) is False
 
 
 def test_mcp_needs_the_token(client):
@@ -109,6 +137,8 @@ def test_compose_publishes_the_server_on_loopback_only_and_waits_for_the_model()
     assert services["server"]["ports"] == ["127.0.0.1:8765:8765"]
     assert all("ports" not in service for name, service in services.items() if name != "server")
     assert services["server"]["depends_on"] == {"ollama-pull": {"condition": "service_completed_successfully"}}
+    assert services["server"]["restart"] == services["ollama"]["restart"] == "unless-stopped"
+    assert services["server"]["environment"]["AUTH_TOKEN"].startswith("${AUTH_TOKEN:?")
     assert services["ollama-pull"]["entrypoint"] == ["ollama", "pull", "nomic-embed-text"]
 
 

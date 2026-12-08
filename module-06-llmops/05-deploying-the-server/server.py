@@ -3,7 +3,9 @@
 What deployment adds around Module 5's `create_server`, without changing it:
 - configuration from environment variables: `TRANSPORT`, `HOST`, `PORT`, `AUTH_TOKEN`,
   `LOG_LEVEL`, `SERVER_VERSION`, and `SEARCH_RESULTS` (sources per search);
-- `GET /health`, which needs no token, for Docker's health check;
+- `GET /health`, which needs no token, for Docker's health check: 200 when Ollama, which embeds
+  every query, answers, and 503 when it does not;
+- a required `AUTH_TOKEN` over HTTP: without one the server refuses to start;
 - logs as one JSON object per line on stdout, including uvicorn's;
 - graceful shutdown: on SIGTERM, uvicorn stops accepting connections and lets requests in
   flight finish, for up to `SHUTDOWN_SECONDS`.
@@ -72,7 +74,7 @@ def settings_from_env(env: dict[str, str]) -> dict:
     level = env.get("LOG_LEVEL", "INFO").upper()
     if level not in LOG_LEVELS:
         raise ValueError(f"LOG_LEVEL must be one of {LOG_LEVELS}, not {level!r}")
-    return {
+    settings = {
         "transport": transport,
         "host": env.get("HOST", "0.0.0.0"),
         "port": int(env.get("PORT", "8765")),
@@ -81,10 +83,24 @@ def settings_from_env(env: dict[str, str]) -> dict:
         "version": env.get("SERVER_VERSION", "dev"),
         "search_results": int(env.get("SEARCH_RESULTS", "4")),
         "shutdown_seconds": int(env.get("SHUTDOWN_SECONDS", "10")),
+        "ollama_url": env.get("OLLAMA_URL", "http://localhost:11434"),
     }
+    if settings["transport"] == "streamable-http" and not settings["token"]:
+        raise ValueError("AUTH_TOKEN is required over streamable-http: without it any local process can call the tools")
+    return settings
 
 
-def build_server(search, corpus, settings: dict):
+async def ollama_reachable(url: str) -> bool:
+    import httpx
+
+    try:
+        async with httpx.AsyncClient(timeout=2) as client:
+            return (await client.get(f"{url}/api/version")).status_code == 200
+    except httpx.HTTPError:
+        return False
+
+
+def build_server(search, corpus, settings: dict, check_ollama=ollama_reachable):
     """Module 5's server plus the health route and the allowed Host headers."""
     import course_server
     from mcp.server.transport_security import TransportSecuritySettings
@@ -103,7 +119,10 @@ def build_server(search, corpus, settings: dict):
 
     @server.custom_route("/health", methods=["GET"])
     async def health(request: Request) -> JSONResponse:
-        return JSONResponse({"status": "ok", "version": settings["version"], "chunks": len(corpus)})
+        ollama = await check_ollama(settings["ollama_url"])
+        body = {"status": "ok" if ollama else "degraded", "version": settings["version"], "chunks": len(corpus),
+                "ollama": "ok" if ollama else "unreachable"}
+        return JSONResponse(body, status_code=200 if ollama else 503)
 
     return server
 

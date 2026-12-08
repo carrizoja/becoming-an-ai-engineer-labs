@@ -2,7 +2,7 @@
   "builds": [
     {
       "tag": "1.0.0",
-      "seconds": 0.7,
+      "seconds": 1.0,
       "size_mb": 892
     },
     {
@@ -17,14 +17,15 @@
     "health": {
       "status": "ok",
       "version": "1.0.0",
-      "chunks": 79
+      "chunks": 79,
+      "ollama": "ok"
     },
     "deploy_seconds": 10.5,
     "smoke": {
       "tools": [
         "search_course"
       ],
-      "call_ms": 26.5,
+      "call_ms": 28.5,
       "sources": 4,
       "passed": true,
       "result_start": "[1] (Tokens and Context Windows > Tokens and Context Windows)\nModels never read "
@@ -36,7 +37,7 @@
       "127.0.0.1:8765"
     ],
     "loopback_reachable": true,
-    "host_address": "192.168.1.4",
+    "host_address_found": true,
     "host_address_reachable": false
   },
   "logs": {
@@ -45,19 +46,19 @@
     "not_json": [],
     "sample": [
       {
-        "time": "2026-12-08T02:47:57.668+00:00",
+        "time": "2026-12-08T02:54:49.355+00:00",
         "level": "INFO",
         "logger": "course_server.deploy",
-        "message": "{\"transport\": \"streamable-http\", \"host\": \"0.0.0.0\", \"port\": 8765, \"log_level\": \"INFO\", \"version\": \"1.0.0\", \"search_results\": 4, \"shutdown_seconds\": 10, \"auth\": true}"
+        "message": "{\"transport\": \"streamable-http\", \"host\": \"0.0.0.0\", \"port\": 8765, \"log_level\": \"INFO\", \"version\": \"1.0.0\", \"search_results\": 4, \"shutdown_seconds\": 10, \"ollama_url\": \"http://ollama:11434\", \"auth\": true}"
       },
       {
-        "time": "2026-12-08T02:48:04.217+00:00",
+        "time": "2026-12-08T02:54:55.740+00:00",
         "level": "INFO",
         "logger": "LiteLLM",
         "message": "Wrapper: Completed Call, calling success_handler"
       },
       {
-        "time": "2026-12-08T02:48:06.243+00:00",
+        "time": "2026-12-08T02:54:57.814+00:00",
         "level": "INFO",
         "logger": "LiteLLM",
         "message": "Wrapper: Completed Call, calling success_handler"
@@ -70,14 +71,15 @@
     "health": {
       "status": "ok",
       "version": "1.1.0",
-      "chunks": 79
+      "chunks": 79,
+      "ollama": "ok"
     },
-    "deploy_seconds": 11.7,
+    "deploy_seconds": 11.6,
     "smoke": {
       "tools": [
         "search_course"
       ],
-      "call_ms": 22.4,
+      "call_ms": 21.8,
       "sources": 0,
       "passed": false,
       "result_start": "Error executing tool search_course: Number of requested results 0, cannot be neg"
@@ -89,14 +91,15 @@
     "health": {
       "status": "ok",
       "version": "1.0.0",
-      "chunks": 79
+      "chunks": 79,
+      "ollama": "ok"
     },
-    "deploy_seconds": 11.7,
+    "deploy_seconds": 11.6,
     "smoke": {
       "tools": [
         "search_course"
       ],
-      "call_ms": 27.3,
+      "call_ms": 25.6,
       "sources": 4,
       "passed": true,
       "result_start": "[1] (Tokens and Context Windows > Tokens and Context Windows)\nModels never read "
