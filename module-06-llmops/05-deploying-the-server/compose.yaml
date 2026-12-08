@@ -1,0 +1,42 @@
+# The course server next to Ollama, which runs on the CPU and only embeds queries.
+# The exercise script runs this file; by hand, from the repository root:
+#   SERVER_TAG=1.0.0 docker compose -f module-06-llmops/05-deploying-the-server/compose.yaml up -d
+name: module-06-server
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.21
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 30
+
+  # Pulls the embedding model once, before the server starts: the server indexes at startup.
+  ollama-pull:
+    image: ollama/ollama:0.40.21
+    entrypoint: ["ollama", "pull", "nomic-embed-text"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+  server:
+    image: course-server:${SERVER_TAG:?set SERVER_TAG to the image tag to deploy}
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      AUTH_TOKEN: ${AUTH_TOKEN:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "127.0.0.1:8765:8765"  # the host's loopback only
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    stop_grace_period: 15s
+
+volumes:
+  ollama-models:

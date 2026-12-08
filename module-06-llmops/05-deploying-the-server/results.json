@@ -1,0 +1,117 @@
+{
+  "builds": [
+    {
+      "tag": "1.0.0",
+      "seconds": 0.7,
+      "size_mb": 892
+    },
+    {
+      "tag": "1.1.0",
+      "seconds": 0.4,
+      "size_mb": 892
+    }
+  ],
+  "deploy_1_0_0": {
+    "tag": "1.0.0",
+    "healthy_after_seconds": 10.4,
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "chunks": 79
+    },
+    "deploy_seconds": 10.5,
+    "smoke": {
+      "tools": [
+        "search_course"
+      ],
+      "call_ms": 26.5,
+      "sources": 4,
+      "passed": true,
+      "result_start": "[1] (Tokens and Context Windows > Tokens and Context Windows)\nModels never read "
+    },
+    "unauthorized_status": 401
+  },
+  "exposure": {
+    "published": [
+      "127.0.0.1:8765"
+    ],
+    "loopback_reachable": true,
+    "host_address": "192.168.1.4",
+    "host_address_reachable": false
+  },
+  "logs": {
+    "lines": 24,
+    "json": 24,
+    "not_json": [],
+    "sample": [
+      {
+        "time": "2026-12-08T02:47:57.668+00:00",
+        "level": "INFO",
+        "logger": "course_server.deploy",
+        "message": "{\"transport\": \"streamable-http\", \"host\": \"0.0.0.0\", \"port\": 8765, \"log_level\": \"INFO\", \"version\": \"1.0.0\", \"search_results\": 4, \"shutdown_seconds\": 10, \"auth\": true}"
+      },
+      {
+        "time": "2026-12-08T02:48:04.217+00:00",
+        "level": "INFO",
+        "logger": "LiteLLM",
+        "message": "Wrapper: Completed Call, calling success_handler"
+      },
+      {
+        "time": "2026-12-08T02:48:06.243+00:00",
+        "level": "INFO",
+        "logger": "LiteLLM",
+        "message": "Wrapper: Completed Call, calling success_handler"
+      }
+    ]
+  },
+  "deploy_1_1_0": {
+    "tag": "1.1.0",
+    "healthy_after_seconds": 10.4,
+    "health": {
+      "status": "ok",
+      "version": "1.1.0",
+      "chunks": 79
+    },
+    "deploy_seconds": 11.7,
+    "smoke": {
+      "tools": [
+        "search_course"
+      ],
+      "call_ms": 22.4,
+      "sources": 0,
+      "passed": false,
+      "result_start": "Error executing tool search_course: Number of requested results 0, cannot be neg"
+    }
+  },
+  "rollback": {
+    "tag": "1.0.0",
+    "healthy_after_seconds": 10.4,
+    "health": {
+      "status": "ok",
+      "version": "1.0.0",
+      "chunks": 79
+    },
+    "deploy_seconds": 11.7,
+    "smoke": {
+      "tools": [
+        "search_course"
+      ],
+      "call_ms": 27.3,
+      "sources": 4,
+      "passed": true,
+      "result_start": "[1] (Tokens and Context Windows > Tokens and Context Windows)\nModels never read "
+    }
+  },
+  "stop": {
+    "seconds": 1.1,
+    "exit_code": 0,
+    "last_messages": [
+      "Waiting for application shutdown.",
+      "StreamableHTTP session manager shutting down",
+      "Application shutdown complete.",
+      "Finished server process [1]",
+      "stopped"
+    ]
+  },
+  "containers_left": 0
+}
