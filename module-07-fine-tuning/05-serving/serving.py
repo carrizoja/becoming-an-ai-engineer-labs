@@ -2,7 +2,8 @@
 
 Two ways to serve the adapter:
 - merged: merge the adapter into the base weights, convert the result to GGUF with llama.cpp's
-  converter (float16), quantize it to Q4_K_M, and create an Ollama model from it;
+  converter (float16), quantize it twice, to Q4_K_M (4-bit) and Q8_0 (8-bit), and create an Ollama
+  model from each. Comparing the two shows what each quantization level costs in quality;
 - adapter: convert only the adapter to GGUF (float16) and load it with ADAPTER on top of Ollama's
   qwen2.5:1.5b. It is small and shares the base model, but it was trained on full-precision
   weights and is applied to a 4-bit base. (The safetensors adapter does not load in Ollama for this
@@ -16,8 +17,8 @@ answer.
 
 The merged model, the float16 GGUF, and the other intermediate files are written to a temporary
 folder (about 7 GB; WORK_DIR chooses its parent) and removed at the end. The Ollama models stay:
-    ollama run module7-qwen-cited
-    ollama rm module7-qwen-cited module7-qwen-cited-adapter
+    ollama run module7-qwen-cited-q4_k_m
+    ollama rm module7-qwen-cited-q4_k_m module7-qwen-cited-q8_0 module7-qwen-cited-adapter
 
 llama.cpp b13075 is needed: its CPU release for `llama-quantize` and its source for the converters.
 The exercise prints the download commands when it cannot find them in LLAMA_CPP_DIR (default
@@ -66,11 +67,10 @@ RESULTS_PATH = HERE / "results.json"
 LLAMA_CPP_TAG = "b13075"
 LLAMA_CPP_DIR = Path(os.getenv("LLAMA_CPP_DIR", str(Path.home() / ".cache" / "ai-engineer-course" / f"llama.cpp-{LLAMA_CPP_TAG}")))
 WORK_DIR = os.getenv("WORK_DIR")
-QUANTIZATION = "Q4_K_M"
+QUANTIZATIONS = ("Q4_K_M", "Q8_0")
 # Exercise 04 capped answers at the same length; without a cap, a looping answer runs until the
 # context is full (minutes per answer).
 NUM_PREDICT = 200
-MERGED_MODEL = "module7-qwen-cited"
 ADAPTER_MODEL = "module7-qwen-cited-adapter"
 
 SETUP = f"""llama.cpp {LLAMA_CPP_TAG} not found in {LLAMA_CPP_DIR}. Download it:
@@ -88,6 +88,14 @@ def modelfile(source: str, template: str, system: str, adapter: str | None = Non
     if num_predict:
         lines.append(f"PARAMETER num_predict {num_predict}")
     return "\n".join(lines) + "\n"
+
+
+def merged_model_name(quantization: str) -> str:
+    return f"module7-qwen-cited-{quantization.lower()}"
+
+
+def gguf_name(quantization: str) -> str:
+    return f"model-{quantization.lower()}.gguf"
 
 
 def repeats_itself(answer: str) -> bool:
@@ -229,21 +237,28 @@ def main() -> int:
     try:
         steps["merge"] = merge(work)
         sizes["merged_f16_gb"] = gb(work / "merged")
-        f16, quantized, adapter_gguf = work / "model-f16.gguf", work / "model-q4_k_m.gguf", work / "adapter-f16.gguf"
+        f16, adapter_gguf = work / "model-f16.gguf", work / "adapter-f16.gguf"
         steps["convert_to_gguf"] = run([sys.executable, tools["convert"], work / "merged", "--outtype", "f16",
                                         "--outfile", f16], "Converting the merged model to GGUF (float16)")
-        steps["quantize"] = run([tools["quantize"], f16, quantized, QUANTIZATION], f"Quantizing to {QUANTIZATION}")
+        for quantization in QUANTIZATIONS:
+            steps[f"quantize_{quantization.lower()}"] = run(
+                [tools["quantize"], f16, work / gguf_name(quantization), quantization], f"Quantizing to {quantization}")
         base_config = snapshot_download(models.BASE_MODEL, allow_patterns=["*.json"])
         steps["convert_adapter"] = run([sys.executable, tools["convert_lora"], ADAPTER, "--base", base_config,
                                         "--outtype", "f16", "--outfile", adapter_gguf],
                                        "Converting the adapter to GGUF (float16)")
-        sizes.update({"gguf_f16_gb": gb(f16), "gguf_q4_k_m_gb": gb(quantized), "adapter_gguf_mb": round(gb(adapter_gguf) * 1000, 1),
+        sizes.update({"gguf_f16_gb": gb(f16),
+                      **{f"gguf_{q.lower()}_gb": gb(work / gguf_name(q)) for q in QUANTIZATIONS},
+                      "adapter_gguf_mb": round(gb(adapter_gguf) * 1000, 1),
                       "adapter_safetensors_mb": round(gb(ADAPTER / "adapter_model.safetensors") * 1000, 1)})
-        (work / "Modelfile.merged").write_text(modelfile(str(quantized), template, system, num_predict=NUM_PREDICT))
         (work / "Modelfile.adapter").write_text(modelfile(models.OLLAMA_BASE_MODEL, template, system, str(adapter_gguf),
                                                           num_predict=NUM_PREDICT))
-        steps["ollama_create_merged"] = run(["ollama", "create", MERGED_MODEL, "-f", work / "Modelfile.merged"],
-                                            f"Creating the Ollama model {MERGED_MODEL}")
+        for quantization in QUANTIZATIONS:
+            name = merged_model_name(quantization)
+            path = work / f"Modelfile.{quantization.lower()}"
+            path.write_text(modelfile(str(work / gguf_name(quantization)), template, system, num_predict=NUM_PREDICT))
+            steps[f"ollama_create_{quantization.lower()}"] = run(["ollama", "create", name, "-f", path],
+                                                                f"Creating the Ollama model {name}")
         steps["ollama_create_adapter"] = run(["ollama", "create", ADAPTER_MODEL, "-f", work / "Modelfile.adapter"],
                                              f"Creating the Ollama model {ADAPTER_MODEL}")
     finally:
@@ -251,7 +266,8 @@ def main() -> int:
         print(f"Removed {removed} GB of intermediate files from {work}")
 
     print("\nLoading each model alone and answering the questions:")
-    measured = {name: measure(name, questions, hits) for name in (MERGED_MODEL, ADAPTER_MODEL, models.JUDGE)}
+    served = [*(merged_model_name(q) for q in QUANTIZATIONS), ADAPTER_MODEL]
+    measured = {name: measure(name, questions, hits) for name in (*served, models.JUDGE)}
 
     exercise_04 = load_exercise_04()
     module2 = bootstrap.load_module2_evaluation()
@@ -259,7 +275,7 @@ def main() -> int:
     retrieved_ids = [[c.id for c in chunks] for chunks in hits]
     quality: dict[str, Any] = {}
     gate_exit_codes: dict[str, int] = {}
-    for name in (MERGED_MODEL, ADAPTER_MODEL):
+    for name in served:
         print(f"Judging the {name} answers ...")
         rows = evaluation.score_answers(measured[name]["answers"], questions, hits, module2.assess)
         quality[name] = {"summary": evaluation.summarize(rows), "scores": exercise_04.scores(rows, hits), "rows": rows}
@@ -270,10 +286,10 @@ def main() -> int:
         print(f"\nGate on {name} against the adapter's baseline (exercise 04):")
         gate_exit_codes[name] = exercise_04.check(outputs)
 
-    answered = all(answer.strip() for name in (MERGED_MODEL, ADAPTER_MODEL) for answer, _ in measured[name]["answers"])
+    answered = all(answer.strip() for name in served for answer, _ in measured[name]["answers"])
     fp32 = json.loads((MODULE_7 / "04-evaluating" / "results.json").read_text())["models"]["adapter"]["summary"]
     report = {
-        "date": date.today().isoformat(), "llama_cpp": LLAMA_CPP_TAG, "quantization": QUANTIZATION,
+        "date": date.today().isoformat(), "llama_cpp": LLAMA_CPP_TAG, "quantizations": list(QUANTIZATIONS),
         "num_predict": NUM_PREDICT,
         "steps_seconds": steps, "sizes": sizes, "intermediate_files_removed_gb": removed,
         "work_folder_removed": not work.exists(), "all_answers_non_empty": answered,
@@ -282,12 +298,13 @@ def main() -> int:
     }
     RESULTS_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    print(f"\n{'':<24}{'fp32 (ex. 04)':>14}{'merged Q4':>14}{'adapter on Q4':>15}")
+    columns = {"fp32 (ex. 04)": fp32, **{f"merged {q}": quality[merged_model_name(q)]["summary"] for q in QUANTIZATIONS},
+               "adapter on Q4": quality[ADAPTER_MODEL]["summary"]}
+    print("\n" + " " * 24 + "".join(f"{label:>16}" for label in columns))
     for label, key in [("Faithful", "faithful"), ("Cited answers", "cited_answers"), ("Wrong refusals", "wrong_refusals"),
                        ("Mixed refusals", "mixed_refusals"), ("Within three sentences", "within_three_sentences"),
                        ("Format rate", "format_rate")]:
-        print(f"{label:<24}{str(fp32[key]):>14}{str(quality[MERGED_MODEL]['summary'][key]):>14}"
-              f"{str(quality[ADAPTER_MODEL]['summary'][key]):>15}")
+        print(f"{label:<24}" + "".join(f"{str(summary[key]):>16}" for summary in columns.values()))
     print(f"\nWrote {RESULTS_PATH.relative_to(MODULE_7.parent)} and the outputs files")
     return 0 if answered and not work.exists() else 1
 

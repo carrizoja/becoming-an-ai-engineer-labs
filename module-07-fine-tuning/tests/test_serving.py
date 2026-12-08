@@ -86,3 +86,10 @@ def test_repeating_answers_are_detected(answer, repeats):
 def test_latency_summary_reports_median_and_p95_as_well_as_the_mean():
     summary = exercise.latency([0.5, 0.6, 0.7, 0.8, 300.0])
     assert summary == {"mean": 60.52, "median": 0.7, "p95": 300.0}
+
+
+def test_each_quantization_gets_its_own_ollama_model_and_file():
+    assert exercise.QUANTIZATIONS == ("Q4_K_M", "Q8_0")
+    assert exercise.merged_model_name("Q4_K_M") == "module7-qwen-cited-q4_k_m"
+    assert exercise.merged_model_name("Q8_0") == "module7-qwen-cited-q8_0"
+    assert exercise.gguf_name("Q8_0") == "model-q8_0.gguf"
