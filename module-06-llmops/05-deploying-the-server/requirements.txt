@@ -1,0 +1,6 @@
+# The course server's dependencies, at the versions in the repository's uv.lock.
+chromadb==1.5.9
+litellm==1.112.1
+mcp==1.30.0
+python-dotenv==1.2.4
+uvicorn==0.55.0

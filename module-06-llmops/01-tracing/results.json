@@ -1,0 +1,58 @@
+{
+  "model": "llama3.1:8b",
+  "question": "What is a token, and why does it matter for cost?",
+  "answer": "Tokens are the basic unit of input and output in AI models, and they matter for cost because models charge based on the number of tokens processed. The cost of processing tokens grows with the length of the input, and models tend to use information at the start and end of a long prompt better than information buried in the middle, making it efficient to send only what the task needs. [1, 2, 3, 4]",
+  "server_start_seconds": 9.94,
+  "seconds": 3.412,
+  "spans": 8,
+  "tree": [
+    {
+      "depth": 0,
+      "name": "LangGraph",
+      "kind": "CHAIN",
+      "ms": 3407.2
+    },
+    {
+      "depth": 1,
+      "name": "model",
+      "kind": "CHAIN",
+      "ms": 878.0
+    },
+    {
+      "depth": 2,
+      "name": "ChatOllama",
+      "kind": "LLM",
+      "ms": 870.8
+    },
+    {
+      "depth": 1,
+      "name": "tools",
+      "kind": "CHAIN",
+      "ms": 49.3
+    },
+    {
+      "depth": 2,
+      "name": "search_course",
+      "kind": "TOOL",
+      "ms": 41.9
+    },
+    {
+      "depth": 3,
+      "name": "retrieve",
+      "kind": "RETRIEVER",
+      "ms": 32.8
+    },
+    {
+      "depth": 1,
+      "name": "model",
+      "kind": "CHAIN",
+      "ms": 2465.0
+    },
+    {
+      "depth": 2,
+      "name": "ChatOllama",
+      "kind": "LLM",
+      "ms": 2459.3
+    }
+  ]
+}

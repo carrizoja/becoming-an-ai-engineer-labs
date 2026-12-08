@@ -1,0 +1,409 @@
+{
+  "model": "llama3.1:8b",
+  "questions": 19,
+  "tokens_per_question": {
+    "input": 997.9,
+    "output": 82.1
+  },
+  "model_calls_per_question": 2,
+  "latency_seconds": {
+    "p50": 2.87,
+    "p95": 3.71,
+    "max": 3.71,
+    "mean": 2.67
+  },
+  "first_token_seconds": {
+    "p50": 1.53,
+    "p95": 1.67
+  },
+  "time_share": {
+    "model": 0.9788,
+    "search": 0.0089,
+    "transport": 0.0027,
+    "agent": 0.0096
+  },
+  "time_ms_per_question": {
+    "total": 2666.4,
+    "model": 2609.7,
+    "search": 23.9,
+    "transport": 7.3,
+    "agent": 25.5
+  },
+  "tracing_overhead": {
+    "untraced_mean_seconds": 2.584,
+    "traced_mean_seconds": 2.67,
+    "answers_equal": "19/19"
+  },
+  "cost": {
+    "prices_checked": "2026-12-07",
+    "questions_per_month": 300000,
+    "models": [
+      {
+        "model": "Claude Haiku 5.5",
+        "per_question_usd": 0.000141,
+        "per_month_usd": 42.24,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      {
+        "model": "Claude Sonnet 5.5",
+        "per_question_usd": 0.002816,
+        "per_month_usd": 844.89,
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      {
+        "model": "gpt-6.2-astra",
+        "per_question_usd": 0.011265,
+        "per_month_usd": 3379.58,
+        "source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ]
+  },
+  "runs": {
+    "untraced": [
+      {
+        "question": "Why does asking the same thing twice give me different answers?",
+        "seconds": 3.1551170780003304,
+        "first_token_seconds": 1.4633774719986832,
+        "input_tokens": 965,
+        "output_tokens": 115,
+        "model_calls": 2,
+        "answer": "The AI model's responses can be different when asking the same question twice due to its nondeterministic nature. This is because the model generates responses based on the input prompt, and the same prompt can give different answers on different runs. To mitigate this, you can set the `temperature` to 0 for tests, gate on a pass rate rather than 100%, run important cases several times, and pin the model version in your config."
+      },
+      {
+        "question": "Which temperature should I use for extraction or classification?",
+        "seconds": 2.35662155499449,
+        "first_token_seconds": 1.298356587998569,
+        "input_tokens": 873,
+        "output_tokens": 78,
+        "model_calls": 2,
+        "answer": "For extraction or classification, you should use a low temperature, around 0, to ensure the most likely token is picked and the output is more repeatable [2]. This is suitable for tasks that require parsing and understanding of the input, such as extraction and classification [1]."
+      },
+      {
+        "question": "What is the difference between pretraining and post-training?",
+        "seconds": 2.9915085559987347,
+        "first_token_seconds": 1.3508845929973177,
+        "input_tokens": 926,
+        "output_tokens": 109,
+        "model_calls": 2,
+        "answer": "The difference between pretraining and post-training is that pretraining involves the model learning to predict the next token from a huge amount of text, resulting in a base model that can continue text but not follow instructions well, whereas post-training involves tuning the base model on curated conversations and human or automated feedback to turn it into a chat or instruct model that can answer questions, follow formats, and refuse some requests. [1] [2]"
+      },
+      {
+        "question": "Roughly how many characters is one token of English text?",
+        "seconds": 2.1942143060005037,
+        "first_token_seconds": 1.366753313006484,
+        "input_tokens": 949,
+        "output_tokens": 66,
+        "model_calls": 2,
+        "answer": "Based on the search results, one token of English text can average about 4 characters, but this is only a rough estimate. The actual number of characters per token can vary depending on the model and the specific text."
+      },
+      {
+        "question": "What happens when my request is longer than the model can handle?",
+        "seconds": 1.5669315730046947,
+        "first_token_seconds": 1.490646246005781,
+        "input_tokens": 1078,
+        "output_tokens": 24,
+        "model_calls": 2,
+        "answer": "NOT_IN_SOURCES"
+      },
+      {
+        "question": "If a model supports 128k tokens, why should I still keep prompts short?",
+        "seconds": 2.848313481998048,
+        "first_token_seconds": 1.6463990829943214,
+        "input_tokens": 1115,
+        "output_tokens": 91,
+        "model_calls": 2,
+        "answer": "You should still keep prompts short because the model's advertised token limit does not remove the need to budget for input, latency, and attention, and exceeding the limit can lead to silent truncation or high latency, even if the provider does not raise an error (1, 2, 3, 4)."
+      },
+      {
+        "question": "How do I measure whether two pieces of text mean the same thing?",
+        "seconds": 2.9194808890024433,
+        "first_token_seconds": 1.5835807900002692,
+        "input_tokens": 1055,
+        "output_tokens": 96,
+        "model_calls": 2,
+        "answer": "You can measure whether two pieces of text mean the same thing by comparing their embeddings using cosine similarity. This will return a value close to `1` when the two vectors point in the same direction, indicating similar meaning, and lower values as they diverge. [1]\n\nNote: Embeddings at a Glance > Comparing vectors with cosine similarity"
+      },
+      {
+        "question": "How many dimensions does nomic-embed-text produce?",
+        "seconds": 1.9397723880028934,
+        "first_token_seconds": 1.633230845000071,
+        "input_tokens": 1119,
+        "output_tokens": 39,
+        "model_calls": 2,
+        "answer": "The `nomic-embed-text` model produces vectors with 768 dimensions."
+      },
+      {
+        "question": "Can I treat a similarity score of 0.6 as 60 percent similar?",
+        "seconds": 2.9385244690056425,
+        "first_token_seconds": 1.526536520999798,
+        "input_tokens": 1084,
+        "output_tokens": 97,
+        "model_calls": 2,
+        "answer": "You should not treat a similarity score of 0.6 as 60% similar, as scores are relative and comparing them within one query and one model is recommended [1]. The score of 0.6 is a value close to 1, indicating that the two vectors point in the same direction, but it does not directly translate to a percentage [2]."
+      },
+      {
+        "question": "How can I switch from OpenAI to a local model without rewriting my app?",
+        "seconds": 3.5758147749947966,
+        "first_token_seconds": 1.5587447110010544,
+        "input_tokens": 993,
+        "output_tokens": 134,
+        "model_calls": 2,
+        "answer": "You can switch from OpenAI to a local model without rewriting your app by using the OpenAI-compatible API path (`/v1/...`) through a provider-agnostic library, such as LiteLLM, which can be configured to use your local model instead of a hosted one. This way, the same code can later talk to a hosted model if needed. To manage your local model, use the native API (`/api/...`) for tasks like listing models, seeing loaded models, loading, and unloading models."
+      },
+      {
+        "question": "Where should I store my API key?",
+        "seconds": 2.6763599939949927,
+        "first_token_seconds": 1.4125525470008142,
+        "input_tokens": 1028,
+        "output_tokens": 86,
+        "model_calls": 2,
+        "answer": "You should store your API key in a `.env` file at the project root, for example `OPENAI_API_KEY=...`, and make sure `.env` is listed in `.gitignore`. Load the key at startup using `load_dotenv()` in Python or `node --env-file=.env` in Node.js."
+      },
+      {
+        "question": "Why is the first request to my local model so slow?",
+        "seconds": 2.3726187480060617,
+        "first_token_seconds": 1.5494562320018304,
+        "input_tokens": 1099,
+        "output_tokens": 66,
+        "model_calls": 2,
+        "answer": "The first request to your local model is slow because it is a \"cold start,\" which means the model is loading into memory for the first time. This can take a few seconds before the first token is processed."
+      },
+      {
+        "question": "What port does Ollama listen on and which APIs does it expose?",
+        "seconds": 3.3000160599985975,
+        "first_token_seconds": 1.4934665689943358,
+        "input_tokens": 1042,
+        "output_tokens": 117,
+        "model_calls": 2,
+        "answer": "Ollama listens on `http://localhost:11434` and exposes two APIs: the native API at `/api/...` and the OpenAI-compatible API at `/v1/...`. The native API is used for local management, while the OpenAI-compatible API is used for chat and embeddings through LiteLLM, the AI SDK, or any OpenAI client. \n\n[2] (Local Models with Ollama > Two APIs on one port)"
+      },
+      {
+        "question": "How do I keep user-provided text from being read as instructions?",
+        "seconds": 3.0777777659968706,
+        "first_token_seconds": 1.3400719019991811,
+        "input_tokens": 890,
+        "output_tokens": 114,
+        "model_calls": 2,
+        "answer": "To keep user-provided text from being read as instructions, separate stable instructions from untrusted user data by splitting the prompt into four parts: role, constraints, delimited input, and output contract [2]. You can also use examples as the format rule by providing input-output pairs as earlier turns of the conversation [3]. Additionally, including concrete input-output examples can anchor the exact structure, tone, and edge-case handling you expect from the model [4]."
+      },
+      {
+        "question": "How should I pick the examples I put in a prompt?",
+        "seconds": 2.7836552119988482,
+        "first_token_seconds": 1.3094318699950236,
+        "input_tokens": 881,
+        "output_tokens": 99,
+        "model_calls": 2,
+        "answer": "When picking examples for a prompt, it's best to use concrete input-output examples to anchor the exact structure, tone, and edge-case handling you expect from the model. These examples should be separate from the instructions and input data, and should cover every label and at least one ambiguous case. You can send them as alternating user and assistant turns, with outputs exactly as your code expects."
+      },
+      {
+        "question": "Is asking the model to reply in JSON enough to get valid JSON?",
+        "seconds": 1.6585567179936334,
+        "first_token_seconds": 1.5829000289959367,
+        "input_tokens": 958,
+        "output_tokens": 35,
+        "model_calls": 2,
+        "answer": "NOT_IN_SOURCES"
+      },
+      {
+        "question": "Who actually runs the function when a model calls a tool?",
+        "seconds": 2.553994148998754,
+        "first_token_seconds": 1.5076775799971074,
+        "input_tokens": 995,
+        "output_tokens": 79,
+        "model_calls": 2,
+        "answer": "When a model calls a tool, your code runs the function and returns the result. The model never runs anything, and the key idea is that the model returns a request, which your program decides what to do with it. [1, 2, 3]"
+      },
+      {
+        "question": "How do I test prompts when the output changes between runs?",
+        "seconds": 2.6444249780033715,
+        "first_token_seconds": 1.395148010997218,
+        "input_tokens": 950,
+        "output_tokens": 87,
+        "model_calls": 2,
+        "answer": "You can test prompts with changing output by setting `temperature` to 0 for tests, gating on a pass rate rather than 100%, running important cases several times and counting how often they pass, and pinning the model version in your config. This helps to keep tests useful despite the nondeterministic nature of prompts."
+      },
+      {
+        "question": "What is the capital of Australia?",
+        "seconds": 1.5375845540038426,
+        "first_token_seconds": 1.397240571997827,
+        "input_tokens": 960,
+        "output_tokens": 27,
+        "model_calls": 2,
+        "answer": "The capital of Australia is Canberra."
+      }
+    ],
+    "traced": [
+      {
+        "question": "Why does asking the same thing twice give me different answers?",
+        "seconds": 3.178814404003788,
+        "first_token_seconds": 1.487130123001407,
+        "input_tokens": 965,
+        "output_tokens": 115,
+        "model_calls": 2,
+        "answer": "The AI model's responses can be different when asking the same question twice due to its nondeterministic nature. This is because the model generates responses based on the input prompt, and the same prompt can give different answers on different runs. To mitigate this, you can set the `temperature` to 0 for tests, gate on a pass rate rather than 100%, run important cases several times, and pin the model version in your config."
+      },
+      {
+        "question": "Which temperature should I use for extraction or classification?",
+        "seconds": 2.3891611290018773,
+        "first_token_seconds": 1.3175243540026713,
+        "input_tokens": 873,
+        "output_tokens": 78,
+        "model_calls": 2,
+        "answer": "For extraction or classification, you should use a low temperature, around 0, to ensure the most likely token is picked and the output is more repeatable [2]. This is suitable for tasks that require parsing and understanding of the input, such as extraction and classification [1]."
+      },
+      {
+        "question": "What is the difference between pretraining and post-training?",
+        "seconds": 3.013830558003974,
+        "first_token_seconds": 1.3581170530014788,
+        "input_tokens": 926,
+        "output_tokens": 109,
+        "model_calls": 2,
+        "answer": "The difference between pretraining and post-training is that pretraining involves the model learning to predict the next token from a huge amount of text, resulting in a base model that can continue text but not follow instructions well, whereas post-training involves tuning the base model on curated conversations and human or automated feedback to turn it into a chat or instruct model that can answer questions, follow formats, and refuse some requests. [1] [2]"
+      },
+      {
+        "question": "Roughly how many characters is one token of English text?",
+        "seconds": 2.2526590619963827,
+        "first_token_seconds": 1.4098495399957756,
+        "input_tokens": 949,
+        "output_tokens": 66,
+        "model_calls": 2,
+        "answer": "Based on the search results, one token of English text can average about 4 characters, but this is only a rough estimate. The actual number of characters per token can vary depending on the model and the specific text."
+      },
+      {
+        "question": "What happens when my request is longer than the model can handle?",
+        "seconds": 1.5847332370030927,
+        "first_token_seconds": 1.4965892870022799,
+        "input_tokens": 1078,
+        "output_tokens": 24,
+        "model_calls": 2,
+        "answer": "NOT_IN_SOURCES"
+      },
+      {
+        "question": "If a model supports 128k tokens, why should I still keep prompts short?",
+        "seconds": 2.8837046650005504,
+        "first_token_seconds": 1.670035242997983,
+        "input_tokens": 1115,
+        "output_tokens": 91,
+        "model_calls": 2,
+        "answer": "You should still keep prompts short because the model's advertised token limit does not remove the need to budget for input, latency, and attention, and exceeding the limit can lead to silent truncation or high latency, even if the provider does not raise an error (1, 2, 3, 4)."
+      },
+      {
+        "question": "How do I measure whether two pieces of text mean the same thing?",
+        "seconds": 2.9428885669985902,
+        "first_token_seconds": 1.5891797199947177,
+        "input_tokens": 1055,
+        "output_tokens": 96,
+        "model_calls": 2,
+        "answer": "You can measure whether two pieces of text mean the same thing by comparing their embeddings using cosine similarity. This will return a value close to `1` when the two vectors point in the same direction, indicating similar meaning, and lower values as they diverge. [1]\n\nNote: Embeddings at a Glance > Comparing vectors with cosine similarity"
+      },
+      {
+        "question": "How many dimensions does nomic-embed-text produce?",
+        "seconds": 1.937769299998763,
+        "first_token_seconds": 1.6149338250033907,
+        "input_tokens": 1119,
+        "output_tokens": 39,
+        "model_calls": 2,
+        "answer": "The `nomic-embed-text` model produces vectors with 768 dimensions."
+      },
+      {
+        "question": "Can I treat a similarity score of 0.6 as 60 percent similar?",
+        "seconds": 3.11780914299743,
+        "first_token_seconds": 1.586613358995237,
+        "input_tokens": 1084,
+        "output_tokens": 97,
+        "model_calls": 2,
+        "answer": "You should not treat a similarity score of 0.6 as 60% similar, as scores are relative and comparing them within one query and one model is recommended [1]. The score of 0.6 is a value close to 1, indicating that the two vectors point in the same direction, but it does not directly translate to a percentage [2]."
+      },
+      {
+        "question": "How can I switch from OpenAI to a local model without rewriting my app?",
+        "seconds": 3.70822295799735,
+        "first_token_seconds": 1.606984714002465,
+        "input_tokens": 993,
+        "output_tokens": 134,
+        "model_calls": 2,
+        "answer": "You can switch from OpenAI to a local model without rewriting your app by using the OpenAI-compatible API path (`/v1/...`) through a provider-agnostic library, such as LiteLLM, which can be configured to use your local model instead of a hosted one. This way, the same code can later talk to a hosted model if needed. To manage your local model, use the native API (`/api/...`) for tasks like listing models, seeing loaded models, loading, and unloading models."
+      },
+      {
+        "question": "Where should I store my API key?",
+        "seconds": 2.7680754360044375,
+        "first_token_seconds": 1.4937289970039274,
+        "input_tokens": 1028,
+        "output_tokens": 86,
+        "model_calls": 2,
+        "answer": "You should store your API key in a `.env` file at the project root, for example `OPENAI_API_KEY=...`, and make sure `.env` is listed in `.gitignore`. Load the key at startup using `load_dotenv()` in Python or `node --env-file=.env` in Node.js."
+      },
+      {
+        "question": "Why is the first request to my local model so slow?",
+        "seconds": 2.4370588210003916,
+        "first_token_seconds": 1.601122205996944,
+        "input_tokens": 1099,
+        "output_tokens": 66,
+        "model_calls": 2,
+        "answer": "The first request to your local model is slow because it is a \"cold start,\" which means the model is loading into memory for the first time. This can take a few seconds before the first token is processed."
+      },
+      {
+        "question": "What port does Ollama listen on and which APIs does it expose?",
+        "seconds": 3.4343398510027328,
+        "first_token_seconds": 1.5330618959997082,
+        "input_tokens": 1042,
+        "output_tokens": 117,
+        "model_calls": 2,
+        "answer": "Ollama listens on `http://localhost:11434` and exposes two APIs: the native API at `/api/...` and the OpenAI-compatible API at `/v1/...`. The native API is used for local management, while the OpenAI-compatible API is used for chat and embeddings through LiteLLM, the AI SDK, or any OpenAI client. \n\n[2] (Local Models with Ollama > Two APIs on one port)"
+      },
+      {
+        "question": "How do I keep user-provided text from being read as instructions?",
+        "seconds": 3.23751383900526,
+        "first_token_seconds": 1.4030378390016267,
+        "input_tokens": 890,
+        "output_tokens": 114,
+        "model_calls": 2,
+        "answer": "To keep user-provided text from being read as instructions, separate stable instructions from untrusted user data by splitting the prompt into four parts: role, constraints, delimited input, and output contract [2]. You can also use examples as the format rule by providing input-output pairs as earlier turns of the conversation [3]. Additionally, including concrete input-output examples can anchor the exact structure, tone, and edge-case handling you expect from the model [4]."
+      },
+      {
+        "question": "How should I pick the examples I put in a prompt?",
+        "seconds": 2.868609823002771,
+        "first_token_seconds": 1.3502700079989154,
+        "input_tokens": 881,
+        "output_tokens": 99,
+        "model_calls": 2,
+        "answer": "When picking examples for a prompt, it's best to use concrete input-output examples to anchor the exact structure, tone, and edge-case handling you expect from the model. These examples should be separate from the instructions and input data, and should cover every label and at least one ambiguous case. You can send them as alternating user and assistant turns, with outputs exactly as your code expects."
+      },
+      {
+        "question": "Is asking the model to reply in JSON enough to get valid JSON?",
+        "seconds": 1.721338518000266,
+        "first_token_seconds": 1.6319015100016259,
+        "input_tokens": 958,
+        "output_tokens": 35,
+        "model_calls": 2,
+        "answer": "NOT_IN_SOURCES"
+      },
+      {
+        "question": "Who actually runs the function when a model calls a tool?",
+        "seconds": 2.764094762998866,
+        "first_token_seconds": 1.6299804439986474,
+        "input_tokens": 995,
+        "output_tokens": 79,
+        "model_calls": 2,
+        "answer": "When a model calls a tool, your code runs the function and returns the result. The model never runs anything, and the key idea is that the model returns a request, which your program decides what to do with it. [1, 2, 3]"
+      },
+      {
+        "question": "How do I test prompts when the output changes between runs?",
+        "seconds": 2.92265313599637,
+        "first_token_seconds": 1.580495702000917,
+        "input_tokens": 950,
+        "output_tokens": 87,
+        "model_calls": 2,
+        "answer": "You can test prompts with changing output by setting `temperature` to 0 for tests, gating on a pass rate rather than 100%, running important cases several times and counting how often they pass, and pinning the model version in your config. This helps to keep tests useful despite the nondeterministic nature of prompts."
+      },
+      {
+        "question": "What is the capital of Australia?",
+        "seconds": 1.5578392679963144,
+        "first_token_seconds": 1.4069676489962148,
+        "input_tokens": 960,
+        "output_tokens": 27,
+        "model_calls": 2,
+        "answer": "The capital of Australia is Canberra."
+      }
+    ]
+  }
+}
