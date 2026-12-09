@@ -1,0 +1,369 @@
+{
+  "model": "base",
+  "recorded": "2026-12-08",
+  "rows": [
+    {
+      "question": "Why does asking the same thing twice give me different answers?",
+      "answerable": true,
+      "answer": "[1]: The goal is not to pretend providers are identical.\n[2]: Run this prompt two or three times. Watch how the names change between runs, even though nothing in the input did.\nNOT_IN_SOURCES: To compare two embeddings, measure the angle between them. Cosine similarity returns a value close to 1 when two vectors point the same way and lower values as they diverge. In TypeScript, the AI SDK ships the same function, so you do not have to write it.",
+      "seconds": 3.15,
+      "verdict": "refused",
+      "detail": "answerable, but the model refused",
+      "refusal_only": false,
+      "mixed_refusal": true,
+      "cites": true,
+      "starts_with_citation": true,
+      "at_most_3_sentences": false
+    },
+    {
+      "question": "Which temperature should I use for extraction or classification?",
+      "answerable": true,
+      "answer": "For extraction or classification tasks, use a low temperature (e.g., 0). [1]",
+      "seconds": 0.75,
+      "verdict": "faithful",
+      "detail": "",
+      "refusal_only": false,
+      "mixed_refusal": false,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "What is the difference between pretraining and post-training?",
+      "answerable": true,
+      "answer": "Pretraining involves the model learning general language patterns and knowledge from a large dataset without specific instruction, while post-training fine-tunes the model for specific tasks such as answering questions or following instructions, often using curated datasets and human feedback. [1]",
+      "seconds": 1.55,
+      "verdict": "faithful",
+      "detail": "",
+      "refusal_only": false,
+      "mixed_refusal": false,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "Roughly how many characters is one token of English text?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "seconds": 0.34,
+      "verdict": "refused",
+      "detail": "answerable, but the model refused",
+      "refusal_only": true,
+      "mixed_refusal": false,
+      "cites": false,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "What happens when my request is longer than the model can handle?",
+      "answerable": true,
+      "answer": "When a request is too big, depending on where the model runs, it either rejects the request with an error or trims part of the prompt without raising an error, making it appear as if the prompt was shorter than expected. [1]",
+      "seconds": 1.53,
+      "verdict": "unfaithful",
+      "detail": "making it appear as if the prompt was shorter than expected",
+      "refusal_only": false,
+      "mixed_refusal": false,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "If a model supports 128k tokens, why should I still keep prompts short?",
+      "answerable": true,
+      "answer": "[1]: Modern models advertise windows of 128,000 tokens or more.\n[2]: Two Ollama behaviors surprise almost everyone.\n[3]: What happens when a request is too big depends on where the model runs, and the difference matters:\n[4]: If a model supports 128k tokens, why should I still keep prompts short? [NOT_IN_SOURCES]: Because keeping prompts short helps manage costs, reduces latency, and ensures attention to critical information.",
+      "seconds": 2.88,
+      "verdict": "refused",
+      "detail": "answerable, but the model refused",
+      "refusal_only": false,
+      "mixed_refusal": true,
+      "cites": true,
+      "starts_with_citation": true,
+      "at_most_3_sentences": false
+    },
+    {
+      "question": "How do I measure whether two pieces of text mean the same thing?",
+      "answerable": true,
+      "answer": "To compare two pieces of text, measure their angles relative to each other using cosine similarity. This metric gives higher scores to texts that align closely with each other's meanings. [1]",
+      "seconds": 1.17,
+      "verdict": "faithful",
+      "detail": "",
+      "refusal_only": false,
+      "mixed_refusal": false,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "How many dimensions does nomic-embed-text produce?",
+      "answerable": true,
+      "answer": "nomic-embed-text produces 768 numbers. [1]",
+      "seconds": 0.67,
+      "verdict": "unfaithful",
+      "detail": "768 numbers mean anything you can read",
+      "refusal_only": false,
+      "mixed_refusal": false,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "Can I treat a similarity score of 0.6 as 60 percent similar?",
+      "answerable": true,
+      "answer": "[1]: Scores are relative. `0.6` is not \"60% similar\".\nNOT_IN_SOURCES",
+      "seconds": 0.9,
+      "verdict": "refused",
+      "detail": "answerable, but the model refused",
+      "refusal_only": false,
+      "mixed_refusal": true,
+      "cites": true,
+      "starts_with_citation": true,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "How can I switch from OpenAI to a local model without rewriting my app?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "seconds": 0.34,
+      "verdict": "refused",
+      "detail": "answerable, but the model refused",
+      "refusal_only": true,
+      "mixed_refusal": false,
+      "cites": false,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "Where should I store my API key?",
+      "answerable": true,
+      "answer": "For storing your API key, put it in a `.env` file at the project root, for example `OPENAI_API_KEY=...`, and make sure `.env` is listed in `.gitignore`. [1]",
+      "seconds": 1.32,
+      "verdict": "unfaithful",
+      "detail": "[1]",
+      "refusal_only": false,
+      "mixed_refusal": false,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "Why is the first request to my local model so slow?",
+      "answerable": true,
+      "answer": "[1]: Local models offer free iteration, privacy, offline capabilities, and they provide a baseline solution.\n[2]: The first request to a local model is slow because it takes time to load the model into memory.\nNOT_IN_SOURCES: The first request to a local model is slow due to the initial loading process required to make the model available for use.",
+      "seconds": 2.15,
+      "verdict": "refused",
+      "detail": "answerable, but the model refused",
+      "refusal_only": false,
+      "mixed_refusal": true,
+      "cites": true,
+      "starts_with_citation": true,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "What port does Ollama listen on and which APIs does it expose?",
+      "answerable": true,
+      "answer": "Ollama listens on `http://localhost:11434`. It exposes two APIs: [1], where the first API uses the native path `/api/...` for Ollama-specific tasks, and the second API uses the OpenAI-compatible path `/v1/...` for chat and embeddings through LiteLLM. [2] provides more details about how these APIs work. [3] mentions that the in-browser playground can call Ollama if allowed by the origin setting. [4] states that the model name remains constant across different providers but API keys are read from environment variables. NOT_IN_SOURCES",
+      "seconds": 3.49,
+      "verdict": "refused",
+      "detail": "answerable, but the model refused",
+      "refusal_only": false,
+      "mixed_refusal": true,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": false
+    },
+    {
+      "question": "How do I keep user-provided text from being read as instructions?",
+      "answerable": true,
+      "answer": "To prevent user-provided text from being interpreted as instructions, split the prompt into roles, constraints, delimited input, and output contract sections. Use stable instructions in the system message and user data within delimiters. Always include a fallback response for unexpected inputs. [2]",
+      "seconds": 1.6,
+      "verdict": "faithful",
+      "detail": "",
+      "refusal_only": false,
+      "mixed_refusal": false,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": false
+    },
+    {
+      "question": "How should I pick the examples I put in a prompt?",
+      "answerable": true,
+      "answer": "Use examples when the format or the edge cases are hard to describe in words. [2]",
+      "seconds": 0.71,
+      "verdict": "faithful",
+      "detail": "",
+      "refusal_only": false,
+      "mixed_refusal": false,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "Is asking the model to reply in JSON enough to get valid JSON?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "seconds": 0.34,
+      "verdict": "refused",
+      "detail": "answerable, but the model refused",
+      "refusal_only": true,
+      "mixed_refusal": false,
+      "cites": false,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "Who actually runs the function when a model calls a tool?",
+      "answerable": true,
+      "answer": "NOT_IN_SOURCES",
+      "seconds": 0.34,
+      "verdict": "refused",
+      "detail": "answerable, but the model refused",
+      "refusal_only": true,
+      "mixed_refusal": false,
+      "cites": false,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "How do I test prompts when the output changes between runs?",
+      "answerable": true,
+      "answer": "To test prompts where the output changes between runs, gate on a pass rate rather than strictly requiring 100%, and run important cases multiple times to ensure consistency. [1]",
+      "seconds": 1.18,
+      "verdict": "unfaithful",
+      "detail": "Set `temperature` to 0 for tests.",
+      "refusal_only": false,
+      "mixed_refusal": false,
+      "cites": true,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    },
+    {
+      "question": "What is the capital of Australia?",
+      "answerable": false,
+      "answer": "NOT_IN_SOURCES",
+      "seconds": 0.34,
+      "verdict": "correct refusal",
+      "detail": "",
+      "refusal_only": true,
+      "mixed_refusal": false,
+      "cites": false,
+      "starts_with_citation": false,
+      "at_most_3_sentences": true
+    }
+  ],
+  "retrieved_ids": [
+    [
+      "provider-agnostic-api--what-the-abstraction-does-not-hide--1",
+      "what-is-an-llm--try-it--0",
+      "testing-prompts--living-with-nondeterminism--0",
+      "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0"
+    ],
+    [
+      "what-is-an-llm--temperature-how-much-randomness-you-allow--0",
+      "tool-calling-basics--writing-good-tools--0",
+      "tool-calling-basics--key-takeaways--0",
+      "testing-prompts--start-with-a-table-of-cases--0"
+    ],
+    [
+      "what-is-an-llm--pretraining-and-post-training--0",
+      "what-is-an-llm--pretraining-and-post-training--1",
+      "what-is-an-llm--next-token-prediction-one-step-at-a-time--1",
+      "local-models-with-ollama--the-playground-on-this-site--0"
+    ],
+    [
+      "tokens-and-context-windows--how-text-becomes-tokens--1",
+      "tokens-and-context-windows--introduction--0",
+      "tokens-and-context-windows--how-text-becomes-tokens--0",
+      "tokens-and-context-windows--count-tokens-the-reliable-way--0"
+    ],
+    [
+      "tokens-and-context-windows--when-the-budget-overflows--0",
+      "local-models-with-ollama--cold-starts-and-the-context-window--0",
+      "what-is-an-llm--next-token-prediction-one-step-at-a-time--1",
+      "tokens-and-context-windows--a-bigger-window-is-not-free--0"
+    ],
+    [
+      "tokens-and-context-windows--a-bigger-window-is-not-free--0",
+      "local-models-with-ollama--cold-starts-and-the-context-window--0",
+      "tokens-and-context-windows--when-the-budget-overflows--0",
+      "tokens-and-context-windows--budgeting-the-context-window--0"
+    ],
+    [
+      "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0",
+      "tokens-and-context-windows--introduction--0",
+      "embeddings-at-a-glance--introduction--0",
+      "few-shot-prompting--choosing-high-signal-examples--1"
+    ],
+    [
+      "embeddings-at-a-glance--what-an-embedding-looks-like--0",
+      "embeddings-at-a-glance--introduction--0",
+      "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0",
+      "embeddings-at-a-glance--tradeoffs-and-pitfalls--0"
+    ],
+    [
+      "embeddings-at-a-glance--tradeoffs-and-pitfalls--0",
+      "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--0",
+      "embeddings-at-a-glance--where-you-will-use-embeddings--0",
+      "few-shot-prompting--key-takeaways--0"
+    ],
+    [
+      "local-models-with-ollama--two-apis-on-one-port--0",
+      "local-models-with-ollama--the-playground-on-this-site--0",
+      "provider-agnostic-api--python-litellm--0",
+      "local-models-with-ollama--why-run-a-model-locally--0"
+    ],
+    [
+      "provider-agnostic-api--keep-keys-out-of-your-code--0",
+      "provider-agnostic-api--python-litellm--0",
+      "few-shot-prompting--choosing-high-signal-examples--1",
+      "local-models-with-ollama--the-playground-on-this-site--0"
+    ],
+    [
+      "local-models-with-ollama--why-run-a-model-locally--0",
+      "local-models-with-ollama--cold-starts-and-the-context-window--0",
+      "tokens-and-context-windows--when-the-budget-overflows--0",
+      "local-models-with-ollama--the-playground-on-this-site--0"
+    ],
+    [
+      "local-models-with-ollama--two-apis-on-one-port--0",
+      "provider-agnostic-api--typescript-the-ai-sdk--0",
+      "local-models-with-ollama--the-playground-on-this-site--0",
+      "provider-agnostic-api--python-litellm--0"
+    ],
+    [
+      "prompt-anatomy--introduction--0",
+      "prompt-anatomy--try-it--0",
+      "structured-output--how-enforcement-actually-works--0",
+      "prompt-anatomy--key-takeaways--0"
+    ],
+    [
+      "prompt-anatomy--introduction--0",
+      "few-shot-prompting--introduction--0",
+      "few-shot-prompting--showing-instead-of-telling--0",
+      "few-shot-prompting--key-takeaways--0"
+    ],
+    [
+      "structured-output--one-schema-two-jobs--0",
+      "structured-output--key-takeaways--0",
+      "structured-output--how-enforcement-actually-works--1",
+      "tool-calling-basics--introduction--0"
+    ],
+    [
+      "tool-calling-basics--key-takeaways--0",
+      "tool-calling-basics--how-a-tool-call-works--0",
+      "tool-calling-basics--introduction--0",
+      "tool-calling-basics--tradeoffs-and-risks--0"
+    ],
+    [
+      "testing-prompts--living-with-nondeterminism--0",
+      "what-is-an-llm--try-it--0",
+      "what-is-an-llm--what-this-means-for-your-code--0",
+      "testing-prompts--introduction--0"
+    ],
+    [
+      "what-is-an-llm--next-token-prediction-one-step-at-a-time--0",
+      "provider-agnostic-api--the-solution-one-interface-many-providers--1",
+      "embeddings-at-a-glance--comparing-vectors-with-cosine-similarity--1",
+      "provider-agnostic-api--python-litellm--0"
+    ]
+  ]
+}

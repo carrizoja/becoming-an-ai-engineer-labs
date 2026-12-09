@@ -37,3 +37,22 @@ package = false
 dev = [
     "pytest>=9.2.0",
 ]
+fine-tuning = [
+    "bitsandbytes==0.50.2",
+    "datasets==5.2.0",
+    "peft==0.22.0",
+    "sentencepiece==0.2.3",
+    "torch==2.14.1",
+    "transformers==5.27.0",
+    "trl==1.19.0",
+]
+
+# Module 7 trains on an NVIDIA GPU. CUDA 12.8+ builds of PyTorch dropped Pascal (sm_6x),
+# so torch comes from the CUDA 12.6 index. CI never installs this group.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }

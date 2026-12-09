@@ -1,0 +1,22 @@
+{
+  "model": "adapter",
+  "recorded": "2026-12-08",
+  "tolerances": {
+    "recall_at_5": 0.03,
+    "hit_rate_at_5": 0.0,
+    "tool_call_rate": 0.0,
+    "cited_answer_rate": 0.06,
+    "faithfulness_rate": 0.12,
+    "completed_rate": 0.0,
+    "format_rate": 0.1
+  },
+  "metrics": {
+    "recall_at_5": 0.7222,
+    "hit_rate_at_5": 0.7222,
+    "tool_call_rate": 1.0,
+    "cited_answer_rate": 0.8333,
+    "faithfulness_rate": 0.6,
+    "completed_rate": 1.0,
+    "format_rate": 0.6842
+  }
+}
