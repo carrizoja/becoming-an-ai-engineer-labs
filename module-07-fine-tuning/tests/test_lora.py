@@ -66,3 +66,15 @@ def test_loss_chart_draws_both_curves_and_marks_the_best_step():
     assert svg.count("<polyline") == 2
     assert "training loss" in svg and "validation loss" in svg
     assert 'data-best-step="50"' in svg
+
+
+class _FakeModel:
+    def save_pretrained(self, folder):
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        (Path(folder) / "adapter_model.safetensors").write_bytes(b"weights")
+        (Path(folder) / "README.md").write_text("# Model Card for Model ID\n")
+
+
+def test_saved_adapter_keeps_the_weights_without_peft_s_empty_model_card(tmp_path):
+    exercise.save_adapter(_FakeModel(), tmp_path / "adapter")
+    assert sorted(p.name for p in (tmp_path / "adapter").iterdir()) == ["adapter_model.safetensors"]

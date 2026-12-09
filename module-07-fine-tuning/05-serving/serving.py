@@ -16,7 +16,7 @@ Each model, llama3.1:8b included, is loaded alone and measured: load time, memor
 answer.
 
 The merged model, the float16 GGUF, and the other intermediate files are written to a temporary
-folder (about 7 GB; WORK_DIR chooses its parent) and removed at the end. The Ollama models stay:
+folder (about 9 GB; WORK_DIR chooses its parent) and removed at the end. The Ollama models stay:
     ollama run module7-qwen-cited-q4_k_m
     ollama rm module7-qwen-cited-q4_k_m module7-qwen-cited-q8_0 module7-qwen-cited-adapter
 

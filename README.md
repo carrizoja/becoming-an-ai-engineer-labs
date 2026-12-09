@@ -264,9 +264,79 @@ Module 6 takes Module 4's agent and Module 5's course server to production: trac
 
 The deterministic tests need no model and no Docker: `uv run pytest module-06-llmops/tests`. As with Modules 4 and 5, run each module's tests in its own command.
 
+## 9. Module 7 setup: fine-tuning
+
+Module 7 fine-tunes a small model to answer the course questions the way Module 2's pipeline asks: cite the sources, stay within three sentences, and refuse when the sources do not hold the answer. It trains a LoRA adapter on `Qwen/Qwen2.5-1.5B-Instruct` with a training set that `llama3.1:8b` writes, evaluates it with Module 2's judge and Module 6's regression gate, and serves it through Ollama. [`module-07-fine-tuning/bootstrap.py`](module-07-fine-tuning/bootstrap.py) imports Module 2's `rag` package and Module 6's gate, so nothing is copied; [`models.py`](module-07-fine-tuning/models.py) and [`evaluation.py`](module-07-fine-tuning/evaluation.py) hold the model loading and the evaluation the exercises share.
+
+1. Ollama models: `llama3.1:8b` writes the training set and judges answers, `qwen2.5:1.5b` is the base model in Ollama, and `nomic-embed-text` retrieves the sources:
+   ```bash
+   ollama pull llama3.1:8b && ollama pull qwen2.5:1.5b && ollama pull nomic-embed-text
+   ```
+   The judge is `llama3.1:8b`, not Module 2's `llama3.2`. In the spike, `llama3.2` read sentences of the sources as claims of the answer and marked good answers unfaithful: it judged 6 of 18 answers from `qwen2.5:0.5b` faithful, where `llama3.1:8b` judged 14 of 17 ([`spike-results.json`](module-07-fine-tuning/spike-results.json)).
+2. An NVIDIA GPU for exercises `03` and `04`. The reference machine has a GTX 1080 Ti (11 GB, Pascal); training in float32 peaks at about 7 GB of GPU memory, so plan on an 8 GB card. Exercises `01`, `02`, and `05` run the models through Ollama, and `05` merges the adapter on the CPU.
+3. The `fine-tuning` dependency group. It is not installed by `uv sync`, and CI never installs it:
+   ```bash
+   uv sync --group fine-tuning
+   uv run --group fine-tuning python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_capability())"
+   ```
+
+   | Package | Version | Used for |
+   |---------|---------|----------|
+   | `torch` | 2.14.1, CUDA 12.6 build | training and inference; the CUDA 12.8+ builds have no kernels for Pascal (sm_6x) and fail with "no kernel image is available" |
+   | `transformers` | 5.27.0 | the base model and its tokenizer |
+   | `peft` | 0.22.0 | LoRA: rank 16, alpha 32, dropout 0.05, on all seven projections |
+   | `trl` | 1.19.0 | `SFTTrainer`, with the loss on the answer only |
+   | `datasets` | 5.2.0 | the training and validation sets |
+   | `bitsandbytes` | 0.50.2 | NF4 (4-bit, QLoRA) in exercise `03`'s comparison |
+   | `sentencepiece` | 0.2.3 | llama.cpp's converter |
+   | llama.cpp | `b13075` | exercise `05`: its CPU release for `llama-quantize`, and its source for `convert_hf_to_gguf.py` and `convert_lora_to_gguf.py` |
+
+4. llama.cpp, for exercise `05`. The exercise looks in `LLAMA_CPP_DIR` (default `~/.cache/ai-engineer-course/llama.cpp-b13075`) and prints these commands when it is missing:
+   ```bash
+   D=~/.cache/ai-engineer-course/llama.cpp-b13075
+   mkdir -p $D/bin $D/src
+   curl -L https://github.com/ggml-org/llama.cpp/releases/download/b13075/llama-b13075-bin-ubuntu-x64.tar.gz | tar xz -C $D/bin
+   curl -L https://github.com/ggml-org/llama.cpp/archive/refs/tags/b13075.tar.gz | tar xz -C $D/src
+   ```
+5. Disk space, about 25 GB at the peak:
+
+   | What | Size |
+   |------|------|
+   | The `fine-tuning` group (`torch` with its CUDA libraries, and the rest) | about 6.5 GB |
+   | `Qwen/Qwen2.5-1.5B-Instruct`, downloaded to the Hugging Face cache on first use | 2.9 GB |
+   | The Ollama models of step 1 | about 6.2 GB |
+   | llama.cpp `b13075` | about 0.3 GB |
+   | Exercise `05`'s intermediate files (the merged model and the GGUF files), removed at the end; `WORK_DIR` chooses where | about 9 GB |
+   | Exercise `05`'s Ollama models: `module7-qwen-cited-q4_k_m`, `-q8_0`, and `-adapter` | about 2.7 GB |
+
+6. Run the exercises in order: each one reads what the one before wrote, and the results of every exercise are committed, so you can also start from any of them.
+
+   | Exercise | Time on a GTX 1080 Ti | Settings |
+   |----------|-----------------------|----------|
+   | `01-when-to-fine-tune` | about 5 minutes | `MAX_QUESTIONS`, `MODELS` |
+   | `02-training-set` | about 15 minutes | `MAX_CHUNKS`, `OUTPUT_DIR` |
+   | `03-lora` | about 17 minutes for 5 epochs | `EPOCHS`, `EVAL_EVERY`, `PRECISION` (`fp32`, `fp16`, `nf4`), `DEVICE`, `STEPS`, `OUTPUT_DIR` |
+   | `04-evaluating` | about 15 minutes live; instant on recorded outputs | `check <outputs.json>` |
+   | `05-serving` | about 9 minutes | `LLAMA_CPP_DIR`, `WORK_DIR` |
+
+   Without a GPU, `03-lora` runs with `DEVICE=cpu PRECISION=fp32` only (`fp16` and `nf4` need CUDA). The spike measured about 65 seconds per example on the CPU, so the 5 epochs would take about 13 hours, and `EPOCHS=1` about 3 hours; the committed adapter in [`03-lora/adapter`](module-07-fine-tuning/03-lora/adapter/) lets you skip training. Exercise `04` needs the GPU; its recorded outputs let you run its gate without one (step 7).
+7. Exercise `04`'s regression gate reuses Module 6's [`regression_gate.py`](module-06-llmops/04-regression-gate/regression_gate.py) with the adapter's [`baseline.json`](module-07-fine-tuning/04-evaluating/baseline.json), plus a format metric. It exits 1 when a metric drops more than its tolerance:
+   ```bash
+   uv run module-07-fine-tuning/04-evaluating/evaluating.py check module-07-fine-tuning/04-evaluating/outputs-adapter.json
+   # The base model, before fine-tuning: fails on cited answers
+   uv run module-07-fine-tuning/04-evaluating/evaluating.py check module-07-fine-tuning/04-evaluating/outputs-base.json
+   ```
+8. Exercise `05` leaves three Ollama models. Try one, then remove them:
+   ```bash
+   ollama run module7-qwen-cited-q8_0
+   ollama rm module7-qwen-cited-q4_k_m module7-qwen-cited-q8_0 module7-qwen-cited-adapter
+   ```
+
+The deterministic tests need no GPU, no model, and not the `fine-tuning` group: `uv run pytest module-07-fine-tuning/tests`. The test that loads the model on the GPU runs only with `RUN_GPU_TESTS=1` and the `fine-tuning` group. As with the other modules, run each module's tests in its own command.
+
 ## Continuous integration
 
-[`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs on every pull request and on pushes to `main`: `uv sync --locked`, Modules 4, 5, and 6's deterministic tests, and the regression gate on recorded outputs. It runs no model; run the live gate (Section 8, step 4) before merging a change to prompts, tools, or models.
+[`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs on every pull request and on pushes to `main`: `uv sync --locked`, Modules 4, 5, 6, and 7's deterministic tests, Module 6's regression gate on recorded outputs, and Module 7's gate on the fine-tuned model's recorded outputs (exercise `04`'s adapter and exercise `05`'s `Q8_0` model). It runs no model and installs no GPU package; run the live gates (Section 8, step 4, and Section 9, step 7) before merging a change to prompts, tools, or models.
 
 ## Coverage matrix
 
@@ -304,6 +374,11 @@ Where each tool and technique runs. Links go to the exercise folder.
 | Caching (LangChain model cache, exact, embedding, semantic) | [module-06 · 03-caching](module-06-llmops/03-caching/) |
 | Regression gate (baseline, tolerances) and GitHub Actions | [module-06 · 04-regression-gate](module-06-llmops/04-regression-gate/) |
 | Docker and Compose deployment (health check, JSON logs, graceful shutdown, rollback) | [module-06 · 05-deploying-the-server](module-06-llmops/05-deploying-the-server/) |
+| When to fine-tune (prompting, RAG, or training, measured on the same questions) | [module-07 · 01-when-to-fine-tune](module-07-fine-tuning/01-when-to-fine-tune/) |
+| Synthetic training data (a teacher model, validation split, refusals) | [module-07 · 02-training-set](module-07-fine-tuning/02-training-set/) |
+| LoRA and QLoRA (PEFT, TRL `SFTTrainer`, loss curves, overfitting, float32/float16/NF4) | [module-07 · 03-lora](module-07-fine-tuning/03-lora/) |
+| Evaluating a fine-tuned model (judge, regression gate, general-ability check) | [module-07 · 04-evaluating](module-07-fine-tuning/04-evaluating/) |
+| Serving a fine-tuned model (merge, GGUF, Q4_K_M and Q8_0 quantization, Ollama Modelfile, `ADAPTER`) | [module-07 · 05-serving](module-07-fine-tuning/05-serving/) |
 
 ## Layout
 
@@ -347,6 +422,14 @@ module-06-llmops/
   ...
   05-deploying-the-server/
   tests/                 deterministic tests, no model or Docker needed
+module-07-fine-tuning/
+  bootstrap.py           imports Module 2's rag package and Module 6's regression gate
+  models.py              the base model, its settings, and loading it with or without the adapter
+  evaluation.py          retrieval, the judge, and the format checks the exercises share
+  01-when-to-fine-tune/  one folder per lesson: a .py and its committed results
+  ...
+  05-serving/
+  tests/                 deterministic tests, no GPU, model, or fine-tuning group needed
 .github/workflows/
   tests.yml              CI: deterministic tests and the regression gate on recorded outputs
 ```

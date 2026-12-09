@@ -30,5 +30,12 @@ jobs:
         run: uv run pytest module-05-mcp/tests
       - name: Module 6 tests
         run: uv run pytest module-06-llmops/tests
+      - name: Module 7 tests
+        run: uv run pytest module-07-fine-tuning/tests
       - name: Regression gate on recorded outputs
         run: uv run module-06-llmops/04-regression-gate/regression_gate.py check module-06-llmops/04-regression-gate/recorded-outputs.json
+      # The fine-tuned model's recorded outputs against the adapter's baseline: no GPU package needed.
+      - name: Module 7 gate on the adapter's recorded outputs
+        run: uv run module-07-fine-tuning/04-evaluating/evaluating.py check module-07-fine-tuning/04-evaluating/outputs-adapter.json
+      - name: Module 7 gate on the served Q8_0 model's recorded outputs
+        run: uv run module-07-fine-tuning/04-evaluating/evaluating.py check module-07-fine-tuning/05-serving/outputs-module7-qwen-cited-q8_0.json

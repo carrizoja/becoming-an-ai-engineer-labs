@@ -142,6 +142,12 @@ def save_results(update: dict[str, Any]) -> None:
     path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def save_adapter(model, folder: Path) -> None:
+    """Save the adapter's weights and config, without the empty model card PEFT writes beside them."""
+    model.save_pretrained(folder)
+    (Path(folder) / "README.md").unlink(missing_ok=True)
+
+
 def main() -> int:
     try:
         models.check_settings(PRECISION, DEVICE)
@@ -240,7 +246,7 @@ def main() -> int:
     print(f"Kept checkpoint re-evaluated: {kept_loss:.4f} (lowest on the curve: {report['best_loss']})")
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    trainer.model.save_pretrained(OUTPUT_DIR / "adapter")
+    save_adapter(trainer.model, OUTPUT_DIR / "adapter")
     (OUTPUT_DIR / "loss-curves.svg").write_text(loss_svg(train, validation, report["best_step"]), encoding="utf-8")
     save_results({
         "date": date.today().isoformat(), "base_model": models.BASE_MODEL, "seed": SEED,
